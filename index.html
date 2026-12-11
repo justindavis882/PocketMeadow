@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pocket Meadow" />
-  <title>Pocket Meadow v2 — Isometric Farm & Stand Sim</title>
+  <title>Pocket Meadow v3 — Isometric Homestead &amp; Market Sim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -52,7 +52,6 @@
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--pasture-1) 100%);
     }
 
-    /* Animated Desktop Backdrop */
     .desktop-scenery {
       position: fixed;
       inset: 0;
@@ -104,7 +103,6 @@
       border-radius: 50% 50% 0 0;
     }
 
-    /* Main Responsive Portrait Frame */
     .stage-center {
       position: relative;
       z-index: 1;
@@ -118,7 +116,7 @@
     .game-frame {
       position: relative;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       height: 100%;
       max-height: 100dvh;
       background: #87cc6e;
@@ -137,11 +135,6 @@
       }
     }
 
-    .font-display {
-      font-family: 'Fredoka', cursive, sans-serif;
-    }
-
-    /* Fullscreen Interactive Isometric Canvas */
     #isoCanvas {
       position: absolute;
       inset: 0;
@@ -173,7 +166,6 @@
       margin-bottom: 6px;
     }
 
-    /* Circular Farmer Portrait with Level Star */
     .avatar-badge-wrap {
       position: relative;
       width: 44px;
@@ -279,25 +271,25 @@
     }
     .mini-glossy-btn:active { transform: translateY(1px); }
 
-    /* Currency & Reputation Strip */
     .hud-currencies {
       display: grid;
-      grid-template-columns: 1fr 0.85fr 0.95fr 1.15fr;
-      gap: 5px;
+      grid-template-columns: 1.05fr 0.75fr 0.85fr 1.15fr;
+      gap: 4px;
     }
     .curr-pill {
       background: #ffffff;
       border: 1.5px solid #d4b077;
       border-radius: 10px;
-      padding: 3px 6px;
+      padding: 3px 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 3px;
+      font-size: 11px;
       font-weight: 900;
       box-shadow: inset 0 -2px 0 rgba(212, 176, 119, 0.25);
       cursor: pointer;
+      white-space: nowrap;
     }
     .curr-pill.till-pill {
       background: linear-gradient(180deg, #fff8d6 0%, #ffe694 100%);
@@ -305,7 +297,7 @@
       color: #6b4300;
     }
 
-    /* Floating Camera & Helper Controls (Top-Right & Top-Left below HUD) */
+    /* Floating Camera & Helper Controls */
     .canvas-controls-left {
       position: absolute;
       top: 94px;
@@ -313,7 +305,7 @@
       z-index: 10;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       pointer-events: auto;
     }
 
@@ -346,9 +338,9 @@
     .cam-btn:active { transform: translateY(1px); }
 
     .status-chip {
-      background: rgba(66, 41, 24, 0.82);
+      background: rgba(66, 41, 24, 0.86);
       color: #fffdf7;
-      border: 1.5px solid rgba(255, 224, 158, 0.65);
+      border: 1.5px solid rgba(255, 224, 158, 0.7);
       border-radius: 99px;
       padding: 4px 10px;
       font-size: 11px;
@@ -383,7 +375,7 @@
     /* Active Seed / Placement Banner above Bottom Dock */
     .active-palette-bar {
       position: absolute;
-      bottom: 84px;
+      bottom: 82px;
       left: 10px;
       right: 10px;
       z-index: 11;
@@ -399,13 +391,13 @@
       background: rgba(255, 251, 240, 0.96);
       border: 2px solid #c99a5b;
       border-radius: 14px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       box-shadow: 0 3px 0 #8f6530, 0 5px 12px rgba(0,0,0,0.15);
       cursor: pointer;
-      max-width: 72%;
+      max-width: 68%;
     }
     .equipped-card:active { transform: translateY(1px); }
 
@@ -414,8 +406,8 @@
       background: linear-gradient(180deg, #ffe159 0%, #f5b027 100%);
       border: 2px solid #9c6600;
       border-radius: 14px;
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 6px 9px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #4a2e00;
       box-shadow: 0 3px 0 #8c5a00;
@@ -432,19 +424,19 @@
       50% { transform: translateY(-3px); }
     }
 
-    /* Classic Glossy Bottom FarmVille Tool Dock */
+    /* 7-Button Explicit Finite-Control Bottom Dock */
     .farmville-dock {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 14;
-      background: linear-gradient(180deg, rgba(168, 113, 62, 0.95) 0%, rgba(120, 74, 36, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(168, 113, 62, 0.96) 0%, rgba(120, 74, 36, 0.99) 100%);
       border-top: 3px solid #e6ba7a;
-      padding: 7px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 5px calc(7px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
       box-shadow: 0 -4px 16px rgba(46, 26, 10, 0.3);
     }
 
@@ -452,16 +444,17 @@
       position: relative;
       background: linear-gradient(180deg, #fffdf7 0%, #f0dec0 100%);
       border: 2px solid #6e421c;
-      border-radius: 13px;
-      padding: 5px 2px 4px;
+      border-radius: 11px;
+      padding: 5px 1px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      box-shadow: 0 3px 0 #4a290e, inset 0 2px 0 rgba(255,255,255,0.85);
+      box-shadow: 0 2.5px 0 #4a290e, inset 0 1.5px 0 rgba(255,255,255,0.85);
       transition: transform 0.1s ease;
+      min-width: 0;
     }
     .fv-tool-btn:active {
       transform: translateY(2px);
@@ -470,7 +463,7 @@
     .fv-tool-btn.active {
       background: linear-gradient(180deg, #fff6b8 0%, #ffd447 100%);
       border-color: #ffffff;
-      box-shadow: 0 0 0 2.5px #ff9d00, 0 3px 0 #8a5200;
+      box-shadow: 0 0 0 2px #ff9d00, 0 2.5px 0 #8a5200;
       transform: translateY(-2px);
     }
     .fv-tool-btn.market-btn {
@@ -486,30 +479,33 @@
     .fv-tool-btn.stand-btn .fv-label { color: #ffffff; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
 
     .fv-icon {
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1;
       filter: drop-shadow(0 1px 1px rgba(0,0,0,0.18));
     }
     .fv-label {
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 900;
       color: #472b14;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.25px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .fv-badge {
       position: absolute;
       top: -5px;
-      right: -4px;
+      right: -3px;
       background: #ff473d;
       color: #ffffff;
       border: 1.5px solid #ffffff;
       border-radius: 99px;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 900;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -522,7 +518,7 @@
       top: 92px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      background: rgba(54, 33, 18, 0.94);
+      background: rgba(54, 33, 18, 0.95);
       color: #fffdf7;
       border: 1.5px solid #f5c663;
       padding: 6px 14px;
@@ -533,7 +529,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
-      max-width: 88%;
+      max-width: 90%;
       text-align: center;
       box-shadow: 0 6px 16px rgba(0,0,0,0.25);
     }
@@ -542,7 +538,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Glossy FarmVille Modals */
+    /* Glossy Modals */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -562,8 +558,8 @@
 
     .fv-modal {
       width: 100%;
-      max-width: 430px;
-      max-height: 82%;
+      max-width: 436px;
+      max-height: 84%;
       background: var(--cream-bg);
       border: 3px solid #9e6b3b;
       border-radius: 22px;
@@ -620,25 +616,30 @@
       justify-content: center;
     }
 
-    .fv-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    /* Scrollable 6-Tab Market Bar */
+    .fv-tabs-scroll {
+      display: flex;
       gap: 4px;
-      padding: 8px 10px 0;
+      padding: 8px 8px 0;
       background: #f5e6c8;
       border-bottom: 2px solid #d9b882;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .fv-tabs-scroll::-webkit-scrollbar { display: none; }
+
     .fv-tab {
       background: #e6d1aa;
       border: 2px solid #c29e67;
       border-bottom: none;
-      border-radius: 12px 12px 0 0;
-      padding: 7px 4px;
-      font-size: 11.5px;
+      border-radius: 11px 11px 0 0;
+      padding: 6px 9px;
+      font-size: 11px;
       font-weight: 900;
       color: #69492c;
       cursor: pointer;
-      text-align: center;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .fv-tab.active {
       background: var(--cream-bg);
@@ -656,7 +657,6 @@
       gap: 10px;
     }
 
-    /* Market Item Cards */
     .market-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -671,7 +671,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 3px;
       box-shadow: 0 3px 0 rgba(184, 148, 92, 0.35);
       position: relative;
     }
@@ -679,31 +679,39 @@
       background: #f3ece0;
       opacity: 0.72;
     }
+    .mastery-stars {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #d98a00;
+      letter-spacing: -1px;
+    }
     .market-card-icon {
-      font-size: 32px;
+      font-size: 30px;
       line-height: 1.1;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
     }
     .market-card-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-dark);
     }
     .market-card-stats {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--text-muted);
       line-height: 1.3;
     }
 
-    /* Glossy Action Buttons */
     .g-btn {
       border: none;
       border-radius: 11px;
       padding: 7px 11px;
       font-family: 'Nunito', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -720,7 +728,7 @@
     .g-red   { background: var(--red-btn);   color: #fff; box-shadow: 0 2.5px 0 var(--red-shadow); }
     .g-soft  { background: #f2e4c7; color: var(--text-dark); border: 1.5px solid #cfa96e; }
 
-    /* Stand & Barn Styles inside Modal */
+    /* Stand, Craft & Barn Styles */
     .stand-slots-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -847,7 +855,7 @@
           </div>
 
           <div class="hud-top-btns">
-            <button class="mini-glossy-btn" id="openSaveModalBtn" title="Backup, JSON & PWA">💾</button>
+            <button class="mini-glossy-btn" id="openSaveModalBtn" title="Backup, JSON &amp; PWA">💾</button>
             <button class="mini-glossy-btn" id="muteBtn" title="Toggle Sound">🔊</button>
           </div>
         </div>
@@ -859,7 +867,7 @@
           <div class="curr-pill" title="Farm Cash">
             <span>💵</span><span id="hudGems">5</span>
           </div>
-          <div class="curr-pill" title="Farm Appeal (Boosts Stand Customers)">
+          <div class="curr-pill" title="Farm Appeal (Boosts Stand Buyers &amp; Tips)">
             <span>🌸</span><span id="hudAppeal">12</span>
           </div>
           <div class="curr-pill till-pill" id="hudTillPill" title="Tap to collect Roadside Stand earnings!">
@@ -868,12 +876,12 @@
         </div>
       </header>
 
-      <!-- Floating Left Status & Queue Indicator -->
+      <!-- Floating Left Status & Turbo Boots -->
       <div class="canvas-controls-left">
         <div class="status-chip" id="queueStatusChip">
-          <span>✨</span><span id="activeActionText">Smart Cursor</span>
+          <span id="activeActionIcon">🖐️</span><span id="activeActionText">Pan &amp; Inspect</span>
         </div>
-        <button class="helper-toggle-btn active" id="fastFarmerBtn" title="Toggle Speedy Tractor/Farmer Boots">
+        <button class="helper-toggle-btn active" id="fastFarmerBtn" title="Toggle Speedy Farmer Boots">
           <span>⚡</span><span id="fastFarmerLabel">Turbo Boots: ON</span>
         </button>
       </div>
@@ -887,11 +895,11 @@
 
       <!-- Equipped Seed / Item Pill & Harvest All Shortcut -->
       <div class="active-palette-bar">
-        <div class="equipped-card" id="equippedSeedPill" title="Tap to change Seed or Item">
+        <div class="equipped-card" id="equippedSeedPill" title="Tap to switch Seed or Market item">
           <span style="font-size:20px;" id="equippedEmoji">🌾</span>
-          <div style="line-height:1.15;">
-            <div style="font-size:11px;font-weight:900;" id="equippedTitle">Seed: Wheat</div>
-            <div style="font-size:9.5px;font-weight:800;color:var(--text-muted);" id="equippedSub">🪙4 · 8s · Tap to change</div>
+          <div style="line-height:1.15;min-width:0;">
+            <div style="font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="equippedTitle">Seed: Wheat</div>
+            <div style="font-size:9.5px;font-weight:800;color:var(--text-muted);" id="equippedSub">🪙5 · 8s · Tap to change</div>
           </div>
         </div>
 
@@ -900,64 +908,70 @@
         </button>
       </div>
 
-      <!-- Classic Bottom Glossy FarmVille Tool Dock -->
+      <!-- 7-Button Explicit Finite-Control Bottom Dock (No Multi-Tool!) -->
       <nav class="farmville-dock">
-        <button class="fv-tool-btn active" data-tool="smart" id="tool-smart">
-          <span class="fv-icon">🪄</span>
-          <span class="fv-label">Multi-Tool</span>
+        <button class="fv-tool-btn active" data-tool="pan" id="tool-pan" title="Safe Camera Pan &amp; Tile Inspect">
+          <span class="fv-icon">🖐️</span>
+          <span class="fv-label">Pan</span>
         </button>
-        <button class="fv-tool-btn" data-tool="plow" id="tool-plow">
+        <button class="fv-tool-btn" data-tool="farm" id="tool-farm" title="Plant Seeds, Water &amp; Harvest">
+          <span class="fv-icon">🌱</span>
+          <span class="fv-label">Farm</span>
+        </button>
+        <button class="fv-tool-btn" data-tool="plow" id="tool-plow" title="Till Grass into Dirt Plots">
           <span class="fv-icon">🚜</span>
           <span class="fv-label">Plow</span>
         </button>
-        <button class="fv-tool-btn" data-tool="move" id="tool-move">
-          <span class="fv-icon">✋</span>
+        <button class="fv-tool-btn" data-tool="move" id="tool-move" title="Move &amp; Rotate Objects">
+          <span class="fv-icon">🔄</span>
           <span class="fv-label">Move</span>
         </button>
-        <button class="fv-tool-btn" data-tool="clear" id="tool-clear">
+        <button class="fv-tool-btn" data-tool="clear" id="tool-clear" title="Clear Plots or Sell for 50%">
           <span class="fv-icon">🧹</span>
           <span class="fv-label">Recycle</span>
         </button>
-        <button class="fv-tool-btn market-btn" id="openMarketBtn">
+        <button class="fv-tool-btn market-btn" id="openMarketBtn" title="Seeds, Trees, Animals, Buildings, Decor &amp; Land">
           <span class="fv-icon">🎪</span>
           <span class="fv-label">Market</span>
         </button>
-        <button class="fv-tool-btn stand-btn" id="openStandBtn">
+        <button class="fv-tool-btn stand-btn" id="openStandBtn" title="Roadside Stand, Barn, Crafting &amp; Orders">
           <span class="fv-icon">🏪</span>
           <span class="fv-label">Stand</span>
           <span class="fv-badge" id="standDockBadge" style="display:none;">!</span>
         </button>
       </nav>
 
-      <!-- MODAL 1: GLOSSY FARMVILLE MARKET (Seeds, Trees, Animals, Decor) -->
+      <!-- MODAL 1: EXPANDED HOMESTEAD MARKET (6 Tabs) -->
       <div class="modal-overlay" id="marketModal">
         <div class="fv-modal">
           <div class="fv-modal-header">
             <h3 class="fv-modal-title">🎪 Homestead Market</h3>
             <button class="fv-close-btn" data-close="marketModal">✕</button>
           </div>
-          <div class="fv-tabs" id="marketTabs">
+          <div class="fv-tabs-scroll" id="marketTabs">
             <button class="fv-tab active" data-mtab="seeds">🌱 Seeds</button>
             <button class="fv-tab" data-mtab="trees">🌳 Trees</button>
             <button class="fv-tab" data-mtab="animals">🐄 Animals</button>
+            <button class="fv-tab" data-mtab="buildings">🏭 Buildings</button>
             <button class="fv-tab" data-mtab="decor">🏡 Decor</button>
+            <button class="fv-tab" data-mtab="land">🗺️ Land</button>
           </div>
           <div class="fv-modal-body" id="marketBody"></div>
         </div>
       </div>
 
-      <!-- MODAL 2: ROADSIDE FARM STAND, BARN & TOWN ORDERS -->
+      <!-- MODAL 2: ROADSIDE FARM STAND, BARN, CRAFTING & TOWN BOARD -->
       <div class="modal-overlay" id="standModal">
         <div class="fv-modal">
           <div class="fv-modal-header green-hdr">
-            <h3 class="fv-modal-title">🏪 Roadside Farm Stand</h3>
+            <h3 class="fv-modal-title">🏪 Roadside Stand &amp; Barn</h3>
             <button class="fv-close-btn" data-close="standModal">✕</button>
           </div>
           <div class="fv-modal-body">
             <div style="display:flex;align-items:center;justify-content:space-between;background:#fff8e3;border:1.5px solid #e0be7d;border-radius:14px;padding:8px 10px;">
               <div>
                 <div style="font-size:12.5px;font-weight:900;">Villager Traffic: <span id="standRateLabel">~6.5s</span></div>
-                <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Boosted by 🌸 Appeal (<span id="standAppealLabel">12</span>) & variety</div>
+                <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Appeal 🌸<span id="standAppealLabel">12</span> (+<span id="standTipBonusLabel">6</span>% tip bonus)</div>
               </div>
               <button class="g-btn g-gold" id="modalCollectTillBtn">🪙 Collect (<span id="modalTillVal">0</span>)</button>
             </div>
@@ -979,10 +993,19 @@
               </div>
             </div>
 
+            <!-- Artisan Workshop Crafting Section -->
+            <div style="background:#fff9ec;border:1.5px solid #dfc292;border-radius:14px;padding:8px 9px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:12px;font-weight:900;">🏭 Artisan Workshop Crafting</span>
+                <span style="font-size:10px;font-weight:800;color:var(--text-muted);">Buy workshops in Market → Buildings</span>
+              </div>
+              <div id="workshopCraftList" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
                 <span style="font-size:12px;font-weight:900;">🎒 Barn Harvest Storage (Tap to List)</span>
-                <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="barnCountLabel">0 items</span>
+                <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="barnCountLabel">0 / 60</span>
               </div>
               <div class="barn-chips" id="barnChipsGrid"></div>
             </div>
@@ -1013,12 +1036,12 @@
       <div class="modal-overlay center-mode" id="saveModal">
         <div class="fv-modal">
           <div class="fv-modal-header blue-hdr">
-            <h3 class="fv-modal-title">💾 Save Backup, JSON & App</h3>
+            <h3 class="fv-modal-title">💾 Save Backup, JSON &amp; App</h3>
             <button class="fv-close-btn" data-close="saveModal">✕</button>
           </div>
           <div class="fv-modal-body">
             <div style="background:#eef8ff;border:1.5px solid #9fd0f0;border-radius:13px;padding:9px;font-size:11.5px;font-weight:700;line-height:1.4;">
-              <strong>📲 Offline PWA Ready:</strong> Pocket Meadow auto-saves locally and calculates offline stand sales while you're away. Add to your phone's Home Screen for full-screen play!
+              <strong>📲 Offline PWA Ready:</strong> Pocket Meadow v3 auto-saves locally (including v2 save migration) and calculates offline stand sales while you're away.
               <div id="nativePwaInstallWrap" style="display:none;margin-top:7px;">
                 <button class="g-btn g-blue" id="nativePwaInstallBtn" style="width:100%;">✨ Install Pocket Meadow App</button>
               </div>
@@ -1031,7 +1054,7 @@
                 📂 Import .JSON
                 <input type="file" id="uploadJsonInput" accept=".json,application/json" style="display:none;" />
               </label>
-              <button class="g-btn g-soft" id="expandLandBtn">🗺️ Expand Land</button>
+              <button class="g-btn g-soft" id="openLandTabShortcut">🗺️ Land Deeds</button>
             </div>
 
             <div>
@@ -1089,59 +1112,129 @@
       'use strict';
 
       /* =========================================================================
-         1. GAME CATALOG & SNAPPY BALANCED DATA
+         1. EXPANDED V3 GAME CATALOG (12 CROPS, 7 TREES, 7 ANIMALS, 5 BUILDINGS,
+            8 DECORATIONS, 5 LAND EXPANSION DEEDS, ARTISAN RECIPES)
       ========================================================================= */
-      const STORAGE_KEY = 'pocket_meadow_iso_v2';
-      const PLOW_COST = 5;
+      const STORAGE_KEY_V3 = 'pocket_meadow_iso_v3';
+      const STORAGE_KEY_V2 = 'pocket_meadow_iso_v2';
+      const PLOW_COST = 8;
+
+      const TILE_W = 80;
+      const TILE_H = 40;
 
       const CROPS = {
-        wheat:      { id: 'wheat',      name: 'Wheat',       emoji: '🌾', color: '#f2c14e', accent: '#ffe58f', growSec: 8,  seedCost: 4,  sellVal: 11,  xp: 4,  unlockLv: 1 },
-        carrot:     { id: 'carrot',     name: 'Carrot',      emoji: '🥕', color: '#f27830', accent: '#4cb852', growSec: 15, seedCost: 8,  sellVal: 20,  xp: 7,  unlockLv: 1 },
-        strawberry: { id: 'strawberry', name: 'Strawberry',  emoji: '🍓', color: '#eb4d55', accent: '#54bd5b', growSec: 25, seedCost: 14, sellVal: 32,  xp: 11, unlockLv: 2 },
-        tomato:     { id: 'tomato',     name: 'Tomato',      emoji: '🍅', color: '#e63e35', accent: '#45a84b', growSec: 35, seedCost: 20, sellVal: 45,  xp: 15, unlockLv: 3 },
-        corn:       { id: 'corn',       name: 'Sweet Corn',  emoji: '🌽', color: '#ffd23f', accent: '#56b849', growSec: 45, seedCost: 28, sellVal: 62,  xp: 20, unlockLv: 4 },
-        pumpkin:    { id: 'pumpkin',    name: 'Pumpkin',     emoji: '🎃', color: '#f07427', accent: '#4a9e42', growSec: 60, seedCost: 38, sellVal: 84,  xp: 26, unlockLv: 5 },
-        blueberry:  { id: 'blueberry',  name: 'Blueberry',   emoji: '🫐', color: '#4d79e8', accent: '#52b568', growSec: 75, seedCost: 48, sellVal: 105, xp: 32, unlockLv: 6 },
-        sunflower:  { id: 'sunflower',  name: 'Sunflower',   emoji: '🌻', color: '#ffbe2e', accent: '#6b4226', growSec: 90, seedCost: 60, sellVal: 132, xp: 40, unlockLv: 7 }
+        wheat:        { id: 'wheat',        name: 'Wheat',        emoji: '🌾', color: '#f2c14e', growSec: 8,   seedCost: 5,   sellVal: 13,   xp: 4,   unlockLv: 1 },
+        carrot:       { id: 'carrot',       name: 'Carrot',       emoji: '🥕', color: '#f27830', growSec: 14,  seedCost: 10,  sellVal: 25,   xp: 7,   unlockLv: 1 },
+        strawberry:   { id: 'strawberry',   name: 'Strawberry',   emoji: '🍓', color: '#eb4d55', growSec: 22,  seedCost: 18,  sellVal: 42,   xp: 11,  unlockLv: 2 },
+        corn:         { id: 'corn',         name: 'Sweet Corn',   emoji: '🌽', color: '#ffd23f', growSec: 30,  seedCost: 28,  sellVal: 64,   xp: 16,  unlockLv: 3 },
+        tomato:       { id: 'tomato',       name: 'Tomato',       emoji: '🍅', color: '#e63e35', growSec: 40,  seedCost: 42,  sellVal: 94,   xp: 22,  unlockLv: 4 },
+        pumpkin:      { id: 'pumpkin',      name: 'Pumpkin',      emoji: '🎃', color: '#f07427', growSec: 55,  seedCost: 65,  sellVal: 142,  xp: 30,  unlockLv: 5 },
+        blueberry:    { id: 'blueberry',    name: 'Blueberry',    emoji: '🫐', color: '#4d79e8', growSec: 70,  seedCost: 95,  sellVal: 205,  xp: 40,  unlockLv: 6 },
+        sunflower:    { id: 'sunflower',    name: 'Sunflower',    emoji: '🌻', color: '#ffbe2e', growSec: 85,  seedCost: 140, sellVal: 295,  xp: 52,  unlockLv: 7 },
+        artichoke:    { id: 'artichoke',    name: 'Artichoke',    emoji: '🥬', color: '#58b368', growSec: 105, seedCost: 220, sellVal: 455,  xp: 68,  unlockLv: 9 },
+        golden_melon: { id: 'golden_melon', name: 'Golden Melon', emoji: '🍈', color: '#e5d447', growSec: 130, seedCost: 360, sellVal: 730,  xp: 90,  unlockLv: 11 },
+        dragonfruit:  { id: 'dragonfruit',  name: 'Dragonfruit',  emoji: '🐉', color: '#e84393', growSec: 160, seedCost: 580, sellVal: 1160, xp: 120, unlockLv: 13 },
+        royal_truffle:{ id: 'royal_truffle',name: 'Royal Truffle',emoji: '🍄', color: '#8c6239', growSec: 200, seedCost: 950, sellVal: 1880, xp: 165, unlockLv: 15 }
       };
 
       const TREES = {
-        apple_tree:  { id: 'apple_tree',  name: 'Apple Tree',  emoji: '🍎', foliage: '#49b354', fruitColor: '#e83f38', produceId: 'apple',  cycleSec: 25, cost: 65,  appeal: 4, unlockLv: 1 },
-        cherry_tree: { id: 'cherry_tree', name: 'Cherry Tree', emoji: '🍒', foliage: '#f79ec4', fruitColor: '#d92648', produceId: 'cherry', cycleSec: 35, cost: 115, appeal: 6, unlockLv: 2 },
-        lemon_tree:  { id: 'lemon_tree',  name: 'Lemon Tree',  emoji: '🍋', foliage: '#5ec454', fruitColor: '#ffe033', produceId: 'lemon',  cycleSec: 45, cost: 175, appeal: 8, unlockLv: 3 }
+        cherry_tree:      { id: 'cherry_tree',      name: 'Cherry Tree',      emoji: '🍒', foliage: '#f79ec4', fruitColor: '#d92648', produceId: 'cherry',      cycleSec: 24, cost: 150,   appeal: 4,  unlockLv: 1 },
+        peach_tree:       { id: 'peach_tree',       name: 'Peach Tree',       emoji: '🍑', foliage: '#68c462', fruitColor: '#ff9671', produceId: 'peach',       cycleSec: 32, cost: 320,   appeal: 7,  unlockLv: 2 },
+        lemon_tree:       { id: 'lemon_tree',       name: 'Lemon Tree',       emoji: '🍋', foliage: '#5ec454', fruitColor: '#ffe033', produceId: 'lemon',       cycleSec: 40, cost: 600,   appeal: 10, unlockLv: 4 },
+        avocado_tree:     { id: 'avocado_tree',     name: 'Avocado Tree',     emoji: '🥑', foliage: '#3b8c47', fruitColor: '#699e3c', produceId: 'avocado',     cycleSec: 50, cost: 1200,  appeal: 15, unlockLv: 6 },
+        maple_tree:       { id: 'maple_tree',       name: 'Maple Syrup Tree', emoji: '🍁', foliage: '#e86f38', fruitColor: '#b54918', produceId: 'maple_syrup', cycleSec: 65, cost: 2500,  appeal: 22, unlockLv: 8 },
+        olive_tree:       { id: 'olive_tree',       name: 'Olive Tree',       emoji: '🫒', foliage: '#7fa36b', fruitColor: '#4a6337', produceId: 'olive',       cycleSec: 80, cost: 5500,  appeal: 32, unlockLv: 11 },
+        golden_apple_tree:{ id: 'golden_apple_tree',name: 'Golden Apple Tree',emoji: '🍏', foliage: '#89d957', fruitColor: '#ffd700', produceId: 'golden_apple',cycleSec: 95, cost: 12000, appeal: 50, unlockLv: 14 }
       };
 
       const ANIMALS = {
-        chicken: { id: 'chicken', name: 'White Hen',   emoji: '🐔', bodyColor: '#fffdf7', produceId: 'egg',    cycleSec: 20, cost: 70,  appeal: 5,  unlockLv: 1 },
-        sheep:   { id: 'sheep',   name: 'Fluffy Sheep',emoji: '🐑', bodyColor: '#f5f0e6', produceId: 'wool',   cycleSec: 30, cost: 135, appeal: 8,  unlockLv: 2 },
-        cow:     { id: 'cow',     name: 'Dairy Cow',   emoji: '🐄', bodyColor: '#ffffff', produceId: 'milk',   cycleSec: 40, cost: 210, appeal: 11, unlockLv: 3 },
-        pig:     { id: 'pig',     name: 'Truffle Pig', emoji: '🐖', bodyColor: '#ffadc2', produceId: 'truffle',cycleSec: 55, cost: 310, appeal: 14, unlockLv: 4 }
+        chicken: { id: 'chicken', name: 'White Hen',     emoji: '🐔', produceId: 'egg',          cycleSec: 20, cost: 220,   appeal: 5,  unlockLv: 1 },
+        cow:     { id: 'cow',     name: 'Dairy Cow',     emoji: '🐄', produceId: 'milk',         cycleSec: 30, cost: 480,   appeal: 9,  unlockLv: 2 },
+        bee:     { id: 'bee',     name: 'Honey Bee',     emoji: '🐝', produceId: 'honey',        cycleSec: 38, cost: 850,   appeal: 13, unlockLv: 4 },
+        sheep:   { id: 'sheep',   name: 'Woolly Sheep',  emoji: '🐑', produceId: 'wool',         cycleSec: 48, cost: 1800,  appeal: 18, unlockLv: 6 },
+        pig:     { id: 'pig',     name: 'Truffle Pig',   emoji: '🐖', produceId: 'truffle',      cycleSec: 60, cost: 4200,  appeal: 26, unlockLv: 8 },
+        alpaca:  { id: 'alpaca',  name: 'Fluffy Alpaca', emoji: '🦙', produceId: 'alpaca_fleece',cycleSec: 75, cost: 9000,  appeal: 38, unlockLv: 11 },
+        peacock: { id: 'peacock', name: 'Royal Peacock', emoji: '🦚', produceId: 'plume',        cycleSec: 90, cost: 18000, appeal: 60, unlockLv: 14 }
+      };
+
+      const BUILDINGS = {
+        silo:     { id: 'silo',     name: 'Grain Silo',          emoji: '🗼', cost: 600,   appeal: 8,  unlockLv: 2, desc: 'Expands Barn storage by +40 slots each' },
+        windmill: { id: 'windmill', name: 'Stone Windmill',      emoji: '🌬️', cost: 1400,  appeal: 14, unlockLv: 3, desc: 'Mills Wheat & Corn into Flour & Cornmeal' },
+        bakery:   { id: 'bakery',   name: 'Brick Bakery',        emoji: '🥖', cost: 3200,  appeal: 22, unlockLv: 5, desc: 'Bakes Country Bread & Berry Pies' },
+        creamery: { id: 'creamery', name: 'Dairy Creamery',      emoji: '🧀', cost: 6500,  appeal: 34, unlockLv: 7, desc: 'Churns Sweet Butter & Aged Cheese' },
+        jampress: { id: 'jampress', name: 'Jam & Truffle Press', emoji: '🫙', cost: 14000, appeal: 52, unlockLv: 10, desc: 'Crafts Artisan Jam & Royal Truffle Oil' }
       };
 
       const DECORS = {
-        fence:     { id: 'fence',     name: 'Split-Rail Fence', emoji: '🪵', cost: 18,  appeal: 2,  unlockLv: 1 },
-        haybale:   { id: 'haybale',   name: 'Golden Hay Bale',  emoji: '🌾', cost: 32,  appeal: 4,  unlockLv: 1 },
-        flowers:   { id: 'flowers',   name: 'Flower Planter',   emoji: '🌷', cost: 48,  appeal: 6,  unlockLv: 2 },
-        scarecrow: { id: 'scarecrow', name: 'Cozy Scarecrow',   emoji: '🧑‍🌾', cost: 85,  appeal: 10, unlockLv: 2 },
-        well:      { id: 'well',      name: 'Stone Wishing Well',emoji:'⛲', cost: 150, appeal: 16, unlockLv: 3 }
+        fence:     { id: 'fence',     name: 'Picket Fence',        emoji: '🪵', cost: 25,   appeal: 2,  unlockLv: 1 },
+        path:      { id: 'path',      name: 'Cobblestone Path',    emoji: '🪨', cost: 40,   appeal: 3,  unlockLv: 1 },
+        haybale:   { id: 'haybale',   name: 'Golden Hay Bale',     emoji: '🌾', cost: 75,   appeal: 5,  unlockLv: 1 },
+        scarecrow: { id: 'scarecrow', name: 'Cozy Scarecrow',      emoji: '🧑‍🌾', cost: 160,  appeal: 9,  unlockLv: 2 },
+        flowers:   { id: 'flowers',   name: 'Tulip Flower Bed',    emoji: '🌷', cost: 280,  appeal: 14, unlockLv: 3 },
+        well:      { id: 'well',      name: 'Stone Wishing Well',  emoji: '⛲', cost: 650,  appeal: 22, unlockLv: 5 },
+        gazebo:    { id: 'gazebo',    name: 'Timber Gazebo',       emoji: '🏛️', cost: 2200, appeal: 40, unlockLv: 8 },
+        statue:    { id: 'statue',    name: 'Golden Tractor Statue',emoji:'🏆', cost: 7500, appeal: 85, unlockLv: 12 }
       };
 
+      const LAND_DEEDS = [
+        { size: 12, name: '12×12 Homestead Expansion', cost: 1500,  unlockLv: 2,  appeal: 12 },
+        { size: 14, name: '14×14 Meadow Acreage',     cost: 4500,  unlockLv: 4,  appeal: 24 },
+        { size: 16, name: '16×16 Orchard Valley',      cost: 12000, unlockLv: 7,  appeal: 40 },
+        { size: 20, name: '20×20 Countryside Ranch',   cost: 32000, unlockLv: 10, appeal: 65 },
+        { size: 24, name: '24×24 Grand Estate',        cost: 75000, unlockLv: 13, appeal: 110 }
+      ];
+
+      const RECIPES = [
+        { id: 'r_flour',   building: 'windmill', outId: 'flour',       outQty: 1, inputs: { wheat: 2 },                    xp: 14 },
+        { id: 'r_cornmeal',building: 'windmill', outId: 'cornmeal',    outQty: 1, inputs: { corn: 2 },                     xp: 35 },
+        { id: 'r_bread',   building: 'bakery',   outId: 'bread',       outQty: 1, inputs: { flour: 1, egg: 1 },            xp: 48 },
+        { id: 'r_pie',     building: 'bakery',   outId: 'berry_pie',   outQty: 1, inputs: { flour: 1, strawberry: 2 },     xp: 75 },
+        { id: 'r_butter',  building: 'creamery', outId: 'butter',      outQty: 1, inputs: { milk: 2 },                     xp: 65 },
+        { id: 'r_cheese',  building: 'creamery', outId: 'aged_cheese', outQty: 1, inputs: { milk: 2, honey: 1 },           xp: 110 },
+        { id: 'r_jam',     building: 'jampress', outId: 'artisan_jam', outQty: 1, inputs: { blueberry: 2, lemon: 1 },      xp: 145 },
+        { id: 'r_truffle', building: 'jampress', outId: 'truffle_oil', outQty: 1, inputs: { royal_truffle: 1, olive: 1 },  xp: 260 }
+      ];
+
       const GOODS = {
-        wheat:   { id: 'wheat',   name: 'Wheat',       emoji: '🌾', sellVal: 11,  xp: 4 },
-        carrot:  { id: 'carrot',  name: 'Carrot',      emoji: '🥕', sellVal: 20,  xp: 7 },
-        strawberry:{id:'strawberry',name:'Strawberry', emoji: '🍓', sellVal: 32,  xp: 11 },
-        tomato:  { id: 'tomato',  name: 'Tomato',      emoji: '🍅', sellVal: 45,  xp: 15 },
-        corn:    { id: 'corn',    name: 'Sweet Corn',  emoji: '🌽', sellVal: 62,  xp: 20 },
-        pumpkin: { id: 'pumpkin', name: 'Pumpkin',     emoji: '🎃', sellVal: 84,  xp: 26 },
-        blueberry:{id:'blueberry',name:'Blueberry',    emoji: '🫐', sellVal: 105, xp: 32 },
-        sunflower:{id:'sunflower',name:'Sunflower',    emoji: '🌻', sellVal: 132, xp: 40 },
-        apple:   { id: 'apple',   name: 'Crisp Apple', emoji: '🍎', sellVal: 22,  xp: 8 },
-        cherry:  { id: 'cherry',  name: 'Sweet Cherry',emoji: '🍒', sellVal: 34,  xp: 12 },
-        lemon:   { id: 'lemon',   name: 'Sunny Lemon', emoji: '🍋', sellVal: 48,  xp: 16 },
-        egg:     { id: 'egg',     name: 'Farm Egg',    emoji: '🥚', sellVal: 24,  xp: 9 },
-        wool:    { id: 'wool',    name: 'Soft Wool',   emoji: '🧶', sellVal: 38,  xp: 14 },
-        milk:    { id: 'milk',    name: 'Fresh Milk',  emoji: '🥛', sellVal: 54,  xp: 18 },
-        truffle: { id: 'truffle', name: 'Meadow Truffle',emoji:'🍄',sellVal: 78,  xp: 25 }
+        // Crops
+        wheat:         { id: 'wheat',         name: 'Wheat',         emoji: '🌾', sellVal: 13,   xp: 4 },
+        carrot:        { id: 'carrot',        name: 'Carrot',        emoji: '🥕', sellVal: 25,   xp: 7 },
+        strawberry:    { id: 'strawberry',    name: 'Strawberry',    emoji: '🍓', sellVal: 42,   xp: 11 },
+        corn:          { id: 'corn',          name: 'Sweet Corn',    emoji: '🌽', sellVal: 64,   xp: 16 },
+        tomato:        { id: 'tomato',        name: 'Tomato',        emoji: '🍅', sellVal: 94,   xp: 22 },
+        pumpkin:       { id: 'pumpkin',       name: 'Pumpkin',       emoji: '🎃', sellVal: 142,  xp: 30 },
+        blueberry:     { id: 'blueberry',     name: 'Blueberry',     emoji: '🫐', sellVal: 205,  xp: 40 },
+        sunflower:     { id: 'sunflower',     name: 'Sunflower',     emoji: '🌻', sellVal: 295,  xp: 52 },
+        artichoke:     { id: 'artichoke',     name: 'Artichoke',     emoji: '🥬', sellVal: 455,  xp: 68 },
+        golden_melon:  { id: 'golden_melon',  name: 'Golden Melon',  emoji: '🍈', sellVal: 730,  xp: 90 },
+        dragonfruit:   { id: 'dragonfruit',   name: 'Dragonfruit',   emoji: '🐉', sellVal: 1160, xp: 120 },
+        royal_truffle: { id: 'royal_truffle', name: 'Royal Truffle', emoji: '🍄', sellVal: 1880, xp: 165 },
+        // Trees
+        apple:         { id: 'apple',         name: 'Crisp Apple',   emoji: '🍎', sellVal: 26,   xp: 8 },
+        cherry:        { id: 'cherry',        name: 'Sweet Cherry',  emoji: '🍒', sellVal: 36,   xp: 12 },
+        peach:         { id: 'peach',         name: 'Juicy Peach',   emoji: '🍑', sellVal: 65,   xp: 18 },
+        lemon:         { id: 'lemon',         name: 'Sunny Lemon',   emoji: '🍋', sellVal: 110,  xp: 26 },
+        avocado:       { id: 'avocado',       name: 'Hass Avocado',  emoji: '🥑', sellVal: 195,  xp: 38 },
+        maple_syrup:   { id: 'maple_syrup',   name: 'Maple Syrup',   emoji: '🍁', sellVal: 360,  xp: 55 },
+        olive:         { id: 'olive',         name: 'Green Olives',  emoji: '🫒', sellVal: 680,  xp: 82 },
+        golden_apple:  { id: 'golden_apple',  name: 'Golden Apple',  emoji: '🍏', sellVal: 1350, xp: 130 },
+        // Animals
+        egg:           { id: 'egg',           name: 'Farm Egg',      emoji: '🥚', sellVal: 32,   xp: 10 },
+        milk:          { id: 'milk',          name: 'Fresh Milk',    emoji: '🥛', sellVal: 68,   xp: 19 },
+        honey:         { id: 'honey',         name: 'Wildflower Honey',emoji:'🍯',sellVal: 118,  xp: 28 },
+        wool:          { id: 'wool',          name: 'Soft Wool',     emoji: '🧶', sellVal: 220,  xp: 42 },
+        truffle:       { id: 'truffle',       name: 'Forest Truffle',emoji: '🥔', sellVal: 440,  xp: 65 },
+        alpaca_fleece: { id: 'alpaca_fleece', name: 'Alpaca Fleece', emoji: '🧣', sellVal: 860,  xp: 98 },
+        plume:         { id: 'plume',         name: 'Royal Plume',   emoji: '🪶', sellVal: 1650, xp: 150 },
+        // Crafted Workshop Goods
+        flour:         { id: 'flour',         name: 'Stone Flour',   emoji: '🥡', sellVal: 48,   xp: 16 },
+        cornmeal:      { id: 'cornmeal',      name: 'Golden Cornmeal',emoji:'🌽', sellVal: 185,  xp: 36 },
+        bread:         { id: 'bread',         name: 'Country Bread', emoji: '🍞', sellVal: 135,  xp: 48 },
+        berry_pie:     { id: 'berry_pie',     name: 'Berry Pie',     emoji: '🥧', sellVal: 215,  xp: 75 },
+        butter:        { id: 'butter',        name: 'Sweet Butter',  emoji: '🧈', sellVal: 210,  xp: 65 },
+        aged_cheese:   { id: 'aged_cheese',   name: 'Aged Cheese',   emoji: '🧀', sellVal: 390,  xp: 110 },
+        artisan_jam:   { id: 'artisan_jam',   name: 'Artisan Jam',   emoji: '🫙', sellVal: 740,  xp: 145 },
+        truffle_oil:   { id: 'truffle_oil',   name: 'Truffle Oil',   emoji: '🍾', sellVal: 3450, xp: 260 }
       };
 
       const PRICE_TIERS = {
@@ -1151,39 +1244,43 @@
       };
 
       const VILLAGERS = [
-        { name: 'Pip',     color: '#f2856d', hat: '#ffe066', emoji: '🐰' },
-        { name: 'Hazel',   color: '#e87a3e', hat: '#6ec468', emoji: '🦊' },
-        { name: 'Barnaby', color: '#8f5e3c', hat: '#58a8e8', emoji: '🐻' },
-        { name: 'Milo',    color: '#6b7280', hat: '#f59e0b', emoji: '🐱' },
-        { name: 'Daisy',   color: '#facc15', hat: '#ec4899', emoji: '🦆' }
+        { name: 'Pip',     emoji: '🐰' },
+        { name: 'Hazel',   emoji: '🦊' },
+        { name: 'Barnaby', emoji: '🐻' },
+        { name: 'Milo',    emoji: '🐱' },
+        { name: 'Daisy',   emoji: '🦆' },
+        { name: 'Oliver',  emoji: '🦉' }
       ];
 
       /* =========================================================================
-         2. STATE & PERSISTENCE
+         2. STATE, CROP MASTERY & V2 -> V3 SAVE MIGRATION
       ========================================================================= */
       function createDefaultState() {
         const now = Date.now();
         return {
-          version: 2,
+          version: 3,
           farmName: 'Pocket Meadow',
           level: 1,
           xp: 0,
-          coins: 120,
+          coins: 140,
           gems: 5,
-          gridSize: 8, // 8x8 initial homestead, expandable to 10x10 and 12x12
+          gridSize: 10, // Starts at 10x10, expands via 5 Land Deeds up to 24x24
           tiles: {
-            '2,2': { kind: 'plot', cropId: 'wheat', plantedAt: now - 5500, durationMs: 8000, watered: false },
-            '3,2': { kind: 'plot', cropId: 'wheat', plantedAt: now - 2500, durationMs: 8000, watered: false },
-            '2,3': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
-            '3,3': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
-            '1,5': { kind: 'tree', itemId: 'apple_tree', lastReadyAt: now - 15000, rot: 0 },
-            '5,2': { kind: 'animal', itemId: 'chicken', lastReadyAt: now - 12000, rot: 0 },
-            '0,6': { kind: 'decor', itemId: 'fence', rot: 0 },
-            '1,6': { kind: 'decor', itemId: 'flowers', rot: 0 }
+            '3,3': { kind: 'plot', cropId: 'wheat', plantedAt: now - 5500, durationMs: 8000, watered: false },
+            '4,3': { kind: 'plot', cropId: 'wheat', plantedAt: now - 2500, durationMs: 8000, watered: false },
+            '3,4': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '4,4': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '2,6': { kind: 'tree', itemId: 'cherry_tree', lastReadyAt: now - 16000, rot: 0 },
+            '6,3': { kind: 'animal', itemId: 'chicken', lastReadyAt: now - 14000, rot: 0 },
+            '1,7': { kind: 'decor', itemId: 'fence', rot: 0 },
+            '2,7': { kind: 'decor', itemId: 'flowers', rot: 0 }
           },
           barn: {
             wheat: 3,
-            apple: 1
+            cherry: 1
+          },
+          mastery: {
+            wheat: 2
           },
           stand: {
             unlockedSlots: 3,
@@ -1208,16 +1305,22 @@
         const base = createDefaultState();
         if (!raw || typeof raw !== 'object') return base;
 
+        const validSizes = [8, 10, 12, 14, 16, 20, 24];
+        let gridSize = validSizes.includes(Number(raw.gridSize)) ? Number(raw.gridSize) : 10;
+        // Upgrade old v2 8x8 starter farms smoothly to 10x10 without losing coordinates
+        if ((Number(raw.version) || 2) < 3 && gridSize < 10) gridSize = 10;
+
         const state = {
-          version: 2,
+          version: 3,
           farmName: typeof raw.farmName === 'string' && raw.farmName.trim() ? raw.farmName.trim().slice(0, 24) : base.farmName,
           level: Math.max(1, Math.min(99, Number(raw.level) || 1)),
           xp: Math.max(0, Number(raw.xp) || 0),
           coins: Math.max(0, Math.floor(Number(raw.coins) ?? base.coins)),
           gems: Math.max(0, Math.floor(Number(raw.gems) ?? base.gems)),
-          gridSize: [8, 10, 12].includes(Number(raw.gridSize)) ? Number(raw.gridSize) : 8,
+          gridSize,
           tiles: {},
           barn: {},
+          mastery: {},
           stand: {
             unlockedSlots: Math.max(3, Math.min(6, Math.floor(Number(raw.stand?.unlockedSlots) || 3))),
             priceTier: PRICE_TIERS[raw.stand?.priceTier] ? raw.stand.priceTier : 'fair',
@@ -1231,6 +1334,9 @@
           },
           lastSavedAt: Number(raw.lastSavedAt) || Date.now()
         };
+
+        // Map legacy v2 tree IDs seamlessly
+        const legacyTreeMap = { apple_tree: 'cherry_tree' };
 
         if (raw.tiles && typeof raw.tiles === 'object') {
           for (const [key, val] of Object.entries(raw.tiles)) {
@@ -1247,18 +1353,27 @@
                 durationMs: crop ? Math.max(1000, Number(val.durationMs) || CROPS[crop].growSec * 1000) : 0,
                 watered: Boolean(val.watered)
               };
-            } else if (val.kind === 'tree' && TREES[val.itemId]) {
-              state.tiles[key] = {
-                kind: 'tree',
-                itemId: val.itemId,
-                lastReadyAt: Number(val.lastReadyAt) || Date.now(),
-                rot: (Number(val.rot) || 0) % 4
-              };
+            } else if (val.kind === 'tree') {
+              const tid = TREES[val.itemId] ? val.itemId : legacyTreeMap[val.itemId];
+              if (tid) {
+                state.tiles[key] = {
+                  kind: 'tree',
+                  itemId: tid,
+                  lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                  rot: (Number(val.rot) || 0) % 4
+                };
+              }
             } else if (val.kind === 'animal' && ANIMALS[val.itemId]) {
               state.tiles[key] = {
                 kind: 'animal',
                 itemId: val.itemId,
                 lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                rot: (Number(val.rot) || 0) % 4
+              };
+            } else if (val.kind === 'building' && BUILDINGS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'building',
+                itemId: val.itemId,
                 rot: (Number(val.rot) || 0) % 4
               };
             } else if (val.kind === 'decor' && DECORS[val.itemId]) {
@@ -1274,6 +1389,12 @@
         if (raw.barn && typeof raw.barn === 'object') {
           for (const [id, q] of Object.entries(raw.barn)) {
             if (GOODS[id] && Number(q) > 0) state.barn[id] = Math.floor(Number(q));
+          }
+        }
+
+        if (raw.mastery && typeof raw.mastery === 'object') {
+          for (const [id, count] of Object.entries(raw.mastery)) {
+            if (CROPS[id] && Number(count) > 0) state.mastery[id] = Math.floor(Number(count));
           }
         }
 
@@ -1293,66 +1414,12 @@
         return state;
       }
 
-      let gameState = loadGameState();
-
-      function loadGameState() {
-        try {
-          const str = localStorage.getItem(STORAGE_KEY);
-          if (!str) {
-            const fresh = createDefaultState();
-            ensureOrders(fresh);
-            return fresh;
-          }
-          const parsed = normalizeState(JSON.parse(str));
-          ensureOrders(parsed);
-          simulateOfflineStandSales(parsed);
-          return parsed;
-        } catch (e) {
-          const fallback = createDefaultState();
-          ensureOrders(fallback);
-          return fallback;
-        }
-      }
-
-      function saveGameState() {
-        try {
-          gameState.lastSavedAt = Date.now();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
-        } catch (e) {}
-      }
-
-      function simulateOfflineStandSales(state) {
-        const elapsed = Date.now() - (state.lastSavedAt || Date.now());
-        if (elapsed < 5000) return;
-        const visits = Math.min(20, Math.floor(elapsed / 9500));
-        let earned = 0;
-        let sold = 0;
-
-        for (let i = 0; i < visits; i++) {
-          const avail = state.stand.slots.map((s, idx) => (s && s.qty > 0 ? idx : -1)).filter(idx => idx !== -1);
-          if (avail.length === 0) break;
-          const idx = avail[Math.floor(Math.random() * avail.length)];
-          const slot = state.stand.slots[idx];
-          const mult = PRICE_TIERS[state.stand.priceTier]?.mult || 1.15;
-          const price = Math.max(1, Math.round(GOODS[slot.itemId].sellVal * mult));
-          slot.qty -= 1;
-          earned += price;
-          sold += 1;
-          if (slot.qty <= 0) state.stand.slots[idx] = null;
-        }
-
-        if (earned > 0) {
-          state.stand.tillCoins += earned;
-          setTimeout(() => showToast(`🌙 While away, villagers bought ${sold} stand items (+🪙${earned} in Till)!`), 700);
-        }
-      }
-
       /* =========================================================================
          3. SOUND SYNTHESIZER
       ========================================================================= */
       let audioCtx = null;
       function playSfx(kind) {
-        if (gameState.settings.muted) return;
+        if (!gameState || gameState.settings.muted) return;
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1412,35 +1479,68 @@
       }
 
       /* =========================================================================
-         4. STATS, APPEAL, XP & TOWN ORDERS
+         4. MASTERY STARS, BARN CAPACITY, APPEAL & TOWN ORDERS
       ========================================================================= */
-      function xpNeeded(lv) {
-        return Math.round(35 + Math.pow(lv, 1.45) * 18);
+      function getMasteryInfo(cropId, state = gameState) {
+        const harvested = state.mastery?.[cropId] || 0;
+        if (harvested >= 30) return { stars: 3, mult: 1.35, bonusYieldChance: 0.35, nextAt: null, harvested };
+        if (harvested >= 15) return { stars: 2, mult: 1.20, bonusYieldChance: 0.20, nextAt: 30, harvested };
+        if (harvested >= 5)  return { stars: 1, mult: 1.10, bonusYieldChance: 0.10, nextAt: 15, harvested };
+        return { stars: 0, mult: 1.0, bonusYieldChance: 0, nextAt: 5, harvested };
       }
 
-      function computeAppeal() {
-        let appeal = 8 + gameState.level * 2;
-        for (const tile of Object.values(gameState.tiles)) {
+      function computeBarnCapacity(state = gameState) {
+        let silos = 0;
+        for (const tile of Object.values(state.tiles)) {
+          if (tile.kind === 'building' && tile.itemId === 'silo') silos++;
+        }
+        return 60 + silos * 40;
+      }
+
+      function computeBarnTotal(state = gameState) {
+        return Object.values(state.barn).reduce((s, q) => s + (q > 0 ? q : 0), 0);
+      }
+
+      function computeAppeal(state = gameState) {
+        let appeal = 8 + state.level * 2;
+        if (state.gridSize >= 12) appeal += 12;
+        if (state.gridSize >= 14) appeal += 24;
+        if (state.gridSize >= 16) appeal += 40;
+        if (state.gridSize >= 20) appeal += 65;
+        if (state.gridSize >= 24) appeal += 110;
+
+        for (const tile of Object.values(state.tiles)) {
           if (tile.kind === 'tree' && TREES[tile.itemId]) appeal += TREES[tile.itemId].appeal;
           if (tile.kind === 'animal' && ANIMALS[tile.itemId]) appeal += ANIMALS[tile.itemId].appeal;
+          if (tile.kind === 'building' && BUILDINGS[tile.itemId]) appeal += BUILDINGS[tile.itemId].appeal;
           if (tile.kind === 'decor' && DECORS[tile.itemId]) appeal += DECORS[tile.itemId].appeal;
         }
-        const variety = new Set(gameState.stand.slots.filter(Boolean).map(s => s.itemId)).size;
+        const variety = new Set(state.stand.slots.filter(Boolean).map(s => s.itemId)).size;
         appeal += variety * 3;
         return appeal;
       }
 
-      function computeNpcIntervalMs() {
-        const appeal = computeAppeal();
-        const speedMult = PRICE_TIERS[gameState.stand.priceTier]?.speed || 1;
-        return Math.round(Math.max(3200, 9800 - appeal * 85) / speedMult);
+      function computeAppealTipBonus(state = gameState) {
+        return Math.min(0.65, computeAppeal(state) * 0.0025);
       }
 
-      function unitStandPrice(itemId) {
+      function computeNpcIntervalMs(state = gameState) {
+        const appeal = computeAppeal(state);
+        const speedMult = PRICE_TIERS[state.stand.priceTier]?.speed || 1;
+        return Math.round(Math.max(2800, 9600 - appeal * 28) / speedMult);
+      }
+
+      function unitStandPrice(itemId, state = gameState) {
         const g = GOODS[itemId];
         if (!g) return 5;
-        const mult = PRICE_TIERS[gameState.stand.priceTier]?.mult || 1.15;
-        return Math.max(1, Math.round(g.sellVal * mult));
+        const tierMult = PRICE_TIERS[state.stand.priceTier]?.mult || 1.15;
+        const masteryMult = CROPS[itemId] ? getMasteryInfo(itemId, state).mult : 1.0;
+        const tipMult = 1 + computeAppealTipBonus(state);
+        return Math.max(1, Math.round(g.sellVal * tierMult * masteryMult * tipMult));
+      }
+
+      function xpNeeded(lv) {
+        return Math.round(35 + Math.pow(lv, 1.48) * 18);
       }
 
       function grantXp(amount, gx, gy) {
@@ -1450,7 +1550,7 @@
           gameState.xp -= xpNeeded(gameState.level);
           gameState.level += 1;
           gameState.gems += 2;
-          gameState.coins += gameState.level * 15;
+          gameState.coins += gameState.level * 25;
           leveled = true;
         }
         if (gx !== undefined && gy !== undefined) {
@@ -1458,17 +1558,32 @@
         }
         if (leveled) {
           playSfx('levelup');
-          showToast(`🎉 Level ${gameState.level}! +2 💵 & +🪙${gameState.level * 15}!`);
+          showToast(`🎉 Level ${gameState.level}! +2 💵 & +🪙${gameState.level * 25}!`);
         }
       }
 
-      function generateOrder(lv) {
+      function getPlacedBuildingSet(state = gameState) {
+        const set = new Set();
+        for (const tile of Object.values(state.tiles)) {
+          if (tile.kind === 'building') set.add(tile.itemId);
+        }
+        return set;
+      }
+
+      function generateOrder(lv, state = gameState) {
+        const placedBuildings = getPlacedBuildingSet(state);
         const pool = Object.values(GOODS).filter(g => {
           if (CROPS[g.id]) return CROPS[g.id].unlockLv <= lv;
-          if (g.id === 'apple' || g.id === 'egg') return true;
-          if (g.id === 'cherry' || g.id === 'wool') return lv >= 2;
-          if (g.id === 'lemon' || g.id === 'milk') return lv >= 3;
-          if (g.id === 'truffle') return lv >= 4;
+          if (g.id === 'apple' || g.id === 'cherry' || g.id === 'egg') return true;
+          if (g.id === 'peach' || g.id === 'milk') return lv >= 2;
+          if (g.id === 'lemon' || g.id === 'honey') return lv >= 4;
+          if (g.id === 'avocado' || g.id === 'wool') return lv >= 6;
+          if (g.id === 'maple_syrup' || g.id === 'truffle') return lv >= 8;
+          if (g.id === 'olive' || g.id === 'alpaca_fleece') return lv >= 11;
+          if (g.id === 'golden_apple' || g.id === 'plume') return lv >= 14;
+          // Crafted goods only requested if player owns the workshop
+          const rec = RECIPES.find(r => r.outId === g.id);
+          if (rec) return placedBuildings.has(rec.building);
           return false;
         });
         const item = pool[Math.floor(Math.random() * pool.length)] || GOODS.wheat;
@@ -1480,51 +1595,266 @@
           villagerEmoji: v.emoji,
           itemId: item.id,
           qty,
-          coins: Math.round(item.sellVal * qty * 1.45) + 12,
-          xp: Math.round(item.xp * qty * 1.35) + 6,
+          coins: Math.round(item.sellVal * qty * 1.48) + 15,
+          xp: Math.round(item.xp * qty * 1.35) + 8,
           gems: Math.random() < 0.35 ? 1 : 0
         };
       }
 
       function ensureOrders(state = gameState) {
         while (state.orders.length < 3) {
-          state.orders.push(generateOrder(state.level));
+          state.orders.push(generateOrder(state.level, state));
         }
       }
 
+      function createDefaultState() {
+        const now = Date.now();
+        const st = {
+          version: 3,
+          farmName: 'Pocket Meadow',
+          level: 1,
+          xp: 0,
+          coins: 140,
+          gems: 5,
+          gridSize: 10, // Starts at 10x10, expands via 5 Land Deeds up to 24x24
+          tiles: {
+            '3,3': { kind: 'plot', cropId: 'wheat', plantedAt: now - 5500, durationMs: 8000, watered: false },
+            '4,3': { kind: 'plot', cropId: 'wheat', plantedAt: now - 2500, durationMs: 8000, watered: false },
+            '3,4': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '4,4': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '2,6': { kind: 'tree', itemId: 'cherry_tree', lastReadyAt: now - 16000, rot: 0 },
+            '6,3': { kind: 'animal', itemId: 'chicken', lastReadyAt: now - 14000, rot: 0 },
+            '1,7': { kind: 'decor', itemId: 'fence', rot: 0 },
+            '2,7': { kind: 'decor', itemId: 'flowers', rot: 0 }
+          },
+          barn: {
+            wheat: 3,
+            cherry: 1
+          },
+          mastery: {
+            wheat: 2
+          },
+          stand: {
+            unlockedSlots: 3,
+            priceTier: 'fair',
+            tillCoins: 0,
+            slots: [
+              { itemId: 'wheat', qty: 2 },
+              null,
+              null
+            ]
+          },
+          orders: [],
+          settings: {
+            muted: false,
+            turboFarmer: true
+          },
+          lastSavedAt: now
+        };
+        ensureOrders(st);
+        return st;
+      }
+
+      function normalizeState(raw) {
+        const base = createDefaultState();
+        if (!raw || typeof raw !== 'object') return base;
+
+        const validSizes = [8, 10, 12, 14, 16, 20, 24];
+        let gridSize = validSizes.includes(Number(raw.gridSize)) ? Number(raw.gridSize) : 10;
+        // Upgrade old v2 8x8 starter farms smoothly to 10x10 without losing coordinates
+        if ((Number(raw.version) || 2) < 3 && gridSize < 10) gridSize = 10;
+
+        const state = {
+          version: 3,
+          farmName: typeof raw.farmName === 'string' && raw.farmName.trim() ? raw.farmName.trim().slice(0, 24) : base.farmName,
+          level: Math.max(1, Math.min(99, Number(raw.level) || 1)),
+          xp: Math.max(0, Number(raw.xp) || 0),
+          coins: Math.max(0, Math.floor(Number(raw.coins) ?? base.coins)),
+          gems: Math.max(0, Math.floor(Number(raw.gems) ?? base.gems)),
+          gridSize,
+          tiles: {},
+          barn: {},
+          mastery: {},
+          stand: {
+            unlockedSlots: Math.max(3, Math.min(6, Math.floor(Number(raw.stand?.unlockedSlots) || 3))),
+            priceTier: PRICE_TIERS[raw.stand?.priceTier] ? raw.stand.priceTier : 'fair',
+            tillCoins: Math.max(0, Math.floor(Number(raw.stand?.tillCoins) || 0)),
+            slots: []
+          },
+          orders: [],
+          settings: {
+            muted: Boolean(raw.settings?.muted),
+            turboFarmer: raw.settings?.turboFarmer !== false
+          },
+          lastSavedAt: Number(raw.lastSavedAt) || Date.now()
+        };
+
+        // Map legacy v2 tree IDs seamlessly
+        const legacyTreeMap = { apple_tree: 'cherry_tree' };
+
+        if (raw.tiles && typeof raw.tiles === 'object') {
+          for (const [key, val] of Object.entries(raw.tiles)) {
+            const [gx, gy] = key.split(',').map(Number);
+            if (!Number.isInteger(gx) || !Number.isInteger(gy) || gx < 0 || gy < 0 || gx >= state.gridSize || gy >= state.gridSize) continue;
+            if (!val || typeof val !== 'object') continue;
+
+            if (val.kind === 'plot') {
+              const crop = val.cropId && CROPS[val.cropId] ? val.cropId : null;
+              state.tiles[key] = {
+                kind: 'plot',
+                cropId: crop,
+                plantedAt: crop ? (Number(val.plantedAt) || Date.now()) : 0,
+                durationMs: crop ? Math.max(1000, Number(val.durationMs) || CROPS[crop].growSec * 1000) : 0,
+                watered: Boolean(val.watered)
+              };
+            } else if (val.kind === 'tree') {
+              const tid = TREES[val.itemId] ? val.itemId : legacyTreeMap[val.itemId];
+              if (tid) {
+                state.tiles[key] = {
+                  kind: 'tree',
+                  itemId: tid,
+                  lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                  rot: (Number(val.rot) || 0) % 4
+                };
+              }
+            } else if (val.kind === 'animal' && ANIMALS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'animal',
+                itemId: val.itemId,
+                lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                rot: (Number(val.rot) || 0) % 4
+              };
+            } else if (val.kind === 'building' && BUILDINGS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'building',
+                itemId: val.itemId,
+                rot: (Number(val.rot) || 0) % 4
+              };
+            } else if (val.kind === 'decor' && DECORS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'decor',
+                itemId: val.itemId,
+                rot: (Number(val.rot) || 0) % 4
+              };
+            }
+          }
+        }
+
+        if (raw.barn && typeof raw.barn === 'object') {
+          for (const [id, q] of Object.entries(raw.barn)) {
+            if (GOODS[id] && Number(q) > 0) state.barn[id] = Math.floor(Number(q));
+          }
+        }
+
+        if (raw.mastery && typeof raw.mastery === 'object') {
+          for (const [id, count] of Object.entries(raw.mastery)) {
+            if (CROPS[id] && Number(count) > 0) state.mastery[id] = Math.floor(Number(count));
+          }
+        }
+
+        for (let i = 0; i < state.stand.unlockedSlots; i++) {
+          const s = raw.stand?.slots?.[i];
+          if (s && GOODS[s.itemId] && Number(s.qty) > 0) {
+            state.stand.slots.push({ itemId: s.itemId, qty: Math.floor(Number(s.qty)) });
+          } else {
+            state.stand.slots.push(null);
+          }
+        }
+
+        if (Array.isArray(raw.orders)) {
+          state.orders = raw.orders.slice(0, 3).filter(o => o && GOODS[o.itemId] && o.qty > 0);
+        }
+        ensureOrders(state);
+
+        return state;
+      }
+
+      function simulateOfflineStandSales(state) {
+        const elapsed = Date.now() - (state.lastSavedAt || Date.now());
+        if (elapsed < 5000) return 0;
+        const visits = Math.min(24, Math.floor(elapsed / 9000));
+        let earned = 0;
+        let sold = 0;
+
+        for (let i = 0; i < visits; i++) {
+          const avail = state.stand.slots.map((s, idx) => (s && s.qty > 0 ? idx : -1)).filter(idx => idx !== -1);
+          if (avail.length === 0) break;
+          const idx = avail[Math.floor(Math.random() * avail.length)];
+          const slot = state.stand.slots[idx];
+          const price = unitStandPrice(slot.itemId, state);
+          slot.qty -= 1;
+          earned += price;
+          sold += 1;
+          if (slot.qty <= 0) state.stand.slots[idx] = null;
+        }
+
+        if (earned > 0) {
+          state.stand.tillCoins += earned;
+          setTimeout(() => showToast(`🌙 While away, villagers bought ${sold} stand items (+🪙${earned} in Till)!`), 750);
+        }
+        return earned;
+      }
+
+      function loadGameState() {
+        try {
+          let str = localStorage.getItem(STORAGE_KEY_V3);
+          let migratedFromV2 = false;
+          if (!str) {
+            str = localStorage.getItem(STORAGE_KEY_V2);
+            if (str) migratedFromV2 = true;
+          }
+          if (!str) {
+            return createDefaultState();
+          }
+          const parsed = normalizeState(JSON.parse(str));
+          simulateOfflineStandSales(parsed);
+          if (migratedFromV2) {
+            setTimeout(() => showToast('✨ Migrated your v2 Homestead to Pocket Meadow v3!'), 600);
+          }
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      // Initialize gameState after all helper functions and constants are declared
+      let gameState = loadGameState();
+
+      function saveGameState() {
+        try {
+          gameState.lastSavedAt = Date.now();
+          localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(gameState));
+        } catch (e) {}
+      }
+
       /* =========================================================================
-         5. ISOMETRIC ENGINE, FARMER AVATAR, QUEUE & PARTICLES
+         5. ISOMETRIC ENGINE, FARMER AVATAR & PARTICLES
       ========================================================================= */
       const canvas = document.getElementById('isoCanvas');
       const ctx = canvas.getContext('2d');
 
-      const TILE_W = 76;
-      const TILE_H = 38;
-
       const camera = {
         x: 0,
         y: 0,
-        zoom: 1.0,
+        zoom: 0.95,
         initialized: false
       };
 
-      // Active tool & equipped market item
-      let activeTool = 'smart'; // 'smart' | 'plow' | 'move' | 'clear' | 'place'
+      // Explicit finite-control tools: 'pan' (default safe), 'farm', 'plow', 'move', 'clear', 'place'
+      let activeTool = 'pan';
       let equippedSeedId = 'wheat';
-      let pendingPlaceItem = null; // { kind: 'tree'|'animal'|'decor', itemId: string }
-      let movingTileData = null;   // { kind, itemId, lastReadyAt, rot }
+      let pendingPlaceItem = null;
+      let movingTileData = null;
       let hoveredTile = null;
 
-      // Click-Ahead Farmer Avatar & Action Queue
       const farmer = {
-        gx: 3.5,
-        gy: 3.5,
+        gx: 4.5,
+        gy: 4.5,
         swingTimer: 0,
         bobPhase: 0
       };
-      const taskQueue = []; // [{ gx, gy, action }]
+      const taskQueue = [];
 
-      // Particles, Floating Texts, and Visiting Roadside NPCs
       const particles = [];
       const floatingTexts = [];
       const npcWalkers = [];
@@ -1553,7 +1883,8 @@
         };
       }
 
-      function centerCamera(smooth = false) {
+      function centerCamera() {
+        if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
         const mid = (gameState.gridSize - 1) / 2;
         const centerIso = gridToIso(mid, mid);
@@ -1592,7 +1923,7 @@
       }
 
       /* =========================================================================
-         6. TILE INTERACTION & FARMER ACTION QUEUEING
+         6. FINITE-CONTROL TILE ACTIONS (ZERO ACCIDENTAL TILLING!)
       ========================================================================= */
       function tileKey(gx, gy) {
         return `${gx},${gy}`;
@@ -1602,10 +1933,57 @@
         return gx >= 0 && gy >= 0 && gx < gameState.gridSize && gy < gameState.gridSize;
       }
 
+      function inspectTileAt(gx, gy) {
+        const tile = gameState.tiles[tileKey(gx, gy)];
+        const now = Date.now();
+        if (!tile) {
+          showToast(`🌿 Empty Meadow (${gx + 1}, ${gy + 1}) — Switch to Plow 🚜 to till`);
+          return;
+        }
+        if (tile.kind === 'plot') {
+          if (!tile.cropId) {
+            showToast(`🟫 Plowed Soil — Switch to Farm 🌱 to plant ${CROPS[equippedSeedId].name}`);
+          } else {
+            const c = CROPS[tile.cropId];
+            const rem = Math.max(0, Math.ceil((tile.durationMs - (now - tile.plantedAt)) / 1000));
+            const m = getMasteryInfo(c.id);
+            const stars = m.stars > 0 ? ` ${'★'.repeat(m.stars)}` : '';
+            if (rem === 0) {
+              showToast(`✨ ${c.emoji} ${c.name}${stars} is RIPE! Switch to Farm 🌱 to harvest`);
+            } else {
+              showToast(`${c.emoji} ${c.name}${stars} — ${rem}s left ${tile.watered ? '(💧 Watered)' : ''}`);
+            }
+          }
+        } else if (tile.kind === 'tree') {
+          const def = TREES[tile.itemId];
+          const rem = Math.max(0, Math.ceil((def.cycleSec * 1000 - (now - tile.lastReadyAt)) / 1000));
+          showToast(rem === 0 ? `${def.emoji} ${def.name} is RIPE! Switch to Farm 🌱 to pick` : `${def.emoji} ${def.name} — ready in ${rem}s`);
+        } else if (tile.kind === 'animal') {
+          const def = ANIMALS[tile.itemId];
+          const rem = Math.max(0, Math.ceil((def.cycleSec * 1000 - (now - tile.lastReadyAt)) / 1000));
+          showToast(rem === 0 ? `${def.emoji} ${def.name} has produce ready! Switch to Farm 🌱` : `${def.emoji} ${def.name} — ready in ${rem}s`);
+        } else if (tile.kind === 'building') {
+          const def = BUILDINGS[tile.itemId];
+          if (def.id === 'silo') {
+            showToast(`🗼 Grain Silo (+40 Barn Cap · Total: ${computeBarnCapacity()})`);
+          } else {
+            openModal('standModal');
+            renderStandModal();
+            showToast(`${def.emoji} ${def.name} — Craft artisan goods below!`);
+          }
+        } else if (tile.kind === 'decor') {
+          const def = DECORS[tile.itemId];
+          showToast(`${def.emoji} ${def.name} (+${def.appeal} 🌸 Appeal)`);
+        }
+      }
+
       function enqueueTileAction(gx, gy) {
         if (!isInsideGrid(gx, gy)) return;
 
-        // Instant Move/Place tools execute immediately on tap
+        if (activeTool === 'pan') {
+          inspectTileAt(gx, gy);
+          return;
+        }
         if (activeTool === 'place' && pendingPlaceItem) {
           placeMarketItemAt(gx, gy);
           return;
@@ -1618,18 +1996,19 @@
         const key = tileKey(gx, gy);
         const tile = gameState.tiles[key];
         const now = Date.now();
-
-        // Determine smart or explicit action
         let action = null;
+
         if (activeTool === 'plow') {
-          if (!tile) action = 'plow';
-        } else if (activeTool === 'clear') {
-          if (tile) action = 'clear';
-        } else {
-          // Smart Multi-Tool
+          // Dedicated Plow tool ONLY tills empty grass
           if (!tile) {
             action = 'plow';
-          } else if (tile.kind === 'plot') {
+          }
+        } else if (activeTool === 'clear') {
+          if (tile) action = 'clear';
+        } else if (activeTool === 'farm') {
+          // Dedicated Farm tool ONLY interacts with plots, trees, animals, or buildings — NEVER plows grass!
+          if (!tile) return;
+          if (tile.kind === 'plot') {
             if (!tile.cropId) {
               action = 'plant';
             } else if (now - tile.plantedAt >= tile.durationMs) {
@@ -1647,7 +2026,7 @@
               action = 'collect_tree';
             } else {
               const rem = Math.max(1, Math.ceil((def.cycleSec * 1000 - (now - tile.lastReadyAt)) / 1000));
-              showToast(`🌳 ${def.name} ready in ${rem}s`);
+              showToast(`${def.emoji} ${def.name} ready in ${rem}s`);
               return;
             }
           } else if (tile.kind === 'animal') {
@@ -1659,19 +2038,27 @@
               showToast(`${def.emoji} ${def.name} ready in ${rem}s`);
               return;
             }
-          } else if (tile.kind === 'decor') {
-            showToast(`${DECORS[tile.itemId].emoji} ${DECORS[tile.itemId].name} (+${DECORS[tile.itemId].appeal} 🌸)`);
+          } else if (tile.kind === 'building') {
+            inspectTileAt(gx, gy);
             return;
           }
         }
 
         if (!action) return;
-
-        // Avoid duplicate queue entries on the exact same tile
-        const existingIdx = taskQueue.findIndex(t => t.gx === gx && t.gy === gy);
-        if (existingIdx !== -1) return;
-
+        if (taskQueue.some(t => t.gx === gx && t.gy === gy)) return;
         taskQueue.push({ gx, gy, action });
+      }
+
+      function addHarvestToBarn(itemId, qty = 1) {
+        const cap = computeBarnCapacity();
+        const cur = computeBarnTotal();
+        if (cur >= cap) {
+          showToast(`⚠️ Barn full (${cur}/${cap})! Sell items at Stand or build a Grain Silo.`);
+          return false;
+        }
+        const addable = Math.min(qty, cap - cur);
+        gameState.barn[itemId] = (gameState.barn[itemId] || 0) + addable;
+        return true;
       }
 
       function executeQueuedTask(task) {
@@ -1724,22 +2111,34 @@
           if (!tile || tile.kind !== 'plot' || !tile.cropId) return;
           if (now - tile.plantedAt < tile.durationMs) return;
           const crop = CROPS[tile.cropId];
-          gameState.barn[crop.id] = (gameState.barn[crop.id] || 0) + 1;
+          const prevStars = getMasteryInfo(crop.id).stars;
+          const mInfo = getMasteryInfo(crop.id);
+          const bonusYield = Math.random() < mInfo.bonusYieldChance ? 2 : 1;
+
+          if (!addHarvestToBarn(crop.id, bonusYield)) return;
+
+          gameState.mastery[crop.id] = (gameState.mastery[crop.id] || 0) + 1;
+          const newStars = getMasteryInfo(crop.id).stars;
+
           tile.cropId = null;
           tile.plantedAt = 0;
           tile.durationMs = 0;
           tile.watered = false;
           playSfx('harvest');
           spawnBurstParticles(gx, gy, crop.color, 10);
-          addFloatingText(`+1 ${crop.emoji}`, gx, gy, '#ffe866');
+          addFloatingText(`+${bonusYield} ${crop.emoji}`, gx, gy, '#ffe866');
           grantXp(crop.xp, gx, gy);
+
+          if (newStars > prevStars) {
+            showToast(`⭐ ${crop.name} reached Mastery ${'★'.repeat(newStars)}! Higher value & yield!`);
+          }
         } else if (action === 'collect_tree') {
           if (!tile || tile.kind !== 'tree') return;
           const def = TREES[tile.itemId];
           if (now - tile.lastReadyAt < def.cycleSec * 1000) return;
-          tile.lastReadyAt = now;
           const prod = GOODS[def.produceId];
-          gameState.barn[prod.id] = (gameState.barn[prod.id] || 0) + 1;
+          if (!addHarvestToBarn(prod.id, 1)) return;
+          tile.lastReadyAt = now;
           playSfx('harvest');
           spawnBurstParticles(gx, gy, def.fruitColor, 10);
           addFloatingText(`+1 ${prod.emoji}`, gx, gy, '#ffe866');
@@ -1748,9 +2147,9 @@
           if (!tile || tile.kind !== 'animal') return;
           const def = ANIMALS[tile.itemId];
           if (now - tile.lastReadyAt < def.cycleSec * 1000) return;
-          tile.lastReadyAt = now;
           const prod = GOODS[def.produceId];
-          gameState.barn[prod.id] = (gameState.barn[prod.id] || 0) + 1;
+          if (!addHarvestToBarn(prod.id, 1)) return;
+          tile.lastReadyAt = now;
           playSfx('harvest');
           spawnBurstParticles(gx, gy, '#ffffff', 10);
           addFloatingText(`+1 ${prod.emoji}`, gx, gy, '#ffe866');
@@ -1760,6 +2159,7 @@
           let refund = 0;
           if (tile.kind === 'tree') refund = Math.round(TREES[tile.itemId].cost * 0.5);
           if (tile.kind === 'animal') refund = Math.round(ANIMALS[tile.itemId].cost * 0.5);
+          if (tile.kind === 'building') refund = Math.round(BUILDINGS[tile.itemId].cost * 0.5);
           if (tile.kind === 'decor') refund = Math.round(DECORS[tile.itemId].cost * 0.5);
           delete gameState.tiles[key];
           if (refund > 0) {
@@ -1783,7 +2183,7 @@
           return;
         }
         const { kind, itemId } = pendingPlaceItem;
-        const catalog = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : DECORS;
+        const catalog = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : kind === 'building' ? BUILDINGS : DECORS;
         const def = catalog[itemId];
         if (!def) return;
         if (gameState.coins < def.cost) {
@@ -1795,18 +2195,17 @@
         if (kind === 'tree' || kind === 'animal') {
           gameState.tiles[key] = { kind, itemId, lastReadyAt: Date.now(), rot: 0 };
         } else {
-          gameState.tiles[key] = { kind: 'decor', itemId, rot: 0 };
+          gameState.tiles[key] = { kind, itemId, rot: 0 };
         }
 
         playSfx('levelup');
         spawnBurstParticles(gx, gy, '#ffe266', 12);
         addFloatingText(`${def.emoji} Placed!`, gx, gy, '#ffe566');
-        grantXp(10);
+        grantXp(12);
 
-        // Keep placing decor/fences easily if player still has coins, otherwise return to smart tool
         if (kind !== 'decor' || gameState.coins < def.cost) {
           pendingPlaceItem = null;
-          setTool('smart');
+          setTool('pan');
         }
         saveGameState();
         updateHud();
@@ -1818,13 +2217,13 @@
 
         if (!movingTileData) {
           if (!existing) {
-            showToast('✋ Tap a tree, animal, plot, or decor to pick it up!');
+            showToast('🔄 Tap a placed object or plot to pick it up!');
             return;
           }
           movingTileData = { ...existing };
           delete gameState.tiles[key];
           playSfx('tap');
-          showToast('✋ Picked up! Tap any empty grass tile to place.');
+          showToast('🔄 Picked up! Tap any empty grass tile to place.');
           updateHud();
         } else {
           if (existing) {
@@ -1850,7 +2249,10 @@
           const [gx, gy] = key.split(',').map(Number);
           if (tile.kind === 'plot' && tile.cropId && now - tile.plantedAt >= tile.durationMs) {
             const c = CROPS[tile.cropId];
-            gameState.barn[c.id] = (gameState.barn[c.id] || 0) + 1;
+            const mInfo = getMasteryInfo(c.id);
+            const bonusYield = Math.random() < mInfo.bonusYieldChance ? 2 : 1;
+            if (!addHarvestToBarn(c.id, bonusYield)) break;
+            gameState.mastery[c.id] = (gameState.mastery[c.id] || 0) + 1;
             tile.cropId = null;
             tile.plantedAt = 0;
             tile.durationMs = 0;
@@ -1861,9 +2263,9 @@
           } else if (tile.kind === 'tree') {
             const def = TREES[tile.itemId];
             if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
-              tile.lastReadyAt = now;
               const p = GOODS[def.produceId];
-              gameState.barn[p.id] = (gameState.barn[p.id] || 0) + 1;
+              if (!addHarvestToBarn(p.id, 1)) break;
+              tile.lastReadyAt = now;
               totalXp += p.xp;
               count++;
               spawnBurstParticles(gx, gy, def.fruitColor, 6);
@@ -1871,9 +2273,9 @@
           } else if (tile.kind === 'animal') {
             const def = ANIMALS[tile.itemId];
             if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
-              tile.lastReadyAt = now;
               const p = GOODS[def.produceId];
-              gameState.barn[p.id] = (gameState.barn[p.id] || 0) + 1;
+              if (!addHarvestToBarn(p.id, 1)) break;
+              tile.lastReadyAt = now;
               totalXp += p.xp;
               count++;
               spawnBurstParticles(gx, gy, '#ffffff', 6);
@@ -1913,14 +2315,13 @@
         if (slot.qty <= 0) gameState.stand.slots[idx] = null;
 
         gameState.stand.tillCoins += earned;
-        grantXp(Math.max(2, Math.round(good.xp * 0.4 * qty)));
+        grantXp(Math.max(2, Math.round(good.xp * 0.35 * qty)));
 
         const v = VILLAGERS[Math.floor(Math.random() * VILLAGERS.length)];
         npcWalkers.push({
           villager: v,
           bubble: `${qty}×${good.emoji} +🪙${earned}`,
-          timer: 4.2,
-          phase: 0
+          timer: 4.2
         });
         if (npcWalkers.length > 2) npcWalkers.shift();
 
@@ -1941,7 +2342,7 @@
         gameState.coins += amt;
         gameState.stand.tillCoins = 0;
         playSfx('coin');
-        addFloatingText(`+🪙${amt} Till!`, -0.8, 1.5, '#ffe566');
+        addFloatingText(`+🪙${amt} Till!`, 1.2, gameState.gridSize - 0.5, '#ffe566');
         showToast(`🪙 Collected ${amt} coins from your Roadside Stand!`);
         saveGameState();
         updateHud();
@@ -1975,7 +2376,6 @@
         const hw = w / 2;
         const hh = h / 2;
 
-        // Left face
         ctx.beginPath();
         ctx.moveTo(ix - hw, iy - height);
         ctx.lineTo(ix, iy + hh - height);
@@ -1988,7 +2388,6 @@
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        // Right face
         ctx.beginPath();
         ctx.moveTo(ix + hw, iy - height);
         ctx.lineTo(ix, iy + hh - height);
@@ -1999,13 +2398,11 @@
         ctx.fill();
         ctx.stroke();
 
-        // Top face
         drawDiamond(ix, iy - height, w, h, topColor, outline, 1.4);
       }
 
       function drawHomesteadBackdrop(nowSec) {
         const N = gameState.gridSize;
-        // Soft outer meadow grass apron
         const pad = 2.4;
         const topPt = gridToIso(-pad, -pad);
         const rightPt = gridToIso(N + pad, -pad);
@@ -2024,7 +2421,7 @@
         ctx.lineWidth = 3;
         ctx.stroke();
 
-        // Dirt roadside path along the front-left edge (gy = N + 1.1)
+        // Dirt roadside path along front-left edge
         const p1 = gridToIso(-1.8, N + 0.55);
         const p2 = gridToIso(N + 1.5, N + 0.55);
         const p3 = gridToIso(N + 1.5, N + 1.85);
@@ -2041,10 +2438,9 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Classic Red Barn & Animated Windmill behind the top corner (-1.3, -1.3)
+        // Classic Red Barn & Windmill behind top corner
         const barnIso = gridToIso(-1.25, -1.25);
         drawIsoBox(barnIso.x, barnIso.y + 10, 84, 42, 42, '#f2574d', '#d63c33', '#b52b22', '#471814');
-        // Barn gambrel roof ridge
         ctx.beginPath();
         ctx.moveTo(barnIso.x - 42, barnIso.y - 32);
         ctx.lineTo(barnIso.x, barnIso.y - 62);
@@ -2056,12 +2452,10 @@
         ctx.strokeStyle = '#471814';
         ctx.lineWidth = 1.6;
         ctx.stroke();
-        // White X barn door
         ctx.fillStyle = '#fff8eb';
         ctx.fillRect(barnIso.x + 10, barnIso.y - 18, 16, 20);
         ctx.strokeRect(barnIso.x + 10, barnIso.y - 18, 16, 20);
 
-        // Animated Windmill next to Barn
         const wmIso = gridToIso(1.2, -1.65);
         ctx.fillStyle = '#8c5830';
         ctx.strokeStyle = '#3b2412';
@@ -2075,7 +2469,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Spinning windmill blades
         ctx.save();
         ctx.translate(wmIso.x, wmIso.y - 52);
         ctx.rotate(nowSec * 0.9);
@@ -2089,10 +2482,9 @@
         }
         ctx.restore();
 
-        // Cozy Roadside Farm Stand Booth at front-left roadside (gx = 1.5, gy = N + 0.35)
+        // Roadside Farm Stand Booth
         const standIso = gridToIso(1.6, N + 0.35);
         drawIsoBox(standIso.x, standIso.y + 8, 72, 36, 22, '#e3a869', '#bd8146', '#9c6430', '#4a2b10');
-        // Striped Red & Cream Awning
         for (let s = 0; s < 5; s++) {
           const sx = standIso.x - 32 + s * 13;
           const sy = standIso.y - 26 + s * 6.5;
@@ -2104,7 +2496,6 @@
           ctx.fill();
           ctx.stroke();
         }
-        // Till badge above stand if coins are waiting
         if (gameState.stand.tillCoins > 0) {
           ctx.fillStyle = '#ffe052';
           ctx.strokeStyle = '#754c00';
@@ -2129,7 +2520,6 @@
             const grassFill = checker ? '#9ce082' : '#91d676';
             drawDiamond(iso.x, iso.y, TILE_W, TILE_H, grassFill, 'rgba(79, 138, 62, 0.32)', 1);
 
-            // Subtle clover/flower tuft on deterministic tiles
             if ((gx * 7 + gy * 13) % 5 === 0) {
               ctx.fillStyle = (gx + gy) % 3 === 0 ? '#fff699' : '#ffffff';
               ctx.beginPath();
@@ -2140,16 +2530,15 @@
           }
         }
 
-        // Highlight queued action tiles with glowing rings
         for (const q of taskQueue) {
           const iso = gridToIso(q.gx + 0.5, q.gy + 0.5);
           drawDiamond(iso.x, iso.y, TILE_W - 6, TILE_H - 3, 'rgba(255, 232, 92, 0.35)', '#ffd026', 2.2);
         }
 
-        // Hover / Active cursor tile highlight
         if (hoveredTile && isInsideGrid(hoveredTile.gx, hoveredTile.gy)) {
           const iso = gridToIso(hoveredTile.gx + 0.5, hoveredTile.gy + 0.5);
-          drawDiamond(iso.x, iso.y, TILE_W - 4, TILE_H - 2, 'rgba(255, 255, 255, 0.25)', '#ffffff', 2);
+          const ringColor = activeTool === 'plow' ? '#e3963e' : activeTool === 'farm' ? '#52e065' : activeTool === 'clear' ? '#ff6b6b' : '#ffffff';
+          drawDiamond(iso.x, iso.y, TILE_W - 4, TILE_H - 2, 'rgba(255, 255, 255, 0.22)', ringColor, 2);
         }
       }
 
@@ -2158,10 +2547,8 @@
         const soilFill = tile.watered ? '#6e4526' : '#a87246';
         const soilStroke = tile.watered ? '#472a14' : '#734927';
 
-        // Raised dirt plot diamond
         drawDiamond(iso.x, iso.y, TILE_W - 8, TILE_H - 4, soilFill, soilStroke, 2);
 
-        // Furrow ridges
         ctx.strokeStyle = tile.watered ? 'rgba(38, 20, 8, 0.45)' : 'rgba(92, 54, 24, 0.35)';
         ctx.lineWidth = 2;
         for (let f = -1; f <= 1; f++) {
@@ -2179,7 +2566,6 @@
         const isReady = pct >= 1;
 
         if (pct < 0.45) {
-          // Stage 1: Cute green sprouts
           ctx.fillStyle = '#58cf5e';
           ctx.strokeStyle = '#245e28';
           ctx.lineWidth = 1.3;
@@ -2193,7 +2579,6 @@
             ctx.fill(); ctx.stroke();
           });
         } else if (!isReady) {
-          // Stage 2: Leafy growing plant
           ctx.fillStyle = '#47b84e';
           ctx.strokeStyle = '#1f5423';
           ctx.lineWidth = 1.5;
@@ -2206,7 +2591,6 @@
           ctx.arc(iso.x + 4, iso.y - 7, 3, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // Stage 3: Ripe bouncy crop + golden harvest indicator!
           const bounce = Math.sin(nowSec * 5 + gx + gy) * 2.5;
           drawDiamond(iso.x, iso.y, TILE_W - 6, TILE_H - 3, 'rgba(255, 224, 71, 0.28)', '#ffd230', 2);
 
@@ -2216,7 +2600,6 @@
           ctx.fillText(crop.emoji, iso.x, iso.y - 12 + bounce);
         }
 
-        // Progress bar under growing crops
         if (!isReady) {
           const bw = 34;
           const bh = 5;
@@ -2238,13 +2621,11 @@
         const isReady = now - tile.lastReadyAt >= def.cycleSec * 1000;
         const sway = Math.sin(nowSec * 2.2 + gx) * 1.5;
 
-        // Soft ground shadow
         ctx.fillStyle = 'rgba(38, 66, 30, 0.25)';
         ctx.beginPath();
         ctx.ellipse(iso.x, iso.y + 3, 20, 10, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Wooden trunk
         ctx.fillStyle = '#8c5830';
         ctx.strokeStyle = '#3b2412';
         ctx.lineWidth = 1.6;
@@ -2252,7 +2633,6 @@
         ctx.roundRect(iso.x - 5, iso.y - 22, 10, 24, 3);
         ctx.fill(); ctx.stroke();
 
-        // Lush canopy puffs
         const puffs = [
           { dx: -11, dy: -28, r: 14 },
           { dx: 11, dy: -28, r: 14 },
@@ -2266,7 +2646,6 @@
           ctx.stroke();
         });
 
-        // Ripe hanging fruits
         if (isReady) {
           const bounce = Math.sin(nowSec * 5 + gy) * 2;
           [
@@ -2289,19 +2668,16 @@
         const isReady = now - tile.lastReadyAt >= def.cycleSec * 1000;
         const hop = Math.abs(Math.sin(nowSec * 3.4 + gx * 2)) * (isReady ? 4.5 : 2);
 
-        // Ground shadow
         ctx.fillStyle = 'rgba(38, 66, 30, 0.25)';
         ctx.beginPath();
         ctx.ellipse(iso.x, iso.y + 3, 15, 7.5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Animal sprite
         ctx.font = '28px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(def.emoji, iso.x, iso.y - 11 - hop);
 
-        // Floating ready bubble
         if (isReady) {
           const prod = GOODS[def.produceId];
           ctx.fillStyle = '#fffdf7';
@@ -2315,9 +2691,42 @@
         }
       }
 
+      function drawBuildingEntity(gx, gy, tile) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        const def = BUILDINGS[tile.itemId];
+
+        if (tile.itemId === 'silo') {
+          drawIsoBox(iso.x, iso.y + 4, 42, 21, 34, '#e2e8f0', '#cbd5e1', '#94a3b8', '#334155');
+          ctx.fillStyle = '#ef4444';
+          ctx.strokeStyle = '#471814';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(iso.x, iso.y - 30, 16, Math.PI, 0);
+          ctx.fill(); ctx.stroke();
+        } else {
+          const colors = {
+            windmill: ['#f5e6c8', '#d9c298', '#b89e72'],
+            bakery:   ['#f08060', '#d16043', '#ab452b'],
+            creamery: ['#fff6cc', '#ebdc9b', '#c7b673'],
+            jampress: ['#c084fc', '#9333ea', '#6b21a8']
+          }[tile.itemId] || ['#e2e8f0', '#cbd5e1', '#94a3b8'];
+          drawIsoBox(iso.x, iso.y + 5, 58, 29, 26, colors[0], colors[1], colors[2], '#3b2412');
+        }
+
+        ctx.font = '22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(def.emoji, iso.x, iso.y - 24);
+      }
+
       function drawDecorEntity(gx, gy, tile) {
         const iso = gridToIso(gx + 0.5, gy + 0.5);
         const def = DECORS[tile.itemId];
+
+        if (tile.itemId === 'path') {
+          drawDiamond(iso.x, iso.y, TILE_W - 8, TILE_H - 4, '#d6cfc2', '#9c9384', 1.5);
+          return;
+        }
 
         if (tile.itemId === 'fence') {
           const rotated = (tile.rot || 0) % 2 === 1;
@@ -2325,8 +2734,7 @@
           ctx.fillStyle = '#b57b45';
           ctx.lineWidth = 1.5;
           const dx = rotated ? -16 : 16;
-          const dy = rotated ? 8 : 8;
-          // Two fence posts + rails
+          const dy = 8;
           [-1, 1].forEach(dir => {
             ctx.beginPath();
             ctx.roundRect(iso.x + dx * dir - 3, iso.y + dy * dir - 18, 6, 20, 2);
@@ -2356,13 +2764,11 @@
         const iso = gridToIso(farmer.gx, farmer.gy);
         const bob = Math.abs(Math.sin(farmer.bobPhase)) * 3.5;
 
-        // Shadow
         ctx.fillStyle = 'rgba(38, 66, 30, 0.3)';
         ctx.beginPath();
         ctx.ellipse(iso.x, iso.y + 2, 12, 6, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Blue denim overalls body
         ctx.fillStyle = '#3b82f6';
         ctx.strokeStyle = '#1e293b';
         ctx.lineWidth = 1.6;
@@ -2370,13 +2776,11 @@
         ctx.roundRect(iso.x - 7, iso.y - 18 - bob, 14, 15, 5);
         ctx.fill(); ctx.stroke();
 
-        // Head
         ctx.fillStyle = '#ffdbac';
         ctx.beginPath();
         ctx.arc(iso.x, iso.y - 25 - bob, 7.5, 0, Math.PI * 2);
         ctx.fill(); ctx.stroke();
 
-        // Straw Hat
         ctx.fillStyle = '#ffd447';
         ctx.beginPath();
         ctx.ellipse(iso.x, iso.y - 29 - bob, 12, 4.5, 0, 0, Math.PI * 2);
@@ -2396,12 +2800,11 @@
           ctx.textAlign = 'center';
           ctx.fillText(npc.villager.emoji, iso.x, iso.y - 8 - hop);
 
-          // Speech bubble
           ctx.fillStyle = '#ffffff';
           ctx.strokeStyle = '#8c5830';
           ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.roundRect(iso.x - 32, iso.y - 44 - hop, 64, 18, 8);
+          ctx.roundRect(iso.x - 34, iso.y - 44 - hop, 68, 18, 8);
           ctx.fill(); ctx.stroke();
 
           ctx.fillStyle = '#422918';
@@ -2422,7 +2825,6 @@
         const now = Date.now();
         const nowSec = frameNow / 1000;
 
-        // 1. Update Farmer Avatar movement along action queue
         if (taskQueue.length > 0) {
           const target = taskQueue[0];
           const tx = target.gx + 0.5;
@@ -2430,7 +2832,7 @@
           const dx = tx - farmer.gx;
           const dy = ty - farmer.gy;
           const dist = Math.hypot(dx, dy);
-          const speed = gameState.settings.turboFarmer ? 7.5 : 3.6;
+          const speed = gameState.settings.turboFarmer ? 8.0 : 3.8;
 
           if (dist < 0.14) {
             farmer.gx = tx;
@@ -2446,7 +2848,6 @@
           farmer.bobPhase = 0;
         }
 
-        // 2. Update Particles & Floating Popups
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.ix += p.vx * dt;
@@ -2468,13 +2869,11 @@
           if (npcWalkers[i].timer <= 0) npcWalkers.splice(i, 1);
         }
 
-        // 3. Simulated Solo Farm Stand Customer Visit
         if (now >= nextNpcVisitTime) {
           triggerNpcSale();
           nextNpcVisitTime = now + computeNpcIntervalMs();
         }
 
-        // 4. Resize & Clear Canvas
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
         if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
@@ -2489,7 +2888,6 @@
         ctx.save();
         ctx.scale(dpr, dpr);
 
-        // Sky-to-meadow canvas clear
         const bgGrad = ctx.createLinearGradient(0, 0, 0, rect.height);
         bgGrad.addColorStop(0, '#a6e1ff');
         bgGrad.addColorStop(0.35, '#d7f4d2');
@@ -2497,14 +2895,12 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, rect.width, rect.height);
 
-        // Apply Isometric Camera Transform
         ctx.translate(camera.x, camera.y);
         ctx.scale(camera.zoom, camera.zoom);
 
         drawHomesteadBackdrop(nowSec);
         drawGridBaseTiles();
 
-        // Collect all renderables and depth-sort by (gx + gy)
         const renderables = [];
         for (const [key, tile] of Object.entries(gameState.tiles)) {
           const [gx, gy] = key.split(',').map(Number);
@@ -2522,6 +2918,8 @@
             drawTreeEntity(item.gx, item.gy, item.tile, now, nowSec);
           } else if (item.tile.kind === 'animal') {
             drawAnimalEntity(item.gx, item.gy, item.tile, now, nowSec);
+          } else if (item.tile.kind === 'building') {
+            drawBuildingEntity(item.gx, item.gy, item.tile);
           } else if (item.tile.kind === 'decor') {
             drawDecorEntity(item.gx, item.gy, item.tile);
           }
@@ -2529,7 +2927,6 @@
 
         drawRoadsideNpcs(nowSec);
 
-        // Draw Particles
         for (const p of particles) {
           ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
           ctx.fillStyle = p.color;
@@ -2539,7 +2936,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // Draw Floating Popups
         ctx.font = '900 13px Fredoka, sans-serif';
         ctx.textAlign = 'center';
         for (const f of floatingTexts) {
@@ -2553,7 +2949,6 @@
 
         ctx.restore();
 
-        // Periodically refresh ready count badge
         if (frameNow - lastHudSync > 500) {
           lastHudSync = frameNow;
           updateReadyHarvestButton();
@@ -2563,7 +2958,7 @@
       }
 
       /* =========================================================================
-         10. CANVAS POINTER & TOUCH GESTURES (PAN, ZOOM, SWIPE-FARM)
+         10. TOUCH & POINTER GESTURES (10PX DRAG SAFEGUARD + SAFE PAN MODE)
       ========================================================================= */
       let pointerDown = false;
       let isDraggingCamera = false;
@@ -2584,14 +2979,7 @@
 
         const rect = canvas.getBoundingClientRect();
         const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-        const grid = isoToGrid(world.ix, world.iy);
-        hoveredTile = grid;
-
-        // If user is in Plow or Smart multi-tool mode and taps directly on a valid grid tile, queue immediately
-        if (isInsideGrid(grid.gx, grid.gy) && (activeTool === 'plow' || activeTool === 'smart')) {
-          enqueueTileAction(grid.gx, grid.gy);
-          lastSwipeKey = tileKey(grid.gx, grid.gy);
-        }
+        hoveredTile = isoToGrid(world.ix, world.iy);
       });
 
       canvas.addEventListener('pointermove', (e) => {
@@ -2604,21 +2992,24 @@
 
         const moveDist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
 
-        // Drag-swipe across tiles in Plow or Smart mode queues multiple plots!
-        if ((activeTool === 'plow' || activeTool === 'smart') && isInsideGrid(grid.gx, grid.gy)) {
+        // In 'pan', 'move', 'clear', or 'place' mode, dragging ALWAYS pans the camera safely!
+        if (activeTool === 'pan' || activeTool === 'move' || activeTool === 'clear' || activeTool === 'place') {
+          if (moveDist > 10) {
+            isDraggingCamera = true;
+            camera.x = camStartX + (e.clientX - dragStartX);
+            camera.y = camStartY + (e.clientY - dragStartY);
+          }
+          return;
+        }
+
+        // In 'farm' or 'plow' mode, dragging across tiles after 10px queues row actions cleanly
+        if ((activeTool === 'plow' || activeTool === 'farm') && moveDist > 10 && isInsideGrid(grid.gx, grid.gy)) {
+          isDraggingCamera = true;
           const k = tileKey(grid.gx, grid.gy);
           if (k !== lastSwipeKey) {
             enqueueTileAction(grid.gx, grid.gy);
             lastSwipeKey = k;
           }
-          return;
-        }
-
-        // Otherwise pan the isometric camera
-        if (moveDist > 8) {
-          isDraggingCamera = true;
-          camera.x = camStartX + (e.clientX - dragStartX);
-          camera.y = camStartY + (e.clientY - dragStartY);
         }
       });
 
@@ -2628,7 +3019,6 @@
           const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
           const grid = isoToGrid(world.ix, world.iy);
 
-          // Check if user tapped the roadside Farm Stand booth
           const standIso = gridToIso(1.6, gameState.gridSize + 0.35);
           if (Math.hypot(world.ix - standIso.x, world.iy - standIso.y) < 42) {
             if (gameState.stand.tillCoins > 0) {
@@ -2637,7 +3027,7 @@
               openModal('standModal');
               renderStandModal();
             }
-          } else if (isInsideGrid(grid.gx, grid.gy) && activeTool !== 'plow' && activeTool !== 'smart') {
+          } else if (isInsideGrid(grid.gx, grid.gy)) {
             enqueueTileAction(grid.gx, grid.gy);
           }
         }
@@ -2655,7 +3045,7 @@
         const rect = canvas.getBoundingClientRect();
         const cx = rect.width / 2;
         const cy = rect.height / 2;
-        const clamped = Math.max(0.65, Math.min(1.85, newZoom));
+        const clamped = Math.max(0.5, Math.min(1.85, newZoom));
         const ratio = clamped / camera.zoom;
         camera.x = cx - (cx - camera.x) * ratio;
         camera.y = cy - (cy - camera.y) * ratio;
@@ -2671,7 +3061,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
       }
 
       function setTool(toolName) {
@@ -2704,10 +3094,10 @@
         const need = xpNeeded(gameState.level);
         document.getElementById('hudXpFill').style.width = `${Math.min(100, (gameState.xp / need) * 100)}%`;
         document.getElementById('hudXpLabel').textContent = `XP ${gameState.xp} / ${need}`;
-        document.getElementById('hudCoins').textContent = gameState.coins;
+        document.getElementById('hudCoins').textContent = gameState.coins.toLocaleString();
         document.getElementById('hudGems').textContent = gameState.gems;
         document.getElementById('hudAppeal').textContent = computeAppeal();
-        document.getElementById('hudTill').textContent = `Till: ${gameState.stand.tillCoins}`;
+        document.getElementById('hudTill').textContent = `Till: ${gameState.stand.tillCoins.toLocaleString()}`;
         document.getElementById('muteBtn').textContent = gameState.settings.muted ? '🔇' : '🔊';
 
         const fastLabel = document.getElementById('fastFarmerLabel');
@@ -2719,37 +3109,49 @@
         standBadge.style.display = gameState.stand.tillCoins > 0 ? 'flex' : 'none';
         standBadge.textContent = '🪙';
 
-        // Active status chip & equipped seed/item pill
+        const actionIcon = document.getElementById('activeActionIcon');
         const actionTxt = document.getElementById('activeActionText');
         const eqEmoji = document.getElementById('equippedEmoji');
         const eqTitle = document.getElementById('equippedTitle');
         const eqSub = document.getElementById('equippedSub');
 
         if (activeTool === 'place' && pendingPlaceItem) {
-          const cat = pendingPlaceItem.kind === 'tree' ? TREES : pendingPlaceItem.kind === 'animal' ? ANIMALS : DECORS;
+          const cat = pendingPlaceItem.kind === 'tree' ? TREES : pendingPlaceItem.kind === 'animal' ? ANIMALS : pendingPlaceItem.kind === 'building' ? BUILDINGS : DECORS;
           const def = cat[pendingPlaceItem.itemId];
+          actionIcon.textContent = '✨';
           actionTxt.textContent = `Placing ${def.name}`;
           eqEmoji.textContent = def.emoji;
           eqTitle.textContent = `Place: ${def.name}`;
-          eqSub.textContent = `🪙${def.cost} · Tap empty grass`;
+          eqSub.textContent = `🪙${def.cost.toLocaleString()} · Tap empty grass`;
         } else if (activeTool === 'move') {
-          actionTxt.textContent = movingTileData ? 'Tap grass to drop' : 'Move / Rotate Tool';
-          eqEmoji.textContent = '✋';
+          actionIcon.textContent = '🔄';
+          actionTxt.textContent = movingTileData ? 'Tap grass to drop' : 'Move & Rotate';
+          eqEmoji.textContent = '🔄';
           eqTitle.textContent = 'Move & Rotate';
-          eqSub.textContent = 'Tap item to move & rotate';
+          eqSub.textContent = 'Tap placed object to move';
         } else if (activeTool === 'plow') {
+          actionIcon.textContent = '🚜';
           actionTxt.textContent = `Plow Mode (🪙${PLOW_COST})`;
           eqEmoji.textContent = '🚜';
           eqTitle.textContent = 'Plow Soil';
-          eqSub.textContent = `Drag across grass · 🪙${PLOW_COST}`;
+          eqSub.textContent = `Tap/swipe grass · 🪙${PLOW_COST}`;
         } else if (activeTool === 'clear') {
+          actionIcon.textContent = '🧹';
           actionTxt.textContent = 'Recycle / Clear';
           eqEmoji.textContent = '🧹';
           eqTitle.textContent = 'Recycle Tool';
-          eqSub.textContent = '50% coin refund on items';
+          eqSub.textContent = '50% coin refund on objects';
+        } else if (activeTool === 'farm') {
+          const seed = CROPS[equippedSeedId] || CROPS.wheat;
+          actionIcon.textContent = '🌱';
+          actionTxt.textContent = 'Farm (Plant / Pick)';
+          eqEmoji.textContent = seed.emoji;
+          eqTitle.textContent = `Seed: ${seed.name}`;
+          eqSub.textContent = `🪙${seed.seedCost} · ${seed.growSec}s · Tap to switch`;
         } else {
           const seed = CROPS[equippedSeedId] || CROPS.wheat;
-          actionTxt.textContent = 'Smart Multi-Tool';
+          actionIcon.textContent = '🖐️';
+          actionTxt.textContent = 'Pan & Inspect (Safe)';
           eqEmoji.textContent = seed.emoji;
           eqTitle.textContent = `Seed: ${seed.name}`;
           eqSub.textContent = `🪙${seed.seedCost} · ${seed.growSec}s · Tap to switch`;
@@ -2757,7 +3159,7 @@
       }
 
       /* =========================================================================
-         12. MARKET MODAL RENDERER
+         12. EXPANDED MARKET MODAL RENDERER (6 TABS)
       ========================================================================= */
       let activeMarketTab = 'seeds';
 
@@ -2771,11 +3173,14 @@
           body.innerHTML = `<div class="market-grid">` + Object.values(CROPS).map(c => {
             const locked = gameState.level < c.unlockLv;
             const equipped = equippedSeedId === c.id;
+            const m = getMasteryInfo(c.id);
+            const starBadge = m.stars > 0 ? `<span class="mastery-stars">${'★'.repeat(m.stars)}</span>` : '';
             return `
               <div class="market-card ${locked ? 'locked' : ''}">
+                ${starBadge}
                 <div class="market-card-icon">${locked ? '🔒' : c.emoji}</div>
                 <div class="market-card-name">${c.name}</div>
-                <div class="market-card-stats">⏱️ ${c.growSec}s · +${c.xp} XP<br>Sells for ~🪙${unitStandPrice(c.id)}</div>
+                <div class="market-card-stats">⏱️ ${c.growSec}s · +${c.xp} XP<br>Sells ~🪙${unitStandPrice(c.id).toLocaleString()}</div>
                 <button class="g-btn ${equipped ? 'g-gold' : 'g-green'}" data-select-seed="${c.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
                   ${locked ? `🔒 Lv.${c.unlockLv}` : equipped ? '✓ Equipped' : `Equip (🪙${c.seedCost})`}
                 </button>
@@ -2786,10 +3191,10 @@
           body.querySelectorAll('[data-select-seed]').forEach(btn => {
             btn.addEventListener('click', () => {
               equippedSeedId = btn.dataset.selectSeed;
-              setTool('smart');
+              setTool('farm');
               closeModal('marketModal');
               playSfx('tap');
-              showToast(`🌱 Equipped ${CROPS[equippedSeedId].emoji} ${CROPS[equippedSeedId].name} seeds!`);
+              showToast(`🌱 Equipped ${CROPS[equippedSeedId].emoji} ${CROPS[equippedSeedId].name} & switched to Farm tool!`);
             });
           });
         } else if (activeMarketTab === 'trees') {
@@ -2800,9 +3205,9 @@
               <div class="market-card ${locked ? 'locked' : ''}">
                 <div class="market-card-icon">${locked ? '🔒' : t.emoji}</div>
                 <div class="market-card-name">${t.name}</div>
-                <div class="market-card-stats">${prod.emoji} every ${t.cycleSec}s · +${t.appeal} 🌸<br>Permanent fruit tree</div>
+                <div class="market-card-stats">${prod.emoji} every ${t.cycleSec}s · +${t.appeal} 🌸<br>Sells ~🪙${unitStandPrice(prod.id).toLocaleString()}</div>
                 <button class="g-btn g-green" data-buy-place="tree:${t.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
-                  ${locked ? `🔒 Lv.${t.unlockLv}` : `Place (🪙${t.cost})`}
+                  ${locked ? `🔒 Lv.${t.unlockLv}` : `Place (🪙${t.cost.toLocaleString()})`}
                 </button>
               </div>
             `;
@@ -2815,9 +3220,23 @@
               <div class="market-card ${locked ? 'locked' : ''}">
                 <div class="market-card-icon">${locked ? '🔒' : a.emoji}</div>
                 <div class="market-card-name">${a.name}</div>
-                <div class="market-card-stats">${prod.emoji} every ${a.cycleSec}s · +${a.appeal} 🌸<br>Produces ${prod.name}</div>
+                <div class="market-card-stats">${prod.emoji} every ${a.cycleSec}s · +${a.appeal} 🌸<br>Sells ~🪙${unitStandPrice(prod.id).toLocaleString()}</div>
                 <button class="g-btn g-green" data-buy-place="animal:${a.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
-                  ${locked ? `🔒 Lv.${a.unlockLv}` : `Place (🪙${a.cost})`}
+                  ${locked ? `🔒 Lv.${a.unlockLv}` : `Place (🪙${a.cost.toLocaleString()})`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        } else if (activeMarketTab === 'buildings') {
+          body.innerHTML = `<div class="market-grid">` + Object.values(BUILDINGS).map(b => {
+            const locked = gameState.level < b.unlockLv;
+            return `
+              <div class="market-card ${locked ? 'locked' : ''}">
+                <div class="market-card-icon">${locked ? '🔒' : b.emoji}</div>
+                <div class="market-card-name">${b.name}</div>
+                <div class="market-card-stats">${b.desc}<br>+${b.appeal} 🌸 Appeal</div>
+                <button class="g-btn g-blue" data-buy-place="building:${b.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
+                  ${locked ? `🔒 Lv.${b.unlockLv}` : `Build (🪙${b.cost.toLocaleString()})`}
                 </button>
               </div>
             `;
@@ -2829,22 +3248,63 @@
               <div class="market-card ${locked ? 'locked' : ''}">
                 <div class="market-card-icon">${locked ? '🔒' : d.emoji}</div>
                 <div class="market-card-name">${d.name}</div>
-                <div class="market-card-stats">+${d.appeal} 🌸 Farm Appeal<br>Speeds up stand buyers</div>
+                <div class="market-card-stats">+${d.appeal} 🌸 Farm Appeal<br>Boosts tips &amp; traffic</div>
                 <button class="g-btn g-gold" data-buy-place="decor:${d.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
-                  ${locked ? `🔒 Lv.${d.unlockLv}` : `Place (🪙${d.cost})`}
+                  ${locked ? `🔒 Lv.${d.unlockLv}` : `Place (🪙${d.cost.toLocaleString()})`}
                 </button>
               </div>
             `;
           }).join('') + `</div>`;
+        } else if (activeMarketTab === 'land') {
+          body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` + LAND_DEEDS.map(deed => {
+            const owned = gameState.gridSize >= deed.size;
+            const prevNeeded = deed.size === 12 ? 10 : deed.size === 14 ? 12 : deed.size === 16 ? 14 : deed.size === 20 ? 16 : 20;
+            const locked = gameState.level < deed.unlockLv || gameState.gridSize < prevNeeded;
+            return `
+              <div class="order-row" style="${owned ? 'background:#e8f8ea;border-color:#52b85b;' : ''}">
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <span style="font-size:26px;">🗺️</span>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:900;">${deed.name}</div>
+                    <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">+${deed.appeal} 🌸 Appeal · Req. Lv.${deed.unlockLv}</div>
+                  </div>
+                </div>
+                <button class="g-btn ${owned ? 'g-soft' : 'g-green'}" data-buy-land="${deed.size}" ${(owned || locked) ? 'disabled' : ''}>
+                  ${owned ? '✓ Owned' : locked ? `🔒 Lv.${deed.unlockLv}` : `🪙${deed.cost.toLocaleString()}`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+
+          body.querySelectorAll('[data-buy-land]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetSize = Number(btn.dataset.buyLand);
+              const deed = LAND_DEEDS.find(d => d.size === targetSize);
+              if (!deed || gameState.gridSize >= deed.size) return;
+              if (gameState.coins < deed.cost) {
+                showToast(`Need 🪙${deed.cost.toLocaleString()} for ${deed.name}!`);
+                return;
+              }
+              gameState.coins -= deed.cost;
+              gameState.gridSize = deed.size;
+              grantXp(60);
+              playSfx('levelup');
+              saveGameState();
+              centerCamera();
+              updateHud();
+              renderMarketModal();
+              showToast(`🎉 Expanded homestead to ${deed.size}×${deed.size}!`);
+            });
+          });
         }
 
         body.querySelectorAll('[data-buy-place]').forEach(btn => {
           btn.addEventListener('click', () => {
             const [kind, itemId] = btn.dataset.buyPlace.split(':');
-            const cat = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : DECORS;
+            const cat = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : kind === 'building' ? BUILDINGS : DECORS;
             const def = cat[itemId];
             if (gameState.coins < def.cost) {
-              showToast(`Need 🪙${def.cost}!`);
+              showToast(`Need 🪙${def.cost.toLocaleString()}!`);
               return;
             }
             pendingPlaceItem = { kind, itemId };
@@ -2857,14 +3317,15 @@
       }
 
       /* =========================================================================
-         13. FARM STAND & TOWN BOARD MODAL RENDERER
+         13. FARM STAND, WORKSHOP CRAFTING & TOWN BOARD RENDERER
       ========================================================================= */
       let selectedCrateIdx = 0;
 
       function renderStandModal() {
         document.getElementById('standRateLabel').textContent = `~${(computeNpcIntervalMs() / 1000).toFixed(1)}s`;
         document.getElementById('standAppealLabel').textContent = computeAppeal();
-        document.getElementById('modalTillVal').textContent = gameState.stand.tillCoins;
+        document.getElementById('standTipBonusLabel').textContent = Math.round(computeAppealTipBonus() * 100);
+        document.getElementById('modalTillVal').textContent = gameState.stand.tillCoins.toLocaleString();
 
         const unlockBtn = document.getElementById('unlockStandSlotBtn');
         const curSlots = gameState.stand.unlockedSlots;
@@ -2872,7 +3333,7 @@
           unlockBtn.textContent = 'Maxed (6/6)';
           unlockBtn.disabled = true;
         } else {
-          const cost = curSlots === 3 ? 85 : curSlots === 4 ? 175 : 310;
+          const cost = curSlots === 3 ? 120 : curSlots === 4 ? 320 : 750;
           unlockBtn.textContent = `+ Crate (🪙${cost})`;
           unlockBtn.disabled = false;
         }
@@ -2901,7 +3362,7 @@
               `;
               box.querySelector('button').addEventListener('click', (e) => {
                 e.stopPropagation();
-                gameState.barn[slot.itemId] = (gameState.barn[slot.itemId] || 0) + slot.qty;
+                if (!addHarvestToBarn(slot.itemId, slot.qty)) return;
                 gameState.stand.slots[i] = null;
                 playSfx('tap');
                 saveGameState();
@@ -2917,14 +3378,66 @@
           btn.classList.toggle('active', btn.dataset.tier === gameState.stand.priceTier);
         });
 
+        // Artisan Workshop Recipes
+        const placedBuildings = getPlacedBuildingSet();
+        const craftList = document.getElementById('workshopCraftList');
+        const unlockedRecipes = RECIPES.filter(r => placedBuildings.has(r.building));
+
+        if (unlockedRecipes.length === 0) {
+          craftList.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--text-muted);text-align:center;padding:4px;">Place a Windmill, Bakery, Creamery, or Jam Press from Market → Buildings to craft high-value goods!</div>`;
+        } else {
+          craftList.innerHTML = unlockedRecipes.map(rec => {
+            const outGood = GOODS[rec.outId];
+            const bDef = BUILDINGS[rec.building];
+            const reqEntries = Object.entries(rec.inputs);
+            const canCraft = reqEntries.every(([inId, needQty]) => (gameState.barn[inId] || 0) >= needQty);
+            const reqText = reqEntries.map(([inId, needQty]) => `${needQty}×${GOODS[inId].emoji}`).join(' + ');
+
+            return `
+              <div class="order-row" style="padding:6px 8px;">
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span style="font-size:22px;">${outGood.emoji}</span>
+                  <div>
+                    <div style="font-size:11.5px;font-weight:900;">${outGood.name} <span style="font-size:10px;color:var(--text-muted);">(${bDef.name})</span></div>
+                    <div style="font-size:10px;font-weight:800;color:var(--text-muted);">Needs: ${reqText} · Sells 🪙${unitStandPrice(outGood.id).toLocaleString()}</div>
+                  </div>
+                </div>
+                <button class="g-btn ${canCraft ? 'g-blue' : 'g-soft'}" data-craft-rec="${rec.id}" ${!canCraft ? 'disabled' : ''}>Craft</button>
+              </div>
+            `;
+          }).join('');
+
+          craftList.querySelectorAll('[data-craft-rec]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const rec = RECIPES.find(r => r.id === btn.dataset.craftRec);
+              if (!rec) return;
+              for (const [inId, needQty] of Object.entries(rec.inputs)) {
+                if ((gameState.barn[inId] || 0) < needQty) return;
+              }
+              for (const [inId, needQty] of Object.entries(rec.inputs)) {
+                gameState.barn[inId] -= needQty;
+                if (gameState.barn[inId] <= 0) delete gameState.barn[inId];
+              }
+              addHarvestToBarn(rec.outId, rec.outQty);
+              grantXp(rec.xp);
+              playSfx('harvest');
+              showToast(`🏭 Crafted ${GOODS[rec.outId].emoji} ${GOODS[rec.outId].name}!`);
+              saveGameState();
+              updateHud();
+              renderStandModal();
+            });
+          });
+        }
+
         // Barn storage chips
         const barnGrid = document.getElementById('barnChipsGrid');
         const entries = Object.entries(gameState.barn).filter(([, q]) => q > 0);
-        const total = entries.reduce((s, [, q]) => s + q, 0);
-        document.getElementById('barnCountLabel').textContent = `${total} item${total === 1 ? '' : 's'}`;
+        const total = computeBarnTotal();
+        const cap = computeBarnCapacity();
+        document.getElementById('barnCountLabel').textContent = `${total} / ${cap} items`;
 
         if (entries.length === 0) {
-          barnGrid.innerHTML = `<div style="grid-column:1/-1;font-size:11.5px;color:var(--text-muted);font-weight:800;text-align:center;padding:8px;">Barn is empty — harvest crops, fruit trees, or animals!</div>`;
+          barnGrid.innerHTML = `<div style="grid-column:1/-1;font-size:11.5px;color:var(--text-muted);font-weight:800;text-align:center;padding:8px;">Barn is empty — harvest crops, trees, or animals!</div>`;
         } else {
           barnGrid.innerHTML = entries.map(([id, qty]) => {
             const g = GOODS[id];
@@ -2951,7 +3464,7 @@
           });
         }
 
-        // Town Delivery Orders
+        // Town Delivery Board
         const ordList = document.getElementById('townOrdersContainer');
         ordList.innerHTML = gameState.orders.map(o => {
           const g = GOODS[o.itemId];
@@ -2963,7 +3476,7 @@
                 <span style="font-size:24px;">${o.villagerEmoji}</span>
                 <div style="min-width:0;">
                   <div style="font-size:12px;font-weight:900;">${o.villagerName}: ${o.qty}× ${g.emoji} ${g.name}</div>
-                  <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Have ${have}/${o.qty} · 🪙${o.coins} + ${o.xp} XP ${o.gems ? `+ ${o.gems}💵` : ''}</div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Have ${have}/${o.qty} · 🪙${o.coins.toLocaleString()} + ${o.xp} XP ${o.gems ? `+ ${o.gems}💵` : ''}</div>
                 </div>
               </div>
               <button class="g-btn ${ready ? 'g-green' : 'g-soft'}" data-fill-order="${o.id}" ${!ready ? 'disabled' : ''}>Deliver</button>
@@ -2986,7 +3499,7 @@
             gameState.orders.splice(idx, 1);
             ensureOrders();
             playSfx('coin');
-            showToast(`📦 Delivered to ${ord.villagerName}! +🪙${ord.coins}`);
+            showToast(`📦 Delivered to ${ord.villagerName}! +🪙${ord.coins.toLocaleString()}`);
             saveGameState();
             updateHud();
             renderStandModal();
@@ -3005,7 +3518,7 @@
         } else {
           body.innerHTML = entries.map(([id, qty]) => {
             const g = GOODS[id];
-            const listCount = Math.min(3, qty);
+            const listCount = Math.min(4, qty);
             return `
               <div class="order-row">
                 <div style="display:flex;align-items:center;gap:8px;">
@@ -3033,7 +3546,7 @@
       function stockCrate(slotIdx, itemId) {
         const avail = gameState.barn[itemId] || 0;
         if (avail <= 0) return;
-        const qty = Math.min(3, avail);
+        const qty = Math.min(4, avail);
         const old = gameState.stand.slots[slotIdx];
         if (old && old.qty > 0) {
           gameState.barn[old.itemId] = (gameState.barn[old.itemId] || 0) + old.qty;
@@ -3058,7 +3571,7 @@
         const a = document.createElement('a');
         const slug = gameState.farmName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pocket-meadow';
         a.href = url;
-        a.download = `${slug}-v2-save.json`;
+        a.download = `${slug}-v3-save.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -3119,7 +3632,7 @@
         document.head.appendChild(apple);
 
         const manifest = {
-          name: 'Pocket Meadow — Isometric Farm Sim',
+          name: 'Pocket Meadow v3 — Isometric Farm Sim',
           short_name: 'Pocket Meadow',
           start_url: './',
           display: 'standalone',
@@ -3142,7 +3655,7 @@
 
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
           const sw = `
-            const CACHE = 'pocket-meadow-iso-v2';
+            const CACHE = 'pocket-meadow-iso-v3';
             self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {}))); });
             self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
             self.addEventListener('fetch', e => {
@@ -3159,22 +3672,29 @@
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
           deferredPrompt = e;
-          document.getElementById('nativePwaInstallWrap').style.display = 'block';
+          const wrap = document.getElementById('nativePwaInstallWrap');
+          if (wrap) wrap.style.display = 'block';
         });
       }
 
-      /* =========================================================================
-         15. MODAL & BUTTON WIRING
-      ========================================================================= */
       function openModal(id) {
-        document.getElementById(id).classList.add('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
       }
+
       function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function bindEvent(id, event, handler) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        el.addEventListener(event, handler);
+        return el;
       }
 
       function bindUiEvents() {
-        // Tool dock buttons
         document.querySelectorAll('.fv-tool-btn[data-tool]').forEach(btn => {
           btn.addEventListener('click', () => {
             setTool(btn.dataset.tool);
@@ -3182,13 +3702,12 @@
           });
         });
 
-        // Market modal
-        document.getElementById('openMarketBtn').addEventListener('click', () => {
+        bindEvent('openMarketBtn', 'click', () => {
           openModal('marketModal');
           renderMarketModal();
           playSfx('tap');
         });
-        document.getElementById('equippedSeedPill').addEventListener('click', () => {
+        bindEvent('equippedSeedPill', 'click', () => {
           activeMarketTab = 'seeds';
           openModal('marketModal');
           renderMarketModal();
@@ -3202,19 +3721,18 @@
           });
         });
 
-        // Farm Stand modal & Till
-        document.getElementById('openStandBtn').addEventListener('click', () => {
+        bindEvent('openStandBtn', 'click', () => {
           openModal('standModal');
           renderStandModal();
           playSfx('tap');
         });
-        document.getElementById('hudTillPill').addEventListener('click', collectTillCoins);
-        document.getElementById('modalCollectTillBtn').addEventListener('click', collectTillCoins);
+        bindEvent('hudTillPill', 'click', collectTillCoins);
+        bindEvent('modalCollectTillBtn', 'click', collectTillCoins);
 
-        document.getElementById('unlockStandSlotBtn').addEventListener('click', () => {
+        bindEvent('unlockStandSlotBtn', 'click', () => {
           const cur = gameState.stand.unlockedSlots;
           if (cur >= 6) return;
-          const cost = cur === 3 ? 85 : cur === 4 ? 175 : 310;
+          const cost = cur === 3 ? 120 : cur === 4 ? 320 : 750;
           if (gameState.coins < cost) {
             showToast(`Need 🪙${cost}!`);
             return;
@@ -3237,7 +3755,7 @@
           });
         });
 
-        document.getElementById('refreshBoardBtn').addEventListener('click', () => {
+        bindEvent('refreshBoardBtn', 'click', () => {
           gameState.orders = [];
           ensureOrders();
           playSfx('tap');
@@ -3246,26 +3764,23 @@
           showToast('📋 Fresh town orders posted!');
         });
 
-        // Harvest All shortcut
-        document.getElementById('harvestAllBtn').addEventListener('click', harvestAllReady);
+        bindEvent('harvestAllBtn', 'click', harvestAllReady);
 
-        // Camera & Turbo Boots controls
-        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(camera.zoom * 1.18));
-        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(camera.zoom * 0.85));
-        document.getElementById('recenterBtn').addEventListener('click', () => {
-          camera.zoom = 1.0;
+        bindEvent('zoomInBtn', 'click', () => setZoom(camera.zoom * 1.18));
+        bindEvent('zoomOutBtn', 'click', () => setZoom(camera.zoom * 0.85));
+        bindEvent('recenterBtn', 'click', () => {
+          camera.zoom = 0.95;
           centerCamera();
           playSfx('tap');
         });
-        document.getElementById('fastFarmerBtn').addEventListener('click', () => {
+        bindEvent('fastFarmerBtn', 'click', () => {
           gameState.settings.turboFarmer = !gameState.settings.turboFarmer;
           saveGameState();
           updateHud();
           playSfx('tap');
         });
 
-        // Mute & Rename
-        document.getElementById('muteBtn').addEventListener('click', () => {
+        bindEvent('muteBtn', 'click', () => {
           gameState.settings.muted = !gameState.settings.muted;
           saveGameState();
           updateHud();
@@ -3273,13 +3788,15 @@
         });
 
         const openRename = () => {
-          document.getElementById('renameInput').value = gameState.farmName;
+          const inp = document.getElementById('renameInput');
+          if (inp) inp.value = gameState.farmName;
           openModal('renameModal');
         };
-        document.getElementById('editNameTrigger').addEventListener('click', openRename);
-        document.getElementById('avatarProfileBtn').addEventListener('click', openRename);
-        document.getElementById('confirmRenameBtn').addEventListener('click', () => {
-          const v = document.getElementById('renameInput').value.trim();
+        bindEvent('editNameTrigger', 'click', openRename);
+        bindEvent('avatarProfileBtn', 'click', openRename);
+        bindEvent('confirmRenameBtn', 'click', () => {
+          const inp = document.getElementById('renameInput');
+          const v = inp ? inp.value.trim() : '';
           if (v) {
             gameState.farmName = v.slice(0, 24);
             saveGameState();
@@ -3289,43 +3806,22 @@
           closeModal('renameModal');
         });
 
-        // Save, JSON & Land Expansion Modal
-        document.getElementById('openSaveModalBtn').addEventListener('click', () => {
-          document.getElementById('jsonBox').value = JSON.stringify(gameState, null, 2);
-          const expBtn = document.getElementById('expandLandBtn');
-          if (gameState.gridSize >= 12) {
-            expBtn.textContent = '🗺️ Max Land (12×12)';
-            expBtn.disabled = true;
-          } else {
-            const nextSz = gameState.gridSize + 2;
-            const cost = gameState.gridSize === 8 ? 220 : 480;
-            expBtn.textContent = `🗺️ ${nextSz}×${nextSz} (🪙${cost})`;
-            expBtn.disabled = false;
-          }
+        bindEvent('openSaveModalBtn', 'click', () => {
+          const box = document.getElementById('jsonBox');
+          if (box) box.value = JSON.stringify(gameState, null, 2);
           openModal('saveModal');
         });
 
-        document.getElementById('expandLandBtn').addEventListener('click', () => {
-          if (gameState.gridSize >= 12) return;
-          const cost = gameState.gridSize === 8 ? 220 : 480;
-          if (gameState.coins < cost) {
-            showToast(`Need 🪙${cost} to expand your homestead!`);
-            return;
-          }
-          gameState.coins -= cost;
-          gameState.gridSize += 2;
-          playSfx('levelup');
-          grantXp(30);
-          saveGameState();
-          centerCamera();
-          updateHud();
+        bindEvent('openLandTabShortcut', 'click', () => {
           closeModal('saveModal');
-          showToast(`🗺️ Homestead expanded to ${gameState.gridSize}×${gameState.gridSize}!`);
+          activeMarketTab = 'land';
+          openModal('marketModal');
+          renderMarketModal();
         });
 
-        document.getElementById('downloadJsonBtn').addEventListener('click', exportJsonFile);
-        document.getElementById('copyJsonBtn').addEventListener('click', copyJsonToClipboard);
-        document.getElementById('uploadJsonInput').addEventListener('change', (e) => {
+        bindEvent('downloadJsonBtn', 'click', exportJsonFile);
+        bindEvent('copyJsonBtn', 'click', copyJsonToClipboard);
+        bindEvent('uploadJsonInput', 'change', (e) => {
           const f = e.target.files?.[0];
           if (!f) return;
           const reader = new FileReader();
@@ -3333,34 +3829,34 @@
           reader.readAsText(f);
           e.target.value = '';
         });
-        document.getElementById('importPastedBtn').addEventListener('click', () => {
-          loadJsonText(document.getElementById('jsonBox').value);
+        bindEvent('importPastedBtn', 'click', () => {
+          const box = document.getElementById('jsonBox');
+          loadJsonText(box ? box.value : '');
         });
 
-        document.getElementById('nativePwaInstallBtn').addEventListener('click', async () => {
+        bindEvent('nativePwaInstallBtn', 'click', async () => {
           if (!deferredPrompt) return;
           deferredPrompt.prompt();
           await deferredPrompt.userChoice;
           deferredPrompt = null;
-          document.getElementById('nativePwaInstallWrap').style.display = 'none';
+          const wrap = document.getElementById('nativePwaInstallWrap');
+          if (wrap) wrap.style.display = 'none';
         });
 
-        document.getElementById('resetSaveBtn').addEventListener('click', () => {
+        bindEvent('resetSaveBtn', 'click', () => {
           closeModal('saveModal');
           openModal('resetModal');
         });
-        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        bindEvent('confirmResetBtn', 'click', () => {
           gameState = createDefaultState();
-          ensureOrders(gameState);
           taskQueue.length = 0;
           saveGameState();
           centerCamera();
           updateHud();
           closeModal('resetModal');
-          showToast('🌱 Started a fresh Pocket Meadow!');
+          showToast('🌱 Started a fresh Pocket Meadow v3!');
         });
 
-        // Generic modal closers
         document.querySelectorAll('[data-close]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.dataset.close));
         });
@@ -3376,12 +3872,19 @@
         window.addEventListener('beforeunload', saveGameState);
       }
 
-      // Boot Pocket Meadow v2
-      setupPwa();
-      bindUiEvents();
-      updateHud();
-      setInterval(saveGameState, 15000);
-      requestAnimationFrame(gameLoop);
+      function initGame() {
+        setupPwa();
+        bindUiEvents();
+        updateHud();
+        setInterval(saveGameState, 15000);
+        requestAnimationFrame(gameLoop);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGame);
+      } else {
+        initGame();
+      }
     })();
   </script>
 </body>
