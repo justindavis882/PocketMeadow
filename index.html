@@ -816,6 +816,106 @@
       font-size: 11px;
       resize: vertical;
     }
+
+    /* Cozy Welcome & How-To-Play Splash Screen */
+    .welcome-splash {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      background: linear-gradient(180deg, rgba(42, 68, 34, 0.78) 0%, rgba(30, 48, 24, 0.88) 100%);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .welcome-splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 92%;
+      background: var(--cream-bg);
+      border: 3.5px solid #9e6b3b;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 46px rgba(18, 10, 4, 0.52);
+      animation: slideUpModal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .welcome-hero {
+      background: linear-gradient(180deg, #8fd6ff 0%, #c8eeff 62%, #86cf70 100%);
+      border-bottom: 3px solid #cfa568;
+      padding: 16px 14px 14px;
+      text-align: center;
+      position: relative;
+    }
+    .welcome-emblem {
+      font-size: 42px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.18));
+      margin-bottom: 4px;
+    }
+    .welcome-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.85);
+    }
+    .welcome-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4b3821;
+      margin-top: 2px;
+    }
+    .welcome-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tip-row {
+      background: #ffffff;
+      border: 1.5px solid #dfc292;
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      box-shadow: 0 2px 0 rgba(184, 148, 92, 0.25);
+    }
+    .tip-badge {
+      font-size: 20px;
+      line-height: 1.1;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tip-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+    .tip-text strong {
+      font-weight: 900;
+      color: #5c3310;
+    }
+    .welcome-footer {
+      padding: 10px 14px 14px;
+      background: #fff6e3;
+      border-top: 2px solid #e3c898;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
   </style>
 </head>
 <body>
@@ -855,6 +955,7 @@
           </div>
 
           <div class="hud-top-btns">
+            <button class="mini-glossy-btn" id="openHelpBtn" title="How to Play Guide">❓</button>
             <button class="mini-glossy-btn" id="openSaveModalBtn" title="Backup, JSON &amp; PWA">💾</button>
             <button class="mini-glossy-btn" id="muteBtn" title="Toggle Sound">🔊</button>
           </div>
@@ -1100,6 +1201,56 @@
             <div style="display:flex;justify-content:flex-end;gap:7px;">
               <button class="g-btn g-soft" data-close="resetModal">Keep Farm</button>
               <button class="g-btn g-red" id="confirmResetBtn">Yes, Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WELCOME & HOW-TO-PLAY LOAD SCREEN -->
+      <div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <div class="welcome-card">
+          <div class="welcome-hero">
+            <div class="welcome-emblem">🌻🚜🏡</div>
+            <h2 class="welcome-title" id="welcomeTitle">Pocket Meadow</h2>
+            <div class="welcome-sub" id="welcomeFarmStatus">Cozy Solo Homestead &amp; Roadside Market</div>
+          </div>
+
+          <div class="welcome-body">
+            <div class="tip-row">
+              <div class="tip-badge">🖐️</div>
+              <div class="tip-text">
+                <strong>Safe Pan &amp; Inspect:</strong> Drag anywhere on the meadow in <strong>Pan</strong> mode to look around without accidentally tilling grass. Tap any tile to check timers!
+              </div>
+            </div>
+
+            <div class="tip-row">
+              <div class="tip-badge">🚜🌱</div>
+              <div class="tip-text">
+                <strong>Plow, Plant &amp; Water:</strong> Switch to <strong>Plow</strong> to till new dirt plots, then <strong>Farm</strong> to plant seeds, water growing crops for <strong>2× speed</strong>, and harvest.
+              </div>
+            </div>
+
+            <div class="tip-row">
+              <div class="tip-badge">🏪🪙</div>
+              <div class="tip-text">
+                <strong>Roadside Stand &amp; Orders:</strong> Stock harvested crops, fruit, eggs, and artisan goods in your <strong>Stand</strong>. Villagers visit automatically—tap the <strong>Till</strong> to collect coins!
+              </div>
+            </div>
+
+            <div class="tip-row">
+              <div class="tip-badge">🎪🗺️</div>
+              <div class="tip-text">
+                <strong>Grow Your Estate:</strong> Visit the <strong>Market</strong> to unlock orchards, animals, craft workshops, appeal decor, and <strong>Land Deeds</strong> up to a 24×24 farm.
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-footer">
+            <button class="g-btn g-green" id="startPlayingBtn" style="width:100%;padding:11px;font-size:14px;">
+              🌻 Enter Homestead
+            </button>
+            <div style="text-align:center;font-size:10.5px;font-weight:800;color:var(--text-muted);">
+              Auto-saves locally · Export/Import JSON anytime via 💾
             </div>
           </div>
         </div>
@@ -3812,6 +3963,20 @@
           openModal('saveModal');
         });
 
+        bindEvent('openHelpBtn', 'click', () => {
+          updateWelcomeSplashText();
+          const splash = document.getElementById('welcomeSplash');
+          if (splash) splash.classList.remove('hidden');
+          playSfx('tap');
+        });
+
+        bindEvent('startPlayingBtn', 'click', () => {
+          const splash = document.getElementById('welcomeSplash');
+          if (splash) splash.classList.add('hidden');
+          playSfx('harvest');
+          centerCamera();
+        });
+
         bindEvent('openLandTabShortcut', 'click', () => {
           closeModal('saveModal');
           activeMarketTab = 'land';
@@ -3872,9 +4037,24 @@
         window.addEventListener('beforeunload', saveGameState);
       }
 
+      function updateWelcomeSplashText() {
+        const sub = document.getElementById('welcomeFarmStatus');
+        const btn = document.getElementById('startPlayingBtn');
+        const hasProgress = gameState.level > 1 || Object.keys(gameState.tiles).length > 8 || gameState.coins !== 140;
+        if (sub) {
+          sub.textContent = hasProgress
+            ? `Welcome back to ${gameState.farmName} · Lv.${gameState.level} (${gameState.gridSize}×${gameState.gridSize})`
+            : 'Cozy Solo Homestead & Roadside Market';
+        }
+        if (btn) {
+          btn.textContent = hasProgress ? `🌻 Continue ${gameState.farmName}` : '🌻 Start Farming';
+        }
+      }
+
       function initGame() {
         setupPwa();
         bindUiEvents();
+        updateWelcomeSplashText();
         updateHud();
         setInterval(saveGameState, 15000);
         requestAnimationFrame(gameLoop);
