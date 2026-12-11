@@ -1,0 +1,3388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#68b86e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pocket Meadow" />
+  <title>Pocket Meadow v2 — Isometric Farm & Stand Sim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #9cd9ff;
+      --sky-mid: #d7f1ff;
+      --pasture-1: #93d67d;
+      --pasture-2: #76bf63;
+      --wood-dark: #5c381c;
+      --wood-mid: #8c5830;
+      --wood-light: #c88d55;
+      --cream-bg: #fffdf7;
+      --cream-panel: #fff6e3;
+      --border-warm: #d9b882;
+      --text-dark: #422918;
+      --text-muted: #7c5c43;
+      --green-btn: #52b85b;
+      --green-shadow: #33873b;
+      --gold-btn: #ffca3a;
+      --gold-shadow: #c98a10;
+      --blue-btn: #4aa8e8;
+      --blue-shadow: #2877b0;
+      --red-btn: #f06259;
+      --red-shadow: #b8372f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--pasture-1) 100%);
+    }
+
+    /* Animated Desktop Backdrop */
+    .desktop-scenery {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      animation: floatCloud linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .c1 { width: 140px; height: 44px; top: 9%; left: -160px; animation-duration: 54s; }
+    .c1::before { width: 62px; height: 62px; top: -28px; left: 22px; }
+    .c1::after { width: 46px; height: 46px; top: -18px; left: 72px; }
+
+    .c2 { width: 104px; height: 34px; top: 22%; left: -130px; animation-duration: 74s; animation-delay: -26s; opacity: 0.75; }
+    .c2::before { width: 46px; height: 46px; top: -20px; left: 16px; }
+    .c2::after { width: 34px; height: 34px; top: -14px; left: 52px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 240px)); }
+    }
+
+    .hill-bg-1 {
+      position: absolute;
+      bottom: -90px;
+      left: -12%;
+      width: 124%;
+      height: 260px;
+      background: radial-gradient(ellipse at 30% 25%, #a8e391 0%, var(--pasture-1) 72%);
+      border-radius: 50% 50% 0 0;
+    }
+    .hill-bg-2 {
+      position: absolute;
+      bottom: -115px;
+      right: -15%;
+      width: 132%;
+      height: 220px;
+      background: radial-gradient(ellipse at 70% 25%, #84cf72 0%, var(--pasture-2) 76%);
+      border-radius: 50% 50% 0 0;
+    }
+
+    /* Main Responsive Portrait Frame */
+    .stage-center {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      max-height: 100dvh;
+      background: #87cc6e;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 44px rgba(42, 74, 34, 0.28);
+    }
+
+    @media (min-width: 480px) {
+      .game-frame {
+        height: calc(100dvh - 24px);
+        max-height: 880px;
+        border-radius: 28px;
+        border: 4px solid #fff7e2;
+      }
+    }
+
+    .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Fullscreen Interactive Isometric Canvas */
+    #isoCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #isoCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Top Glossy FarmVille HUD */
+    .hud-top {
+      position: relative;
+      z-index: 12;
+      padding: 8px 10px 6px;
+      background: linear-gradient(180deg, rgba(255, 249, 232, 0.96) 0%, rgba(255, 237, 201, 0.92) 100%);
+      border-bottom: 2.5px solid #cfa568;
+      box-shadow: 0 4px 12px rgba(66, 41, 24, 0.14);
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-main-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    /* Circular Farmer Portrait with Level Star */
+    .avatar-badge-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #b8e8ff 0%, #78c96b 100%);
+      border: 2.5px solid #8c5830;
+      box-shadow: 0 2px 0 #5c381c, inset 0 2px 4px rgba(255,255,255,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .level-star {
+      position: absolute;
+      bottom: -3px;
+      right: -4px;
+      background: linear-gradient(180deg, #ffe266 0%, #f5a623 100%);
+      border: 2px solid #754600;
+      color: #4a2900;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    }
+
+    .farm-identity {
+      flex: 1;
+      min-width: 0;
+    }
+    .farm-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .farm-name-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .xp-bar-wrap {
+      margin-top: 3px;
+      height: 11px;
+      background: #e6d1aa;
+      border: 1.5px solid #b58c52;
+      border-radius: 99px;
+      position: relative;
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6be078 0%, #3fb54d 100%);
+      border-radius: 99px;
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .xp-bar-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      color: #36200f;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .hud-top-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mini-glossy-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f5e6c8 100%);
+      border: 1.5px solid #c49a5b;
+      border-radius: 10px;
+      width: 31px;
+      height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #9e753c;
+    }
+    .mini-glossy-btn:active { transform: translateY(1px); }
+
+    /* Currency & Reputation Strip */
+    .hud-currencies {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 0.95fr 1.15fr;
+      gap: 5px;
+    }
+    .curr-pill {
+      background: #ffffff;
+      border: 1.5px solid #d4b077;
+      border-radius: 10px;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      box-shadow: inset 0 -2px 0 rgba(212, 176, 119, 0.25);
+      cursor: pointer;
+    }
+    .curr-pill.till-pill {
+      background: linear-gradient(180deg, #fff8d6 0%, #ffe694 100%);
+      border-color: #d99b1e;
+      color: #6b4300;
+    }
+
+    /* Floating Camera & Helper Controls (Top-Right & Top-Left below HUD) */
+    .canvas-controls-left {
+      position: absolute;
+      top: 94px;
+      left: 10px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .canvas-controls-right {
+      position: absolute;
+      top: 94px;
+      right: 10px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: auto;
+    }
+
+    .cam-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 252, 242, 0.92);
+      border: 2px solid #b88c52;
+      box-shadow: 0 2px 0 #805b2b;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .cam-btn:active { transform: translateY(1px); }
+
+    .status-chip {
+      background: rgba(66, 41, 24, 0.82);
+      color: #fffdf7;
+      border: 1.5px solid rgba(255, 224, 158, 0.65);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+      backdrop-filter: blur(3px);
+    }
+
+    .helper-toggle-btn {
+      background: rgba(255, 252, 242, 0.92);
+      border: 1.5px solid #b88c52;
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: 0 2px 0 #805b2b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .helper-toggle-btn.active {
+      background: #e6f9e8;
+      border-color: #3f9c48;
+      color: #1f6326;
+    }
+
+    /* Active Seed / Placement Banner above Bottom Dock */
+    .active-palette-bar {
+      position: absolute;
+      bottom: 84px;
+      left: 10px;
+      right: 10px;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .equipped-card {
+      pointer-events: auto;
+      background: rgba(255, 251, 240, 0.96);
+      border: 2px solid #c99a5b;
+      border-radius: 14px;
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 0 #8f6530, 0 5px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      max-width: 72%;
+    }
+    .equipped-card:active { transform: translateY(1px); }
+
+    .quick-harvest-pill {
+      pointer-events: auto;
+      background: linear-gradient(180deg, #ffe159 0%, #f5b027 100%);
+      border: 2px solid #9c6600;
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #4a2e00;
+      box-shadow: 0 3px 0 #8c5a00;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      animation: bounceGentle 1.4s infinite;
+    }
+    .quick-harvest-pill.visible { display: inline-flex; }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* Classic Glossy Bottom FarmVille Tool Dock */
+    .farmville-dock {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 14;
+      background: linear-gradient(180deg, rgba(168, 113, 62, 0.95) 0%, rgba(120, 74, 36, 0.98) 100%);
+      border-top: 3px solid #e6ba7a;
+      padding: 7px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      box-shadow: 0 -4px 16px rgba(46, 26, 10, 0.3);
+    }
+
+    .fv-tool-btn {
+      position: relative;
+      background: linear-gradient(180deg, #fffdf7 0%, #f0dec0 100%);
+      border: 2px solid #6e421c;
+      border-radius: 13px;
+      padding: 5px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4a290e, inset 0 2px 0 rgba(255,255,255,0.85);
+      transition: transform 0.1s ease;
+    }
+    .fv-tool-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #4a290e;
+    }
+    .fv-tool-btn.active {
+      background: linear-gradient(180deg, #fff6b8 0%, #ffd447 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2.5px #ff9d00, 0 3px 0 #8a5200;
+      transform: translateY(-2px);
+    }
+    .fv-tool-btn.market-btn {
+      background: linear-gradient(180deg, #ff857d 0%, #e0483e 100%);
+      color: #ffffff;
+    }
+    .fv-tool-btn.market-btn .fv-label { color: #ffffff; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+
+    .fv-tool-btn.stand-btn {
+      background: linear-gradient(180deg, #7ae084 0%, #3fa84a 100%);
+      color: #ffffff;
+    }
+    .fv-tool-btn.stand-btn .fv-label { color: #ffffff; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+
+    .fv-icon {
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.18));
+    }
+    .fv-label {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #472b14;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .fv-badge {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: #ff473d;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      border-radius: 99px;
+      font-size: 9px;
+      font-weight: 900;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+
+    /* Toast Banner */
+    .toast-msg {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(54, 33, 18, 0.94);
+      color: #fffdf7;
+      border: 1.5px solid #f5c663;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 88%;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Glossy FarmVille Modals */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 28, 15, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-overlay.center-mode {
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .fv-modal {
+      width: 100%;
+      max-width: 430px;
+      max-height: 82%;
+      background: var(--cream-bg);
+      border: 3px solid #9e6b3b;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(32, 18, 8, 0.38);
+      animation: slideUpModal 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUpModal {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fv-modal-header {
+      background: linear-gradient(180deg, #ff9642 0%, #e06d1b 100%);
+      border-bottom: 2.5px solid #9e470b;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .fv-modal-header.green-hdr {
+      background: linear-gradient(180deg, #67cc70 0%, #3d9e46 100%);
+      border-bottom-color: #266e2c;
+    }
+    .fv-modal-header.blue-hdr {
+      background: linear-gradient(180deg, #5cb8f2 0%, #3088c7 100%);
+      border-bottom-color: #1c5b8a;
+    }
+
+    .fv-modal-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .fv-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff4db;
+      border: 2px solid #7d4516;
+      color: #5c300c;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fv-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px 0;
+      background: #f5e6c8;
+      border-bottom: 2px solid #d9b882;
+    }
+    .fv-tab {
+      background: #e6d1aa;
+      border: 2px solid #c29e67;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #69492c;
+      cursor: pointer;
+      text-align: center;
+    }
+    .fv-tab.active {
+      background: var(--cream-bg);
+      color: var(--text-dark);
+      border-color: #9e6b3b;
+      transform: translateY(2px);
+    }
+
+    .fv-modal-body {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Market Item Cards */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .market-card {
+      background: #ffffff;
+      border: 2px solid #dfc292;
+      border-radius: 15px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 rgba(184, 148, 92, 0.35);
+      position: relative;
+    }
+    .market-card.locked {
+      background: #f3ece0;
+      opacity: 0.72;
+    }
+    .market-card-icon {
+      font-size: 32px;
+      line-height: 1.1;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+    }
+    .market-card-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .market-card-stats {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Glossy Action Buttons */
+    .g-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .g-btn:active:not(:disabled) { transform: translateY(1px); }
+    .g-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .g-green { background: var(--green-btn); color: #fff; box-shadow: 0 2.5px 0 var(--green-shadow); }
+    .g-gold  { background: var(--gold-btn);  color: #4a2e00; box-shadow: 0 2.5px 0 var(--gold-shadow); }
+    .g-blue  { background: var(--blue-btn);  color: #fff; box-shadow: 0 2.5px 0 var(--blue-shadow); }
+    .g-red   { background: var(--red-btn);   color: #fff; box-shadow: 0 2.5px 0 var(--red-shadow); }
+    .g-soft  { background: #f2e4c7; color: var(--text-dark); border: 1.5px solid #cfa96e; }
+
+    /* Stand & Barn Styles inside Modal */
+    .stand-slots-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .stand-slot-box {
+      background: #fff9eb;
+      border: 2px solid #d9b882;
+      border-radius: 14px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      cursor: pointer;
+      min-height: 92px;
+      justify-content: center;
+    }
+    .stand-slot-box.empty { border-style: dashed; background: #fcf7ec; }
+    .stand-slot-box.locked { background: #ede3cf; opacity: 0.78; }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tier-btn {
+      background: #fffaf0;
+      border: 2px solid #dfc292;
+      border-radius: 11px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    .tier-btn.active {
+      background: #e6f9e8;
+      border-color: #43a34c;
+      color: #1e5e24;
+    }
+
+    .barn-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .barn-chip {
+      background: #ffffff;
+      border: 1.5px solid #dfc292;
+      border-radius: 11px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .order-row {
+      background: #ffffff;
+      border: 1.5px solid #dfc292;
+      border-radius: 13px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: #ffffff;
+      border: 2px solid #c99a5b;
+      border-radius: 11px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Desktop Pasture & Sky Backdrop -->
+  <div class="desktop-scenery" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="hill-bg-1"></div>
+    <div class="hill-bg-2"></div>
+  </div>
+
+  <div class="stage-center">
+    <div class="game-frame" id="gameFrame">
+      <!-- Interactive 2.5D Isometric Canvas -->
+      <canvas id="isoCanvas"></canvas>
+
+      <!-- Toast Banner -->
+      <div class="toast-msg" id="toastMsg"></div>
+
+      <!-- Top Glossy FarmVille HUD -->
+      <header class="hud-top">
+        <div class="hud-main-row">
+          <div class="avatar-badge-wrap" id="avatarProfileBtn" title="Edit Farm Name">
+            <div class="avatar-circle">🧑‍🌾</div>
+            <div class="level-star" id="hudLevel">1</div>
+          </div>
+
+          <div class="farm-identity">
+            <div class="farm-name-row" id="editNameTrigger">
+              <span class="farm-name-text" id="hudFarmName">Pocket Meadow</span>
+              <span style="font-size:11px;opacity:0.75;">✏️</span>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="hudXpFill" style="width:0%;"></div>
+              <div class="xp-bar-label" id="hudXpLabel">XP 0 / 40</div>
+            </div>
+          </div>
+
+          <div class="hud-top-btns">
+            <button class="mini-glossy-btn" id="openSaveModalBtn" title="Backup, JSON & PWA">💾</button>
+            <button class="mini-glossy-btn" id="muteBtn" title="Toggle Sound">🔊</button>
+          </div>
+        </div>
+
+        <div class="hud-currencies">
+          <div class="curr-pill" title="Coins">
+            <span>🪙</span><span id="hudCoins">120</span>
+          </div>
+          <div class="curr-pill" title="Farm Cash">
+            <span>💵</span><span id="hudGems">5</span>
+          </div>
+          <div class="curr-pill" title="Farm Appeal (Boosts Stand Customers)">
+            <span>🌸</span><span id="hudAppeal">12</span>
+          </div>
+          <div class="curr-pill till-pill" id="hudTillPill" title="Tap to collect Roadside Stand earnings!">
+            <span>🏪</span><span id="hudTill">Till: 0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Floating Left Status & Queue Indicator -->
+      <div class="canvas-controls-left">
+        <div class="status-chip" id="queueStatusChip">
+          <span>✨</span><span id="activeActionText">Smart Cursor</span>
+        </div>
+        <button class="helper-toggle-btn active" id="fastFarmerBtn" title="Toggle Speedy Tractor/Farmer Boots">
+          <span>⚡</span><span id="fastFarmerLabel">Turbo Boots: ON</span>
+        </button>
+      </div>
+
+      <!-- Floating Right Isometric Camera Controls -->
+      <div class="canvas-controls-right">
+        <button class="cam-btn" id="zoomInBtn" title="Zoom In">＋</button>
+        <button class="cam-btn" id="zoomOutBtn" title="Zoom Out">－</button>
+        <button class="cam-btn" id="recenterBtn" title="Center Homestead">🎯</button>
+      </div>
+
+      <!-- Equipped Seed / Item Pill & Harvest All Shortcut -->
+      <div class="active-palette-bar">
+        <div class="equipped-card" id="equippedSeedPill" title="Tap to change Seed or Item">
+          <span style="font-size:20px;" id="equippedEmoji">🌾</span>
+          <div style="line-height:1.15;">
+            <div style="font-size:11px;font-weight:900;" id="equippedTitle">Seed: Wheat</div>
+            <div style="font-size:9.5px;font-weight:800;color:var(--text-muted);" id="equippedSub">🪙4 · 8s · Tap to change</div>
+          </div>
+        </div>
+
+        <button class="quick-harvest-pill" id="harvestAllBtn">
+          <span>🧺</span><span>Pick Ready (<span id="readyCountBadge">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Classic Bottom Glossy FarmVille Tool Dock -->
+      <nav class="farmville-dock">
+        <button class="fv-tool-btn active" data-tool="smart" id="tool-smart">
+          <span class="fv-icon">🪄</span>
+          <span class="fv-label">Multi-Tool</span>
+        </button>
+        <button class="fv-tool-btn" data-tool="plow" id="tool-plow">
+          <span class="fv-icon">🚜</span>
+          <span class="fv-label">Plow</span>
+        </button>
+        <button class="fv-tool-btn" data-tool="move" id="tool-move">
+          <span class="fv-icon">✋</span>
+          <span class="fv-label">Move</span>
+        </button>
+        <button class="fv-tool-btn" data-tool="clear" id="tool-clear">
+          <span class="fv-icon">🧹</span>
+          <span class="fv-label">Recycle</span>
+        </button>
+        <button class="fv-tool-btn market-btn" id="openMarketBtn">
+          <span class="fv-icon">🎪</span>
+          <span class="fv-label">Market</span>
+        </button>
+        <button class="fv-tool-btn stand-btn" id="openStandBtn">
+          <span class="fv-icon">🏪</span>
+          <span class="fv-label">Stand</span>
+          <span class="fv-badge" id="standDockBadge" style="display:none;">!</span>
+        </button>
+      </nav>
+
+      <!-- MODAL 1: GLOSSY FARMVILLE MARKET (Seeds, Trees, Animals, Decor) -->
+      <div class="modal-overlay" id="marketModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header">
+            <h3 class="fv-modal-title">🎪 Homestead Market</h3>
+            <button class="fv-close-btn" data-close="marketModal">✕</button>
+          </div>
+          <div class="fv-tabs" id="marketTabs">
+            <button class="fv-tab active" data-mtab="seeds">🌱 Seeds</button>
+            <button class="fv-tab" data-mtab="trees">🌳 Trees</button>
+            <button class="fv-tab" data-mtab="animals">🐄 Animals</button>
+            <button class="fv-tab" data-mtab="decor">🏡 Decor</button>
+          </div>
+          <div class="fv-modal-body" id="marketBody"></div>
+        </div>
+      </div>
+
+      <!-- MODAL 2: ROADSIDE FARM STAND, BARN & TOWN ORDERS -->
+      <div class="modal-overlay" id="standModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header green-hdr">
+            <h3 class="fv-modal-title">🏪 Roadside Farm Stand</h3>
+            <button class="fv-close-btn" data-close="standModal">✕</button>
+          </div>
+          <div class="fv-modal-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff8e3;border:1.5px solid #e0be7d;border-radius:14px;padding:8px 10px;">
+              <div>
+                <div style="font-size:12.5px;font-weight:900;">Villager Traffic: <span id="standRateLabel">~6.5s</span></div>
+                <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Boosted by 🌸 Appeal (<span id="standAppealLabel">12</span>) & variety</div>
+              </div>
+              <button class="g-btn g-gold" id="modalCollectTillBtn">🪙 Collect (<span id="modalTillVal">0</span>)</button>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:12px;font-weight:900;">🧺 Stand Display Crates</span>
+                <button class="g-btn g-soft" id="unlockStandSlotBtn" style="padding:3px 8px;font-size:10.5px;">+ Unlock Crate</button>
+              </div>
+              <div class="stand-slots-row" id="standSlotsGrid"></div>
+            </div>
+
+            <div>
+              <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">🏷️ Stand Pricing Strategy</div>
+              <div class="tier-selector" id="pricingTierRow">
+                <button class="tier-btn" data-tier="bargain">🏷️ Bargain<br><span style="font-size:9.5px;">0.85x · Fast</span></button>
+                <button class="tier-btn active" data-tier="fair">⚖️ Fair<br><span style="font-size:9.5px;">1.15x · Balanced</span></button>
+                <button class="tier-btn" data-tier="premium">👑 Artisanal<br><span style="font-size:9.5px;">1.45x · High Value</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:12px;font-weight:900;">🎒 Barn Harvest Storage (Tap to List)</span>
+                <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="barnCountLabel">0 items</span>
+              </div>
+              <div class="barn-chips" id="barnChipsGrid"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:12px;font-weight:900;">📋 Town Delivery Board</span>
+                <button class="g-btn g-soft" id="refreshBoardBtn" style="padding:3px 8px;font-size:10.5px;">🔄 New Orders</button>
+              </div>
+              <div id="townOrdersContainer" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 3: PICK BARN ITEM FOR STAND CRATE -->
+      <div class="modal-overlay center-mode" id="cratePickerModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header green-hdr">
+            <h3 class="fv-modal-title">🧺 Stock Crate #<span id="crateNumTitle">1</span></h3>
+            <button class="fv-close-btn" data-close="cratePickerModal">✕</button>
+          </div>
+          <div class="fv-modal-body" id="cratePickerBody"></div>
+        </div>
+      </div>
+
+      <!-- MODAL 4: BACKUP, JSON EXPORT/IMPORT & PWA INSTALL -->
+      <div class="modal-overlay center-mode" id="saveModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header blue-hdr">
+            <h3 class="fv-modal-title">💾 Save Backup, JSON & App</h3>
+            <button class="fv-close-btn" data-close="saveModal">✕</button>
+          </div>
+          <div class="fv-modal-body">
+            <div style="background:#eef8ff;border:1.5px solid #9fd0f0;border-radius:13px;padding:9px;font-size:11.5px;font-weight:700;line-height:1.4;">
+              <strong>📲 Offline PWA Ready:</strong> Pocket Meadow auto-saves locally and calculates offline stand sales while you're away. Add to your phone's Home Screen for full-screen play!
+              <div id="nativePwaInstallWrap" style="display:none;margin-top:7px;">
+                <button class="g-btn g-blue" id="nativePwaInstallBtn" style="width:100%;">✨ Install Pocket Meadow App</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <button class="g-btn g-green" id="downloadJsonBtn">⬇️ Export .JSON</button>
+              <button class="g-btn g-blue" id="copyJsonBtn">📋 Copy JSON</button>
+              <label class="g-btn g-gold" style="cursor:pointer;">
+                📂 Import .JSON
+                <input type="file" id="uploadJsonInput" accept=".json,application/json" style="display:none;" />
+              </label>
+              <button class="g-btn g-soft" id="expandLandBtn">🗺️ Expand Land</button>
+            </div>
+
+            <div>
+              <div style="font-size:11px;font-weight:900;margin-bottom:4px;">Paste or Inspect JSON Save Data:</div>
+              <textarea id="jsonBox" rows="3" placeholder="Paste exported JSON save here..."></textarea>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <button class="g-btn g-green" id="importPastedBtn" style="flex:1;">📥 Load Pasted JSON</button>
+                <button class="g-btn g-red" id="resetSaveBtn">🗑️ Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 5: RENAME FARM -->
+      <div class="modal-overlay center-mode" id="renameModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header">
+            <h3 class="fv-modal-title">🌻 Name Your Homestead</h3>
+            <button class="fv-close-btn" data-close="renameModal">✕</button>
+          </div>
+          <div class="fv-modal-body">
+            <input type="text" id="renameInput" maxlength="24" placeholder="Pocket Meadow" />
+            <div style="display:flex;justify-content:flex-end;gap:7px;">
+              <button class="g-btn g-soft" data-close="renameModal">Cancel</button>
+              <button class="g-btn g-green" id="confirmRenameBtn">Save Name</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 6: CONFIRM RESET -->
+      <div class="modal-overlay center-mode" id="resetModal">
+        <div class="fv-modal">
+          <div class="fv-modal-header">
+            <h3 class="fv-modal-title">🗑️ Reset Homestead?</h3>
+            <button class="fv-close-btn" data-close="resetModal">✕</button>
+          </div>
+          <div class="fv-modal-body">
+            <p style="margin:0;font-size:12.5px;font-weight:700;">
+              Reset your local save back to Level 1? Export a <strong>.JSON</strong> backup first if you'd like to keep this farm!
+            </p>
+            <div style="display:flex;justify-content:flex-end;gap:7px;">
+              <button class="g-btn g-soft" data-close="resetModal">Keep Farm</button>
+              <button class="g-btn g-red" id="confirmResetBtn">Yes, Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================================
+         1. GAME CATALOG & SNAPPY BALANCED DATA
+      ========================================================================= */
+      const STORAGE_KEY = 'pocket_meadow_iso_v2';
+      const PLOW_COST = 5;
+
+      const CROPS = {
+        wheat:      { id: 'wheat',      name: 'Wheat',       emoji: '🌾', color: '#f2c14e', accent: '#ffe58f', growSec: 8,  seedCost: 4,  sellVal: 11,  xp: 4,  unlockLv: 1 },
+        carrot:     { id: 'carrot',     name: 'Carrot',      emoji: '🥕', color: '#f27830', accent: '#4cb852', growSec: 15, seedCost: 8,  sellVal: 20,  xp: 7,  unlockLv: 1 },
+        strawberry: { id: 'strawberry', name: 'Strawberry',  emoji: '🍓', color: '#eb4d55', accent: '#54bd5b', growSec: 25, seedCost: 14, sellVal: 32,  xp: 11, unlockLv: 2 },
+        tomato:     { id: 'tomato',     name: 'Tomato',      emoji: '🍅', color: '#e63e35', accent: '#45a84b', growSec: 35, seedCost: 20, sellVal: 45,  xp: 15, unlockLv: 3 },
+        corn:       { id: 'corn',       name: 'Sweet Corn',  emoji: '🌽', color: '#ffd23f', accent: '#56b849', growSec: 45, seedCost: 28, sellVal: 62,  xp: 20, unlockLv: 4 },
+        pumpkin:    { id: 'pumpkin',    name: 'Pumpkin',     emoji: '🎃', color: '#f07427', accent: '#4a9e42', growSec: 60, seedCost: 38, sellVal: 84,  xp: 26, unlockLv: 5 },
+        blueberry:  { id: 'blueberry',  name: 'Blueberry',   emoji: '🫐', color: '#4d79e8', accent: '#52b568', growSec: 75, seedCost: 48, sellVal: 105, xp: 32, unlockLv: 6 },
+        sunflower:  { id: 'sunflower',  name: 'Sunflower',   emoji: '🌻', color: '#ffbe2e', accent: '#6b4226', growSec: 90, seedCost: 60, sellVal: 132, xp: 40, unlockLv: 7 }
+      };
+
+      const TREES = {
+        apple_tree:  { id: 'apple_tree',  name: 'Apple Tree',  emoji: '🍎', foliage: '#49b354', fruitColor: '#e83f38', produceId: 'apple',  cycleSec: 25, cost: 65,  appeal: 4, unlockLv: 1 },
+        cherry_tree: { id: 'cherry_tree', name: 'Cherry Tree', emoji: '🍒', foliage: '#f79ec4', fruitColor: '#d92648', produceId: 'cherry', cycleSec: 35, cost: 115, appeal: 6, unlockLv: 2 },
+        lemon_tree:  { id: 'lemon_tree',  name: 'Lemon Tree',  emoji: '🍋', foliage: '#5ec454', fruitColor: '#ffe033', produceId: 'lemon',  cycleSec: 45, cost: 175, appeal: 8, unlockLv: 3 }
+      };
+
+      const ANIMALS = {
+        chicken: { id: 'chicken', name: 'White Hen',   emoji: '🐔', bodyColor: '#fffdf7', produceId: 'egg',    cycleSec: 20, cost: 70,  appeal: 5,  unlockLv: 1 },
+        sheep:   { id: 'sheep',   name: 'Fluffy Sheep',emoji: '🐑', bodyColor: '#f5f0e6', produceId: 'wool',   cycleSec: 30, cost: 135, appeal: 8,  unlockLv: 2 },
+        cow:     { id: 'cow',     name: 'Dairy Cow',   emoji: '🐄', bodyColor: '#ffffff', produceId: 'milk',   cycleSec: 40, cost: 210, appeal: 11, unlockLv: 3 },
+        pig:     { id: 'pig',     name: 'Truffle Pig', emoji: '🐖', bodyColor: '#ffadc2', produceId: 'truffle',cycleSec: 55, cost: 310, appeal: 14, unlockLv: 4 }
+      };
+
+      const DECORS = {
+        fence:     { id: 'fence',     name: 'Split-Rail Fence', emoji: '🪵', cost: 18,  appeal: 2,  unlockLv: 1 },
+        haybale:   { id: 'haybale',   name: 'Golden Hay Bale',  emoji: '🌾', cost: 32,  appeal: 4,  unlockLv: 1 },
+        flowers:   { id: 'flowers',   name: 'Flower Planter',   emoji: '🌷', cost: 48,  appeal: 6,  unlockLv: 2 },
+        scarecrow: { id: 'scarecrow', name: 'Cozy Scarecrow',   emoji: '🧑‍🌾', cost: 85,  appeal: 10, unlockLv: 2 },
+        well:      { id: 'well',      name: 'Stone Wishing Well',emoji:'⛲', cost: 150, appeal: 16, unlockLv: 3 }
+      };
+
+      const GOODS = {
+        wheat:   { id: 'wheat',   name: 'Wheat',       emoji: '🌾', sellVal: 11,  xp: 4 },
+        carrot:  { id: 'carrot',  name: 'Carrot',      emoji: '🥕', sellVal: 20,  xp: 7 },
+        strawberry:{id:'strawberry',name:'Strawberry', emoji: '🍓', sellVal: 32,  xp: 11 },
+        tomato:  { id: 'tomato',  name: 'Tomato',      emoji: '🍅', sellVal: 45,  xp: 15 },
+        corn:    { id: 'corn',    name: 'Sweet Corn',  emoji: '🌽', sellVal: 62,  xp: 20 },
+        pumpkin: { id: 'pumpkin', name: 'Pumpkin',     emoji: '🎃', sellVal: 84,  xp: 26 },
+        blueberry:{id:'blueberry',name:'Blueberry',    emoji: '🫐', sellVal: 105, xp: 32 },
+        sunflower:{id:'sunflower',name:'Sunflower',    emoji: '🌻', sellVal: 132, xp: 40 },
+        apple:   { id: 'apple',   name: 'Crisp Apple', emoji: '🍎', sellVal: 22,  xp: 8 },
+        cherry:  { id: 'cherry',  name: 'Sweet Cherry',emoji: '🍒', sellVal: 34,  xp: 12 },
+        lemon:   { id: 'lemon',   name: 'Sunny Lemon', emoji: '🍋', sellVal: 48,  xp: 16 },
+        egg:     { id: 'egg',     name: 'Farm Egg',    emoji: '🥚', sellVal: 24,  xp: 9 },
+        wool:    { id: 'wool',    name: 'Soft Wool',   emoji: '🧶', sellVal: 38,  xp: 14 },
+        milk:    { id: 'milk',    name: 'Fresh Milk',  emoji: '🥛', sellVal: 54,  xp: 18 },
+        truffle: { id: 'truffle', name: 'Meadow Truffle',emoji:'🍄',sellVal: 78,  xp: 25 }
+      };
+
+      const PRICE_TIERS = {
+        bargain: { id: 'bargain', mult: 0.85, speed: 1.35 },
+        fair:    { id: 'fair',    mult: 1.15, speed: 1.0  },
+        premium: { id: 'premium', mult: 1.45, speed: 0.72 }
+      };
+
+      const VILLAGERS = [
+        { name: 'Pip',     color: '#f2856d', hat: '#ffe066', emoji: '🐰' },
+        { name: 'Hazel',   color: '#e87a3e', hat: '#6ec468', emoji: '🦊' },
+        { name: 'Barnaby', color: '#8f5e3c', hat: '#58a8e8', emoji: '🐻' },
+        { name: 'Milo',    color: '#6b7280', hat: '#f59e0b', emoji: '🐱' },
+        { name: 'Daisy',   color: '#facc15', hat: '#ec4899', emoji: '🦆' }
+      ];
+
+      /* =========================================================================
+         2. STATE & PERSISTENCE
+      ========================================================================= */
+      function createDefaultState() {
+        const now = Date.now();
+        return {
+          version: 2,
+          farmName: 'Pocket Meadow',
+          level: 1,
+          xp: 0,
+          coins: 120,
+          gems: 5,
+          gridSize: 8, // 8x8 initial homestead, expandable to 10x10 and 12x12
+          tiles: {
+            '2,2': { kind: 'plot', cropId: 'wheat', plantedAt: now - 5500, durationMs: 8000, watered: false },
+            '3,2': { kind: 'plot', cropId: 'wheat', plantedAt: now - 2500, durationMs: 8000, watered: false },
+            '2,3': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '3,3': { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false },
+            '1,5': { kind: 'tree', itemId: 'apple_tree', lastReadyAt: now - 15000, rot: 0 },
+            '5,2': { kind: 'animal', itemId: 'chicken', lastReadyAt: now - 12000, rot: 0 },
+            '0,6': { kind: 'decor', itemId: 'fence', rot: 0 },
+            '1,6': { kind: 'decor', itemId: 'flowers', rot: 0 }
+          },
+          barn: {
+            wheat: 3,
+            apple: 1
+          },
+          stand: {
+            unlockedSlots: 3,
+            priceTier: 'fair',
+            tillCoins: 0,
+            slots: [
+              { itemId: 'wheat', qty: 2 },
+              null,
+              null
+            ]
+          },
+          orders: [],
+          settings: {
+            muted: false,
+            turboFarmer: true
+          },
+          lastSavedAt: now
+        };
+      }
+
+      function normalizeState(raw) {
+        const base = createDefaultState();
+        if (!raw || typeof raw !== 'object') return base;
+
+        const state = {
+          version: 2,
+          farmName: typeof raw.farmName === 'string' && raw.farmName.trim() ? raw.farmName.trim().slice(0, 24) : base.farmName,
+          level: Math.max(1, Math.min(99, Number(raw.level) || 1)),
+          xp: Math.max(0, Number(raw.xp) || 0),
+          coins: Math.max(0, Math.floor(Number(raw.coins) ?? base.coins)),
+          gems: Math.max(0, Math.floor(Number(raw.gems) ?? base.gems)),
+          gridSize: [8, 10, 12].includes(Number(raw.gridSize)) ? Number(raw.gridSize) : 8,
+          tiles: {},
+          barn: {},
+          stand: {
+            unlockedSlots: Math.max(3, Math.min(6, Math.floor(Number(raw.stand?.unlockedSlots) || 3))),
+            priceTier: PRICE_TIERS[raw.stand?.priceTier] ? raw.stand.priceTier : 'fair',
+            tillCoins: Math.max(0, Math.floor(Number(raw.stand?.tillCoins) || 0)),
+            slots: []
+          },
+          orders: [],
+          settings: {
+            muted: Boolean(raw.settings?.muted),
+            turboFarmer: raw.settings?.turboFarmer !== false
+          },
+          lastSavedAt: Number(raw.lastSavedAt) || Date.now()
+        };
+
+        if (raw.tiles && typeof raw.tiles === 'object') {
+          for (const [key, val] of Object.entries(raw.tiles)) {
+            const [gx, gy] = key.split(',').map(Number);
+            if (!Number.isInteger(gx) || !Number.isInteger(gy) || gx < 0 || gy < 0 || gx >= state.gridSize || gy >= state.gridSize) continue;
+            if (!val || typeof val !== 'object') continue;
+
+            if (val.kind === 'plot') {
+              const crop = val.cropId && CROPS[val.cropId] ? val.cropId : null;
+              state.tiles[key] = {
+                kind: 'plot',
+                cropId: crop,
+                plantedAt: crop ? (Number(val.plantedAt) || Date.now()) : 0,
+                durationMs: crop ? Math.max(1000, Number(val.durationMs) || CROPS[crop].growSec * 1000) : 0,
+                watered: Boolean(val.watered)
+              };
+            } else if (val.kind === 'tree' && TREES[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'tree',
+                itemId: val.itemId,
+                lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                rot: (Number(val.rot) || 0) % 4
+              };
+            } else if (val.kind === 'animal' && ANIMALS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'animal',
+                itemId: val.itemId,
+                lastReadyAt: Number(val.lastReadyAt) || Date.now(),
+                rot: (Number(val.rot) || 0) % 4
+              };
+            } else if (val.kind === 'decor' && DECORS[val.itemId]) {
+              state.tiles[key] = {
+                kind: 'decor',
+                itemId: val.itemId,
+                rot: (Number(val.rot) || 0) % 4
+              };
+            }
+          }
+        }
+
+        if (raw.barn && typeof raw.barn === 'object') {
+          for (const [id, q] of Object.entries(raw.barn)) {
+            if (GOODS[id] && Number(q) > 0) state.barn[id] = Math.floor(Number(q));
+          }
+        }
+
+        for (let i = 0; i < state.stand.unlockedSlots; i++) {
+          const s = raw.stand?.slots?.[i];
+          if (s && GOODS[s.itemId] && Number(s.qty) > 0) {
+            state.stand.slots.push({ itemId: s.itemId, qty: Math.floor(Number(s.qty)) });
+          } else {
+            state.stand.slots.push(null);
+          }
+        }
+
+        if (Array.isArray(raw.orders)) {
+          state.orders = raw.orders.slice(0, 3).filter(o => o && GOODS[o.itemId] && o.qty > 0);
+        }
+
+        return state;
+      }
+
+      let gameState = loadGameState();
+
+      function loadGameState() {
+        try {
+          const str = localStorage.getItem(STORAGE_KEY);
+          if (!str) {
+            const fresh = createDefaultState();
+            ensureOrders(fresh);
+            return fresh;
+          }
+          const parsed = normalizeState(JSON.parse(str));
+          ensureOrders(parsed);
+          simulateOfflineStandSales(parsed);
+          return parsed;
+        } catch (e) {
+          const fallback = createDefaultState();
+          ensureOrders(fallback);
+          return fallback;
+        }
+      }
+
+      function saveGameState() {
+        try {
+          gameState.lastSavedAt = Date.now();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+        } catch (e) {}
+      }
+
+      function simulateOfflineStandSales(state) {
+        const elapsed = Date.now() - (state.lastSavedAt || Date.now());
+        if (elapsed < 5000) return;
+        const visits = Math.min(20, Math.floor(elapsed / 9500));
+        let earned = 0;
+        let sold = 0;
+
+        for (let i = 0; i < visits; i++) {
+          const avail = state.stand.slots.map((s, idx) => (s && s.qty > 0 ? idx : -1)).filter(idx => idx !== -1);
+          if (avail.length === 0) break;
+          const idx = avail[Math.floor(Math.random() * avail.length)];
+          const slot = state.stand.slots[idx];
+          const mult = PRICE_TIERS[state.stand.priceTier]?.mult || 1.15;
+          const price = Math.max(1, Math.round(GOODS[slot.itemId].sellVal * mult));
+          slot.qty -= 1;
+          earned += price;
+          sold += 1;
+          if (slot.qty <= 0) state.stand.slots[idx] = null;
+        }
+
+        if (earned > 0) {
+          state.stand.tillCoins += earned;
+          setTimeout(() => showToast(`🌙 While away, villagers bought ${sold} stand items (+🪙${earned} in Till)!`), 700);
+        }
+      }
+
+      /* =========================================================================
+         3. SOUND SYNTHESIZER
+      ========================================================================= */
+      let audioCtx = null;
+      function playSfx(kind) {
+        if (gameState.settings.muted) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (kind === 'tap') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(380, t);
+            osc.frequency.exponentialRampToValueAtTime(620, t + 0.08);
+            gain.gain.setValueAtTime(0.09, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            osc.start(t); osc.stop(t + 0.09);
+          } else if (kind === 'plow') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(210, t);
+            osc.frequency.exponentialRampToValueAtTime(120, t + 0.12);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+            osc.start(t); osc.stop(t + 0.13);
+          } else if (kind === 'water') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(560, t);
+            osc.frequency.exponentialRampToValueAtTime(320, t + 0.14);
+            gain.gain.setValueAtTime(0.09, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+            osc.start(t); osc.stop(t + 0.15);
+          } else if (kind === 'harvest') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(493.88, t);
+            osc.frequency.setValueAtTime(659.25, t + 0.07);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            osc.start(t); osc.stop(t + 0.2);
+          } else if (kind === 'coin') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(987.77, t);
+            osc.frequency.setValueAtTime(1318.51, t + 0.06);
+            gain.gain.setValueAtTime(0.1, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            osc.start(t); osc.stop(t + 0.2);
+          } else if (kind === 'levelup') {
+            osc.type = 'triangle';
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, t + i * 0.07));
+            gain.gain.setValueAtTime(0.13, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+            osc.start(t); osc.stop(t + 0.36);
+          }
+        } catch (e) {}
+      }
+
+      /* =========================================================================
+         4. STATS, APPEAL, XP & TOWN ORDERS
+      ========================================================================= */
+      function xpNeeded(lv) {
+        return Math.round(35 + Math.pow(lv, 1.45) * 18);
+      }
+
+      function computeAppeal() {
+        let appeal = 8 + gameState.level * 2;
+        for (const tile of Object.values(gameState.tiles)) {
+          if (tile.kind === 'tree' && TREES[tile.itemId]) appeal += TREES[tile.itemId].appeal;
+          if (tile.kind === 'animal' && ANIMALS[tile.itemId]) appeal += ANIMALS[tile.itemId].appeal;
+          if (tile.kind === 'decor' && DECORS[tile.itemId]) appeal += DECORS[tile.itemId].appeal;
+        }
+        const variety = new Set(gameState.stand.slots.filter(Boolean).map(s => s.itemId)).size;
+        appeal += variety * 3;
+        return appeal;
+      }
+
+      function computeNpcIntervalMs() {
+        const appeal = computeAppeal();
+        const speedMult = PRICE_TIERS[gameState.stand.priceTier]?.speed || 1;
+        return Math.round(Math.max(3200, 9800 - appeal * 85) / speedMult);
+      }
+
+      function unitStandPrice(itemId) {
+        const g = GOODS[itemId];
+        if (!g) return 5;
+        const mult = PRICE_TIERS[gameState.stand.priceTier]?.mult || 1.15;
+        return Math.max(1, Math.round(g.sellVal * mult));
+      }
+
+      function grantXp(amount, gx, gy) {
+        gameState.xp += amount;
+        let leveled = false;
+        while (gameState.xp >= xpNeeded(gameState.level)) {
+          gameState.xp -= xpNeeded(gameState.level);
+          gameState.level += 1;
+          gameState.gems += 2;
+          gameState.coins += gameState.level * 15;
+          leveled = true;
+        }
+        if (gx !== undefined && gy !== undefined) {
+          addFloatingText(`+${amount} XP`, gx, gy, '#52d664');
+        }
+        if (leveled) {
+          playSfx('levelup');
+          showToast(`🎉 Level ${gameState.level}! +2 💵 & +🪙${gameState.level * 15}!`);
+        }
+      }
+
+      function generateOrder(lv) {
+        const pool = Object.values(GOODS).filter(g => {
+          if (CROPS[g.id]) return CROPS[g.id].unlockLv <= lv;
+          if (g.id === 'apple' || g.id === 'egg') return true;
+          if (g.id === 'cherry' || g.id === 'wool') return lv >= 2;
+          if (g.id === 'lemon' || g.id === 'milk') return lv >= 3;
+          if (g.id === 'truffle') return lv >= 4;
+          return false;
+        });
+        const item = pool[Math.floor(Math.random() * pool.length)] || GOODS.wheat;
+        const qty = Math.floor(Math.random() * 2) + 2;
+        const v = VILLAGERS[Math.floor(Math.random() * VILLAGERS.length)];
+        return {
+          id: 'o_' + Math.random().toString(36).slice(2, 8),
+          villagerName: v.name,
+          villagerEmoji: v.emoji,
+          itemId: item.id,
+          qty,
+          coins: Math.round(item.sellVal * qty * 1.45) + 12,
+          xp: Math.round(item.xp * qty * 1.35) + 6,
+          gems: Math.random() < 0.35 ? 1 : 0
+        };
+      }
+
+      function ensureOrders(state = gameState) {
+        while (state.orders.length < 3) {
+          state.orders.push(generateOrder(state.level));
+        }
+      }
+
+      /* =========================================================================
+         5. ISOMETRIC ENGINE, FARMER AVATAR, QUEUE & PARTICLES
+      ========================================================================= */
+      const canvas = document.getElementById('isoCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const TILE_W = 76;
+      const TILE_H = 38;
+
+      const camera = {
+        x: 0,
+        y: 0,
+        zoom: 1.0,
+        initialized: false
+      };
+
+      // Active tool & equipped market item
+      let activeTool = 'smart'; // 'smart' | 'plow' | 'move' | 'clear' | 'place'
+      let equippedSeedId = 'wheat';
+      let pendingPlaceItem = null; // { kind: 'tree'|'animal'|'decor', itemId: string }
+      let movingTileData = null;   // { kind, itemId, lastReadyAt, rot }
+      let hoveredTile = null;
+
+      // Click-Ahead Farmer Avatar & Action Queue
+      const farmer = {
+        gx: 3.5,
+        gy: 3.5,
+        swingTimer: 0,
+        bobPhase: 0
+      };
+      const taskQueue = []; // [{ gx, gy, action }]
+
+      // Particles, Floating Texts, and Visiting Roadside NPCs
+      const particles = [];
+      const floatingTexts = [];
+      const npcWalkers = [];
+      let nextNpcVisitTime = Date.now() + 5000;
+
+      function gridToIso(gx, gy) {
+        return {
+          x: (gx - gy) * (TILE_W / 2),
+          y: (gx + gy) * (TILE_H / 2)
+        };
+      }
+
+      function isoToGrid(ix, iy) {
+        const halfW = TILE_W / 2;
+        const halfH = TILE_H / 2;
+        return {
+          gx: Math.floor((ix / halfW + iy / halfH) / 2),
+          gy: Math.floor((iy / halfH - ix / halfW) / 2)
+        };
+      }
+
+      function screenToWorld(sx, sy) {
+        return {
+          ix: (sx - camera.x) / camera.zoom,
+          iy: (sy - camera.y) / camera.zoom
+        };
+      }
+
+      function centerCamera(smooth = false) {
+        const rect = canvas.getBoundingClientRect();
+        const mid = (gameState.gridSize - 1) / 2;
+        const centerIso = gridToIso(mid, mid);
+        camera.x = rect.width / 2 - centerIso.x * camera.zoom;
+        camera.y = rect.height * 0.53 - centerIso.y * camera.zoom;
+      }
+
+      function addFloatingText(text, gx, gy, color = '#ffe566') {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        floatingTexts.push({
+          text,
+          ix: iso.x,
+          iy: iso.y - 18,
+          vy: -36,
+          alpha: 1.0,
+          color
+        });
+      }
+
+      function spawnBurstParticles(gx, gy, color, count = 8) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const speed = 22 + Math.random() * 34;
+          particles.push({
+            ix: iso.x,
+            iy: iso.y - 6,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            life: 0.55 + Math.random() * 0.25,
+            maxLife: 0.75,
+            size: 3 + Math.random() * 2.5,
+            color
+          });
+        }
+      }
+
+      /* =========================================================================
+         6. TILE INTERACTION & FARMER ACTION QUEUEING
+      ========================================================================= */
+      function tileKey(gx, gy) {
+        return `${gx},${gy}`;
+      }
+
+      function isInsideGrid(gx, gy) {
+        return gx >= 0 && gy >= 0 && gx < gameState.gridSize && gy < gameState.gridSize;
+      }
+
+      function enqueueTileAction(gx, gy) {
+        if (!isInsideGrid(gx, gy)) return;
+
+        // Instant Move/Place tools execute immediately on tap
+        if (activeTool === 'place' && pendingPlaceItem) {
+          placeMarketItemAt(gx, gy);
+          return;
+        }
+        if (activeTool === 'move') {
+          handleMoveToolTap(gx, gy);
+          return;
+        }
+
+        const key = tileKey(gx, gy);
+        const tile = gameState.tiles[key];
+        const now = Date.now();
+
+        // Determine smart or explicit action
+        let action = null;
+        if (activeTool === 'plow') {
+          if (!tile) action = 'plow';
+        } else if (activeTool === 'clear') {
+          if (tile) action = 'clear';
+        } else {
+          // Smart Multi-Tool
+          if (!tile) {
+            action = 'plow';
+          } else if (tile.kind === 'plot') {
+            if (!tile.cropId) {
+              action = 'plant';
+            } else if (now - tile.plantedAt >= tile.durationMs) {
+              action = 'harvest';
+            } else if (!tile.watered) {
+              action = 'water';
+            } else {
+              const rem = Math.max(1, Math.ceil((tile.durationMs - (now - tile.plantedAt)) / 1000));
+              showToast(`🌱 ${CROPS[tile.cropId].name} growing (${rem}s left)`);
+              return;
+            }
+          } else if (tile.kind === 'tree') {
+            const def = TREES[tile.itemId];
+            if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
+              action = 'collect_tree';
+            } else {
+              const rem = Math.max(1, Math.ceil((def.cycleSec * 1000 - (now - tile.lastReadyAt)) / 1000));
+              showToast(`🌳 ${def.name} ready in ${rem}s`);
+              return;
+            }
+          } else if (tile.kind === 'animal') {
+            const def = ANIMALS[tile.itemId];
+            if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
+              action = 'collect_animal';
+            } else {
+              const rem = Math.max(1, Math.ceil((def.cycleSec * 1000 - (now - tile.lastReadyAt)) / 1000));
+              showToast(`${def.emoji} ${def.name} ready in ${rem}s`);
+              return;
+            }
+          } else if (tile.kind === 'decor') {
+            showToast(`${DECORS[tile.itemId].emoji} ${DECORS[tile.itemId].name} (+${DECORS[tile.itemId].appeal} 🌸)`);
+            return;
+          }
+        }
+
+        if (!action) return;
+
+        // Avoid duplicate queue entries on the exact same tile
+        const existingIdx = taskQueue.findIndex(t => t.gx === gx && t.gy === gy);
+        if (existingIdx !== -1) return;
+
+        taskQueue.push({ gx, gy, action });
+      }
+
+      function executeQueuedTask(task) {
+        const { gx, gy, action } = task;
+        if (!isInsideGrid(gx, gy)) return;
+        const key = tileKey(gx, gy);
+        const tile = gameState.tiles[key];
+        const now = Date.now();
+
+        farmer.swingTimer = 0.28;
+
+        if (action === 'plow') {
+          if (tile) return;
+          if (gameState.coins < PLOW_COST) {
+            showToast(`Need 🪙${PLOW_COST} to plow soil!`);
+            return;
+          }
+          gameState.coins -= PLOW_COST;
+          gameState.tiles[key] = { kind: 'plot', cropId: null, plantedAt: 0, durationMs: 0, watered: false };
+          playSfx('plow');
+          spawnBurstParticles(gx, gy, '#8c5830', 8);
+          addFloatingText(`-🪙${PLOW_COST}`, gx, gy, '#ffcf66');
+          grantXp(1);
+        } else if (action === 'plant') {
+          if (!tile || tile.kind !== 'plot' || tile.cropId) return;
+          const seed = CROPS[equippedSeedId];
+          if (!seed || seed.unlockLv > gameState.level) return;
+          if (gameState.coins < seed.seedCost) {
+            showToast(`Need 🪙${seed.seedCost} for ${seed.name} seeds!`);
+            return;
+          }
+          gameState.coins -= seed.seedCost;
+          tile.cropId = seed.id;
+          tile.plantedAt = now;
+          tile.durationMs = seed.growSec * 1000;
+          tile.watered = false;
+          playSfx('tap');
+          spawnBurstParticles(gx, gy, '#6be078', 7);
+          addFloatingText(`-🪙${seed.seedCost} ${seed.emoji}`, gx, gy, '#a6ff9e');
+        } else if (action === 'water') {
+          if (!tile || tile.kind !== 'plot' || !tile.cropId || tile.watered) return;
+          const elapsed = now - tile.plantedAt;
+          const rem = Math.max(1000, tile.durationMs - elapsed);
+          tile.durationMs = elapsed + Math.round(rem * 0.5);
+          tile.watered = true;
+          playSfx('water');
+          spawnBurstParticles(gx, gy, '#5cc8ff', 9);
+          addFloatingText(`💧 2x Speed!`, gx, gy, '#7dd8ff');
+        } else if (action === 'harvest') {
+          if (!tile || tile.kind !== 'plot' || !tile.cropId) return;
+          if (now - tile.plantedAt < tile.durationMs) return;
+          const crop = CROPS[tile.cropId];
+          gameState.barn[crop.id] = (gameState.barn[crop.id] || 0) + 1;
+          tile.cropId = null;
+          tile.plantedAt = 0;
+          tile.durationMs = 0;
+          tile.watered = false;
+          playSfx('harvest');
+          spawnBurstParticles(gx, gy, crop.color, 10);
+          addFloatingText(`+1 ${crop.emoji}`, gx, gy, '#ffe866');
+          grantXp(crop.xp, gx, gy);
+        } else if (action === 'collect_tree') {
+          if (!tile || tile.kind !== 'tree') return;
+          const def = TREES[tile.itemId];
+          if (now - tile.lastReadyAt < def.cycleSec * 1000) return;
+          tile.lastReadyAt = now;
+          const prod = GOODS[def.produceId];
+          gameState.barn[prod.id] = (gameState.barn[prod.id] || 0) + 1;
+          playSfx('harvest');
+          spawnBurstParticles(gx, gy, def.fruitColor, 10);
+          addFloatingText(`+1 ${prod.emoji}`, gx, gy, '#ffe866');
+          grantXp(prod.xp, gx, gy);
+        } else if (action === 'collect_animal') {
+          if (!tile || tile.kind !== 'animal') return;
+          const def = ANIMALS[tile.itemId];
+          if (now - tile.lastReadyAt < def.cycleSec * 1000) return;
+          tile.lastReadyAt = now;
+          const prod = GOODS[def.produceId];
+          gameState.barn[prod.id] = (gameState.barn[prod.id] || 0) + 1;
+          playSfx('harvest');
+          spawnBurstParticles(gx, gy, '#ffffff', 10);
+          addFloatingText(`+1 ${prod.emoji}`, gx, gy, '#ffe866');
+          grantXp(prod.xp, gx, gy);
+        } else if (action === 'clear') {
+          if (!tile) return;
+          let refund = 0;
+          if (tile.kind === 'tree') refund = Math.round(TREES[tile.itemId].cost * 0.5);
+          if (tile.kind === 'animal') refund = Math.round(ANIMALS[tile.itemId].cost * 0.5);
+          if (tile.kind === 'decor') refund = Math.round(DECORS[tile.itemId].cost * 0.5);
+          delete gameState.tiles[key];
+          if (refund > 0) {
+            gameState.coins += refund;
+            addFloatingText(`+🪙${refund}`, gx, gy, '#ffe566');
+          } else {
+            addFloatingText(`Cleared`, gx, gy, '#e6d5b8');
+          }
+          playSfx('plow');
+          spawnBurstParticles(gx, gy, '#93d67d', 7);
+        }
+
+        saveGameState();
+        updateHud();
+      }
+
+      function placeMarketItemAt(gx, gy) {
+        const key = tileKey(gx, gy);
+        if (gameState.tiles[key]) {
+          showToast('⚠️ Tile is occupied! Pick an empty grass tile.');
+          return;
+        }
+        const { kind, itemId } = pendingPlaceItem;
+        const catalog = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : DECORS;
+        const def = catalog[itemId];
+        if (!def) return;
+        if (gameState.coins < def.cost) {
+          showToast(`Need 🪙${def.cost}!`);
+          return;
+        }
+
+        gameState.coins -= def.cost;
+        if (kind === 'tree' || kind === 'animal') {
+          gameState.tiles[key] = { kind, itemId, lastReadyAt: Date.now(), rot: 0 };
+        } else {
+          gameState.tiles[key] = { kind: 'decor', itemId, rot: 0 };
+        }
+
+        playSfx('levelup');
+        spawnBurstParticles(gx, gy, '#ffe266', 12);
+        addFloatingText(`${def.emoji} Placed!`, gx, gy, '#ffe566');
+        grantXp(10);
+
+        // Keep placing decor/fences easily if player still has coins, otherwise return to smart tool
+        if (kind !== 'decor' || gameState.coins < def.cost) {
+          pendingPlaceItem = null;
+          setTool('smart');
+        }
+        saveGameState();
+        updateHud();
+      }
+
+      function handleMoveToolTap(gx, gy) {
+        const key = tileKey(gx, gy);
+        const existing = gameState.tiles[key];
+
+        if (!movingTileData) {
+          if (!existing) {
+            showToast('✋ Tap a tree, animal, plot, or decor to pick it up!');
+            return;
+          }
+          movingTileData = { ...existing };
+          delete gameState.tiles[key];
+          playSfx('tap');
+          showToast('✋ Picked up! Tap any empty grass tile to place.');
+          updateHud();
+        } else {
+          if (existing) {
+            showToast('⚠️ That tile is occupied! Choose empty grass.');
+            return;
+          }
+          movingTileData.rot = ((movingTileData.rot || 0) + 1) % 4;
+          gameState.tiles[key] = movingTileData;
+          movingTileData = null;
+          playSfx('tap');
+          spawnBurstParticles(gx, gy, '#7dd8ff', 8);
+          showToast('✨ Placed & rotated!');
+          saveGameState();
+          updateHud();
+        }
+      }
+
+      function harvestAllReady() {
+        const now = Date.now();
+        let count = 0;
+        let totalXp = 0;
+        for (const [key, tile] of Object.entries(gameState.tiles)) {
+          const [gx, gy] = key.split(',').map(Number);
+          if (tile.kind === 'plot' && tile.cropId && now - tile.plantedAt >= tile.durationMs) {
+            const c = CROPS[tile.cropId];
+            gameState.barn[c.id] = (gameState.barn[c.id] || 0) + 1;
+            tile.cropId = null;
+            tile.plantedAt = 0;
+            tile.durationMs = 0;
+            tile.watered = false;
+            totalXp += c.xp;
+            count++;
+            spawnBurstParticles(gx, gy, c.color, 6);
+          } else if (tile.kind === 'tree') {
+            const def = TREES[tile.itemId];
+            if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
+              tile.lastReadyAt = now;
+              const p = GOODS[def.produceId];
+              gameState.barn[p.id] = (gameState.barn[p.id] || 0) + 1;
+              totalXp += p.xp;
+              count++;
+              spawnBurstParticles(gx, gy, def.fruitColor, 6);
+            }
+          } else if (tile.kind === 'animal') {
+            const def = ANIMALS[tile.itemId];
+            if (now - tile.lastReadyAt >= def.cycleSec * 1000) {
+              tile.lastReadyAt = now;
+              const p = GOODS[def.produceId];
+              gameState.barn[p.id] = (gameState.barn[p.id] || 0) + 1;
+              totalXp += p.xp;
+              count++;
+              spawnBurstParticles(gx, gy, '#ffffff', 6);
+            }
+          }
+        }
+
+        if (count > 0) {
+          playSfx('harvest');
+          grantXp(totalXp);
+          showToast(`🧺 Collected ${count} harvest${count > 1 ? 's' : ''} (+${totalXp} XP)!`);
+          saveGameState();
+          updateHud();
+        }
+      }
+
+      /* =========================================================================
+         7. SOLO ROADSIDE STAND NPC SIMULATION
+      ========================================================================= */
+      function triggerNpcSale() {
+        const stocked = gameState.stand.slots
+          .map((s, i) => (s && s.qty > 0 ? i : -1))
+          .filter(i => i !== -1);
+
+        if (stocked.length === 0) return;
+
+        const appeal = computeAppeal();
+        const idx = stocked[Math.floor(Math.random() * stocked.length)];
+        const slot = gameState.stand.slots[idx];
+        const good = GOODS[slot.itemId];
+
+        const qty = appeal >= 34 && slot.qty >= 2 && Math.random() < 0.35 ? 2 : 1;
+        const unit = unitStandPrice(good.id);
+        const earned = unit * qty;
+
+        slot.qty -= qty;
+        if (slot.qty <= 0) gameState.stand.slots[idx] = null;
+
+        gameState.stand.tillCoins += earned;
+        grantXp(Math.max(2, Math.round(good.xp * 0.4 * qty)));
+
+        const v = VILLAGERS[Math.floor(Math.random() * VILLAGERS.length)];
+        npcWalkers.push({
+          villager: v,
+          bubble: `${qty}×${good.emoji} +🪙${earned}`,
+          timer: 4.2,
+          phase: 0
+        });
+        if (npcWalkers.length > 2) npcWalkers.shift();
+
+        playSfx('coin');
+        saveGameState();
+        updateHud();
+        if (document.getElementById('standModal').classList.contains('open')) {
+          renderStandModal();
+        }
+      }
+
+      function collectTillCoins() {
+        const amt = gameState.stand.tillCoins;
+        if (amt <= 0) {
+          showToast('🏪 Stand Till is empty right now.');
+          return;
+        }
+        gameState.coins += amt;
+        gameState.stand.tillCoins = 0;
+        playSfx('coin');
+        addFloatingText(`+🪙${amt} Till!`, -0.8, 1.5, '#ffe566');
+        showToast(`🪙 Collected ${amt} coins from your Roadside Stand!`);
+        saveGameState();
+        updateHud();
+        if (document.getElementById('standModal').classList.contains('open')) {
+          renderStandModal();
+        }
+      }
+
+      /* =========================================================================
+         8. ISOMETRIC CANVAS RENDERER (2.5D DEPTH-SORTED VECTOR ART)
+      ========================================================================= */
+      function drawDiamond(ix, iy, w, h, fill, stroke, lineWidth = 1.5) {
+        ctx.beginPath();
+        ctx.moveTo(ix, iy - h / 2);
+        ctx.lineTo(ix + w / 2, iy);
+        ctx.lineTo(ix, iy + h / 2);
+        ctx.lineTo(ix - w / 2, iy);
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+
+      function drawIsoBox(ix, iy, w, h, height, topColor, leftColor, rightColor, outline = '#3b2412') {
+        const hw = w / 2;
+        const hh = h / 2;
+
+        // Left face
+        ctx.beginPath();
+        ctx.moveTo(ix - hw, iy - height);
+        ctx.lineTo(ix, iy + hh - height);
+        ctx.lineTo(ix, iy + hh);
+        ctx.lineTo(ix - hw, iy);
+        ctx.closePath();
+        ctx.fillStyle = leftColor;
+        ctx.fill();
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Right face
+        ctx.beginPath();
+        ctx.moveTo(ix + hw, iy - height);
+        ctx.lineTo(ix, iy + hh - height);
+        ctx.lineTo(ix, iy + hh);
+        ctx.lineTo(ix + hw, iy);
+        ctx.closePath();
+        ctx.fillStyle = rightColor;
+        ctx.fill();
+        ctx.stroke();
+
+        // Top face
+        drawDiamond(ix, iy - height, w, h, topColor, outline, 1.4);
+      }
+
+      function drawHomesteadBackdrop(nowSec) {
+        const N = gameState.gridSize;
+        // Soft outer meadow grass apron
+        const pad = 2.4;
+        const topPt = gridToIso(-pad, -pad);
+        const rightPt = gridToIso(N + pad, -pad);
+        const botPt = gridToIso(N + pad, N + pad);
+        const leftPt = gridToIso(-pad, N + pad);
+
+        ctx.beginPath();
+        ctx.moveTo(topPt.x, topPt.y);
+        ctx.lineTo(rightPt.x, rightPt.y);
+        ctx.lineTo(botPt.x, botPt.y);
+        ctx.lineTo(leftPt.x, leftPt.y);
+        ctx.closePath();
+        ctx.fillStyle = '#7ec767';
+        ctx.fill();
+        ctx.strokeStyle = '#5da348';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Dirt roadside path along the front-left edge (gy = N + 1.1)
+        const p1 = gridToIso(-1.8, N + 0.55);
+        const p2 = gridToIso(N + 1.5, N + 0.55);
+        const p3 = gridToIso(N + 1.5, N + 1.85);
+        const p4 = gridToIso(-1.8, N + 1.85);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.lineTo(p4.x, p4.y);
+        ctx.closePath();
+        ctx.fillStyle = '#deb882';
+        ctx.fill();
+        ctx.strokeStyle = '#b58b52';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Classic Red Barn & Animated Windmill behind the top corner (-1.3, -1.3)
+        const barnIso = gridToIso(-1.25, -1.25);
+        drawIsoBox(barnIso.x, barnIso.y + 10, 84, 42, 42, '#f2574d', '#d63c33', '#b52b22', '#471814');
+        // Barn gambrel roof ridge
+        ctx.beginPath();
+        ctx.moveTo(barnIso.x - 42, barnIso.y - 32);
+        ctx.lineTo(barnIso.x, barnIso.y - 62);
+        ctx.lineTo(barnIso.x + 42, barnIso.y - 32);
+        ctx.lineTo(barnIso.x, barnIso.y - 12);
+        ctx.closePath();
+        ctx.fillStyle = '#ff7269';
+        ctx.fill();
+        ctx.strokeStyle = '#471814';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        // White X barn door
+        ctx.fillStyle = '#fff8eb';
+        ctx.fillRect(barnIso.x + 10, barnIso.y - 18, 16, 20);
+        ctx.strokeRect(barnIso.x + 10, barnIso.y - 18, 16, 20);
+
+        // Animated Windmill next to Barn
+        const wmIso = gridToIso(1.2, -1.65);
+        ctx.fillStyle = '#8c5830';
+        ctx.strokeStyle = '#3b2412';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(wmIso.x - 10, wmIso.y + 8);
+        ctx.lineTo(wmIso.x - 4, wmIso.y - 54);
+        ctx.lineTo(wmIso.x + 4, wmIso.y - 54);
+        ctx.lineTo(wmIso.x + 10, wmIso.y + 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Spinning windmill blades
+        ctx.save();
+        ctx.translate(wmIso.x, wmIso.y - 52);
+        ctx.rotate(nowSec * 0.9);
+        for (let b = 0; b < 4; b++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = '#fff9eb';
+          ctx.strokeStyle = '#5c381c';
+          ctx.lineWidth = 1.3;
+          ctx.fillRect(0, -3, 26, 6);
+          ctx.strokeRect(0, -3, 26, 6);
+        }
+        ctx.restore();
+
+        // Cozy Roadside Farm Stand Booth at front-left roadside (gx = 1.5, gy = N + 0.35)
+        const standIso = gridToIso(1.6, N + 0.35);
+        drawIsoBox(standIso.x, standIso.y + 8, 72, 36, 22, '#e3a869', '#bd8146', '#9c6430', '#4a2b10');
+        // Striped Red & Cream Awning
+        for (let s = 0; s < 5; s++) {
+          const sx = standIso.x - 32 + s * 13;
+          const sy = standIso.y - 26 + s * 6.5;
+          ctx.fillStyle = s % 2 === 0 ? '#f2574d' : '#fffdf7';
+          ctx.strokeStyle = '#5c241e';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.roundRect(sx, sy, 14, 13, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+        // Till badge above stand if coins are waiting
+        if (gameState.stand.tillCoins > 0) {
+          ctx.fillStyle = '#ffe052';
+          ctx.strokeStyle = '#754c00';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(standIso.x - 28, standIso.y - 52, 56, 18, 9);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#4a2c00';
+          ctx.font = '900 10px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`🪙 ${gameState.stand.tillCoins}`, standIso.x, standIso.y - 39);
+        }
+      }
+
+      function drawGridBaseTiles() {
+        const N = gameState.gridSize;
+        for (let gx = 0; gx < N; gx++) {
+          for (let gy = 0; gy < N; gy++) {
+            const iso = gridToIso(gx + 0.5, gy + 0.5);
+            const checker = (gx + gy) % 2 === 0;
+            const grassFill = checker ? '#9ce082' : '#91d676';
+            drawDiamond(iso.x, iso.y, TILE_W, TILE_H, grassFill, 'rgba(79, 138, 62, 0.32)', 1);
+
+            // Subtle clover/flower tuft on deterministic tiles
+            if ((gx * 7 + gy * 13) % 5 === 0) {
+              ctx.fillStyle = (gx + gy) % 3 === 0 ? '#fff699' : '#ffffff';
+              ctx.beginPath();
+              ctx.arc(iso.x - 8, iso.y + 2, 1.8, 0, Math.PI * 2);
+              ctx.arc(iso.x + 9, iso.y - 3, 1.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // Highlight queued action tiles with glowing rings
+        for (const q of taskQueue) {
+          const iso = gridToIso(q.gx + 0.5, q.gy + 0.5);
+          drawDiamond(iso.x, iso.y, TILE_W - 6, TILE_H - 3, 'rgba(255, 232, 92, 0.35)', '#ffd026', 2.2);
+        }
+
+        // Hover / Active cursor tile highlight
+        if (hoveredTile && isInsideGrid(hoveredTile.gx, hoveredTile.gy)) {
+          const iso = gridToIso(hoveredTile.gx + 0.5, hoveredTile.gy + 0.5);
+          drawDiamond(iso.x, iso.y, TILE_W - 4, TILE_H - 2, 'rgba(255, 255, 255, 0.25)', '#ffffff', 2);
+        }
+      }
+
+      function drawPlowedPlotAndCrop(gx, gy, tile, now, nowSec) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        const soilFill = tile.watered ? '#6e4526' : '#a87246';
+        const soilStroke = tile.watered ? '#472a14' : '#734927';
+
+        // Raised dirt plot diamond
+        drawDiamond(iso.x, iso.y, TILE_W - 8, TILE_H - 4, soilFill, soilStroke, 2);
+
+        // Furrow ridges
+        ctx.strokeStyle = tile.watered ? 'rgba(38, 20, 8, 0.45)' : 'rgba(92, 54, 24, 0.35)';
+        ctx.lineWidth = 2;
+        for (let f = -1; f <= 1; f++) {
+          ctx.beginPath();
+          ctx.moveTo(iso.x - 14 + f * 6, iso.y + 4 + f * 3);
+          ctx.lineTo(iso.x + 14 + f * 6, iso.y - 10 + f * 3);
+          ctx.stroke();
+        }
+
+        if (!tile.cropId) return;
+
+        const crop = CROPS[tile.cropId];
+        const elapsed = now - tile.plantedAt;
+        const pct = Math.min(1, Math.max(0, elapsed / tile.durationMs));
+        const isReady = pct >= 1;
+
+        if (pct < 0.45) {
+          // Stage 1: Cute green sprouts
+          ctx.fillStyle = '#58cf5e';
+          ctx.strokeStyle = '#245e28';
+          ctx.lineWidth = 1.3;
+          [-9, 0, 9].forEach((ox, idx) => {
+            const oy = (idx - 1) * 3;
+            ctx.beginPath();
+            ctx.ellipse(iso.x + ox - 2, iso.y + oy - 4, 4, 2.2, -0.5, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(iso.x + ox + 2, iso.y + oy - 4, 4, 2.2, 0.5, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          });
+        } else if (!isReady) {
+          // Stage 2: Leafy growing plant
+          ctx.fillStyle = '#47b84e';
+          ctx.strokeStyle = '#1f5423';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(iso.x, iso.y - 8, 11, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = crop.color;
+          ctx.beginPath();
+          ctx.arc(iso.x - 3, iso.y - 10, 3.2, 0, Math.PI * 2);
+          ctx.arc(iso.x + 4, iso.y - 7, 3, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Stage 3: Ripe bouncy crop + golden harvest indicator!
+          const bounce = Math.sin(nowSec * 5 + gx + gy) * 2.5;
+          drawDiamond(iso.x, iso.y, TILE_W - 6, TILE_H - 3, 'rgba(255, 224, 71, 0.28)', '#ffd230', 2);
+
+          ctx.font = '26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(crop.emoji, iso.x, iso.y - 12 + bounce);
+        }
+
+        // Progress bar under growing crops
+        if (!isReady) {
+          const bw = 34;
+          const bh = 5;
+          ctx.fillStyle = 'rgba(36, 20, 8, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(iso.x - bw / 2, iso.y + 8, bw, bh, 3);
+          ctx.fill();
+
+          ctx.fillStyle = tile.watered ? '#5cc8ff' : '#6be078';
+          ctx.beginPath();
+          ctx.roundRect(iso.x - bw / 2 + 1, iso.y + 9, (bw - 2) * pct, bh - 2, 2);
+          ctx.fill();
+        }
+      }
+
+      function drawTreeEntity(gx, gy, tile, now, nowSec) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        const def = TREES[tile.itemId];
+        const isReady = now - tile.lastReadyAt >= def.cycleSec * 1000;
+        const sway = Math.sin(nowSec * 2.2 + gx) * 1.5;
+
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(38, 66, 30, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(iso.x, iso.y + 3, 20, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wooden trunk
+        ctx.fillStyle = '#8c5830';
+        ctx.strokeStyle = '#3b2412';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(iso.x - 5, iso.y - 22, 10, 24, 3);
+        ctx.fill(); ctx.stroke();
+
+        // Lush canopy puffs
+        const puffs = [
+          { dx: -11, dy: -28, r: 14 },
+          { dx: 11, dy: -28, r: 14 },
+          { dx: 0, dy: -38, r: 16 }
+        ];
+        puffs.forEach(p => {
+          ctx.fillStyle = def.foliage;
+          ctx.beginPath();
+          ctx.arc(iso.x + p.dx + sway, iso.y + p.dy, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Ripe hanging fruits
+        if (isReady) {
+          const bounce = Math.sin(nowSec * 5 + gy) * 2;
+          [
+            { dx: -9, dy: -26 },
+            { dx: 9, dy: -25 },
+            { dx: 0, dy: -36 }
+          ].forEach(f => {
+            ctx.fillStyle = def.fruitColor;
+            ctx.beginPath();
+            ctx.arc(iso.x + f.dx + sway, iso.y + f.dy + bounce, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+      }
+
+      function drawAnimalEntity(gx, gy, tile, now, nowSec) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        const def = ANIMALS[tile.itemId];
+        const isReady = now - tile.lastReadyAt >= def.cycleSec * 1000;
+        const hop = Math.abs(Math.sin(nowSec * 3.4 + gx * 2)) * (isReady ? 4.5 : 2);
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(38, 66, 30, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(iso.x, iso.y + 3, 15, 7.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Animal sprite
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(def.emoji, iso.x, iso.y - 11 - hop);
+
+        // Floating ready bubble
+        if (isReady) {
+          const prod = GOODS[def.produceId];
+          ctx.fillStyle = '#fffdf7';
+          ctx.strokeStyle = '#d49217';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(iso.x + 14, iso.y - 28 - hop * 0.5, 11, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.font = '13px sans-serif';
+          ctx.fillText(prod.emoji, iso.x + 14, iso.y - 27 - hop * 0.5);
+        }
+      }
+
+      function drawDecorEntity(gx, gy, tile) {
+        const iso = gridToIso(gx + 0.5, gy + 0.5);
+        const def = DECORS[tile.itemId];
+
+        if (tile.itemId === 'fence') {
+          const rotated = (tile.rot || 0) % 2 === 1;
+          ctx.strokeStyle = '#4a2b10';
+          ctx.fillStyle = '#b57b45';
+          ctx.lineWidth = 1.5;
+          const dx = rotated ? -16 : 16;
+          const dy = rotated ? 8 : 8;
+          // Two fence posts + rails
+          [-1, 1].forEach(dir => {
+            ctx.beginPath();
+            ctx.roundRect(iso.x + dx * dir - 3, iso.y + dy * dir - 18, 6, 20, 2);
+            ctx.fill(); ctx.stroke();
+          });
+          ctx.beginPath();
+          ctx.moveTo(iso.x - dx, iso.y - dy - 12);
+          ctx.lineTo(iso.x + dx, iso.y + dy - 12);
+          ctx.moveTo(iso.x - dx, iso.y - dy - 6);
+          ctx.lineTo(iso.x + dx, iso.y + dy - 6);
+          ctx.stroke();
+          return;
+        }
+
+        ctx.fillStyle = 'rgba(38, 66, 30, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(iso.x, iso.y + 3, 14, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(def.emoji, iso.x, iso.y - 10);
+      }
+
+      function drawFarmerAvatar() {
+        const iso = gridToIso(farmer.gx, farmer.gy);
+        const bob = Math.abs(Math.sin(farmer.bobPhase)) * 3.5;
+
+        // Shadow
+        ctx.fillStyle = 'rgba(38, 66, 30, 0.3)';
+        ctx.beginPath();
+        ctx.ellipse(iso.x, iso.y + 2, 12, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Blue denim overalls body
+        ctx.fillStyle = '#3b82f6';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(iso.x - 7, iso.y - 18 - bob, 14, 15, 5);
+        ctx.fill(); ctx.stroke();
+
+        // Head
+        ctx.fillStyle = '#ffdbac';
+        ctx.beginPath();
+        ctx.arc(iso.x, iso.y - 25 - bob, 7.5, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        // Straw Hat
+        ctx.fillStyle = '#ffd447';
+        ctx.beginPath();
+        ctx.ellipse(iso.x, iso.y - 29 - bob, 12, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(iso.x, iso.y - 31 - bob, 6.5, Math.PI, 0);
+        ctx.fill(); ctx.stroke();
+      }
+
+      function drawRoadsideNpcs(nowSec) {
+        const N = gameState.gridSize;
+        npcWalkers.forEach((npc, idx) => {
+          const iso = gridToIso(2.8 + idx * 1.2, N + 1.0);
+          const hop = Math.abs(Math.sin(nowSec * 5 + idx)) * 3;
+
+          ctx.font = '24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(npc.villager.emoji, iso.x, iso.y - 8 - hop);
+
+          // Speech bubble
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#8c5830';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(iso.x - 32, iso.y - 44 - hop, 64, 18, 8);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#422918';
+          ctx.font = '900 10px Nunito, sans-serif';
+          ctx.fillText(npc.bubble, iso.x, iso.y - 32 - hop);
+        });
+      }
+
+      /* =========================================================================
+         9. MAIN ANIMATION & SIMULATION LOOP
+      ========================================================================= */
+      let lastFrameTime = performance.now();
+      let lastHudSync = 0;
+
+      function gameLoop(frameNow) {
+        const dt = Math.min(0.1, (frameNow - lastFrameTime) / 1000);
+        lastFrameTime = frameNow;
+        const now = Date.now();
+        const nowSec = frameNow / 1000;
+
+        // 1. Update Farmer Avatar movement along action queue
+        if (taskQueue.length > 0) {
+          const target = taskQueue[0];
+          const tx = target.gx + 0.5;
+          const ty = target.gy + 0.5;
+          const dx = tx - farmer.gx;
+          const dy = ty - farmer.gy;
+          const dist = Math.hypot(dx, dy);
+          const speed = gameState.settings.turboFarmer ? 7.5 : 3.6;
+
+          if (dist < 0.14) {
+            farmer.gx = tx;
+            farmer.gy = ty;
+            taskQueue.shift();
+            executeQueuedTask(target);
+          } else {
+            farmer.gx += (dx / dist) * speed * dt;
+            farmer.gy += (dy / dist) * speed * dt;
+            farmer.bobPhase += dt * 16;
+          }
+        } else {
+          farmer.bobPhase = 0;
+        }
+
+        // 2. Update Particles & Floating Popups
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.ix += p.vx * dt;
+          p.iy += p.vy * dt;
+          p.vy += 65 * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const f = floatingTexts[i];
+          f.iy += f.vy * dt;
+          f.alpha -= dt * 0.85;
+          if (f.alpha <= 0) floatingTexts.splice(i, 1);
+        }
+
+        for (let i = npcWalkers.length - 1; i >= 0; i--) {
+          npcWalkers[i].timer -= dt;
+          if (npcWalkers[i].timer <= 0) npcWalkers.splice(i, 1);
+        }
+
+        // 3. Simulated Solo Farm Stand Customer Visit
+        if (now >= nextNpcVisitTime) {
+          triggerNpcSale();
+          nextNpcVisitTime = now + computeNpcIntervalMs();
+        }
+
+        // 4. Resize & Clear Canvas
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          if (!camera.initialized) {
+            centerCamera();
+            camera.initialized = true;
+          }
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Sky-to-meadow canvas clear
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, rect.height);
+        bgGrad.addColorStop(0, '#a6e1ff');
+        bgGrad.addColorStop(0.35, '#d7f4d2');
+        bgGrad.addColorStop(1, '#7bc464');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        // Apply Isometric Camera Transform
+        ctx.translate(camera.x, camera.y);
+        ctx.scale(camera.zoom, camera.zoom);
+
+        drawHomesteadBackdrop(nowSec);
+        drawGridBaseTiles();
+
+        // Collect all renderables and depth-sort by (gx + gy)
+        const renderables = [];
+        for (const [key, tile] of Object.entries(gameState.tiles)) {
+          const [gx, gy] = key.split(',').map(Number);
+          renderables.push({ depth: gx + gy, gx, gy, tile, isFarmer: false });
+        }
+        renderables.push({ depth: farmer.gx + farmer.gy - 0.1, isFarmer: true });
+        renderables.sort((a, b) => a.depth - b.depth);
+
+        for (const item of renderables) {
+          if (item.isFarmer) {
+            drawFarmerAvatar();
+          } else if (item.tile.kind === 'plot') {
+            drawPlowedPlotAndCrop(item.gx, item.gy, item.tile, now, nowSec);
+          } else if (item.tile.kind === 'tree') {
+            drawTreeEntity(item.gx, item.gy, item.tile, now, nowSec);
+          } else if (item.tile.kind === 'animal') {
+            drawAnimalEntity(item.gx, item.gy, item.tile, now, nowSec);
+          } else if (item.tile.kind === 'decor') {
+            drawDecorEntity(item.gx, item.gy, item.tile);
+          }
+        }
+
+        drawRoadsideNpcs(nowSec);
+
+        // Draw Particles
+        for (const p of particles) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.ix, p.iy, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Draw Floating Popups
+        ctx.font = '900 13px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        for (const f of floatingTexts) {
+          ctx.globalAlpha = Math.max(0, f.alpha);
+          ctx.fillStyle = '#3b200c';
+          ctx.fillText(f.text, f.ix + 1, f.iy + 1);
+          ctx.fillStyle = f.color;
+          ctx.fillText(f.text, f.ix, f.iy);
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+
+        // Periodically refresh ready count badge
+        if (frameNow - lastHudSync > 500) {
+          lastHudSync = frameNow;
+          updateReadyHarvestButton();
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      /* =========================================================================
+         10. CANVAS POINTER & TOUCH GESTURES (PAN, ZOOM, SWIPE-FARM)
+      ========================================================================= */
+      let pointerDown = false;
+      let isDraggingCamera = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let camStartX = 0;
+      let camStartY = 0;
+      let lastSwipeKey = '';
+
+      canvas.addEventListener('pointerdown', (e) => {
+        pointerDown = true;
+        isDraggingCamera = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        camStartX = camera.x;
+        camStartY = camera.y;
+        lastSwipeKey = '';
+
+        const rect = canvas.getBoundingClientRect();
+        const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+        const grid = isoToGrid(world.ix, world.iy);
+        hoveredTile = grid;
+
+        // If user is in Plow or Smart multi-tool mode and taps directly on a valid grid tile, queue immediately
+        if (isInsideGrid(grid.gx, grid.gy) && (activeTool === 'plow' || activeTool === 'smart')) {
+          enqueueTileAction(grid.gx, grid.gy);
+          lastSwipeKey = tileKey(grid.gx, grid.gy);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+        const grid = isoToGrid(world.ix, world.iy);
+        hoveredTile = grid;
+
+        if (!pointerDown) return;
+
+        const moveDist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+
+        // Drag-swipe across tiles in Plow or Smart mode queues multiple plots!
+        if ((activeTool === 'plow' || activeTool === 'smart') && isInsideGrid(grid.gx, grid.gy)) {
+          const k = tileKey(grid.gx, grid.gy);
+          if (k !== lastSwipeKey) {
+            enqueueTileAction(grid.gx, grid.gy);
+            lastSwipeKey = k;
+          }
+          return;
+        }
+
+        // Otherwise pan the isometric camera
+        if (moveDist > 8) {
+          isDraggingCamera = true;
+          camera.x = camStartX + (e.clientX - dragStartX);
+          camera.y = camStartY + (e.clientY - dragStartY);
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (pointerDown && !isDraggingCamera) {
+          const rect = canvas.getBoundingClientRect();
+          const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+          const grid = isoToGrid(world.ix, world.iy);
+
+          // Check if user tapped the roadside Farm Stand booth
+          const standIso = gridToIso(1.6, gameState.gridSize + 0.35);
+          if (Math.hypot(world.ix - standIso.x, world.iy - standIso.y) < 42) {
+            if (gameState.stand.tillCoins > 0) {
+              collectTillCoins();
+            } else {
+              openModal('standModal');
+              renderStandModal();
+            }
+          } else if (isInsideGrid(grid.gx, grid.gy) && activeTool !== 'plow' && activeTool !== 'smart') {
+            enqueueTileAction(grid.gx, grid.gy);
+          }
+        }
+        pointerDown = false;
+        isDraggingCamera = false;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        setZoom(camera.zoom * factor);
+      }, { passive: false });
+
+      function setZoom(newZoom) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const clamped = Math.max(0.65, Math.min(1.85, newZoom));
+        const ratio = clamped / camera.zoom;
+        camera.x = cx - (cx - camera.x) * ratio;
+        camera.y = cy - (cy - camera.y) * ratio;
+        camera.zoom = clamped;
+      }
+
+      /* =========================================================================
+         11. HUD, MARKET MODAL & FARM STAND UI
+      ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
+      }
+
+      function setTool(toolName) {
+        activeTool = toolName;
+        if (toolName !== 'place') pendingPlaceItem = null;
+        if (toolName !== 'move') movingTileData = null;
+
+        document.querySelectorAll('.fv-tool-btn[data-tool]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tool === toolName);
+        });
+        updateHud();
+      }
+
+      function updateReadyHarvestButton() {
+        const now = Date.now();
+        let ready = 0;
+        for (const tile of Object.values(gameState.tiles)) {
+          if (tile.kind === 'plot' && tile.cropId && now - tile.plantedAt >= tile.durationMs) ready++;
+          if (tile.kind === 'tree' && now - tile.lastReadyAt >= TREES[tile.itemId].cycleSec * 1000) ready++;
+          if (tile.kind === 'animal' && now - tile.lastReadyAt >= ANIMALS[tile.itemId].cycleSec * 1000) ready++;
+        }
+        const btn = document.getElementById('harvestAllBtn');
+        document.getElementById('readyCountBadge').textContent = ready;
+        btn.classList.toggle('visible', ready > 0);
+      }
+
+      function updateHud() {
+        document.getElementById('hudFarmName').textContent = gameState.farmName;
+        document.getElementById('hudLevel').textContent = gameState.level;
+        const need = xpNeeded(gameState.level);
+        document.getElementById('hudXpFill').style.width = `${Math.min(100, (gameState.xp / need) * 100)}%`;
+        document.getElementById('hudXpLabel').textContent = `XP ${gameState.xp} / ${need}`;
+        document.getElementById('hudCoins').textContent = gameState.coins;
+        document.getElementById('hudGems').textContent = gameState.gems;
+        document.getElementById('hudAppeal').textContent = computeAppeal();
+        document.getElementById('hudTill').textContent = `Till: ${gameState.stand.tillCoins}`;
+        document.getElementById('muteBtn').textContent = gameState.settings.muted ? '🔇' : '🔊';
+
+        const fastLabel = document.getElementById('fastFarmerLabel');
+        const fastBtn = document.getElementById('fastFarmerBtn');
+        fastLabel.textContent = gameState.settings.turboFarmer ? 'Turbo Boots: ON' : 'Walk Speed: Normal';
+        fastBtn.classList.toggle('active', gameState.settings.turboFarmer);
+
+        const standBadge = document.getElementById('standDockBadge');
+        standBadge.style.display = gameState.stand.tillCoins > 0 ? 'flex' : 'none';
+        standBadge.textContent = '🪙';
+
+        // Active status chip & equipped seed/item pill
+        const actionTxt = document.getElementById('activeActionText');
+        const eqEmoji = document.getElementById('equippedEmoji');
+        const eqTitle = document.getElementById('equippedTitle');
+        const eqSub = document.getElementById('equippedSub');
+
+        if (activeTool === 'place' && pendingPlaceItem) {
+          const cat = pendingPlaceItem.kind === 'tree' ? TREES : pendingPlaceItem.kind === 'animal' ? ANIMALS : DECORS;
+          const def = cat[pendingPlaceItem.itemId];
+          actionTxt.textContent = `Placing ${def.name}`;
+          eqEmoji.textContent = def.emoji;
+          eqTitle.textContent = `Place: ${def.name}`;
+          eqSub.textContent = `🪙${def.cost} · Tap empty grass`;
+        } else if (activeTool === 'move') {
+          actionTxt.textContent = movingTileData ? 'Tap grass to drop' : 'Move / Rotate Tool';
+          eqEmoji.textContent = '✋';
+          eqTitle.textContent = 'Move & Rotate';
+          eqSub.textContent = 'Tap item to move & rotate';
+        } else if (activeTool === 'plow') {
+          actionTxt.textContent = `Plow Mode (🪙${PLOW_COST})`;
+          eqEmoji.textContent = '🚜';
+          eqTitle.textContent = 'Plow Soil';
+          eqSub.textContent = `Drag across grass · 🪙${PLOW_COST}`;
+        } else if (activeTool === 'clear') {
+          actionTxt.textContent = 'Recycle / Clear';
+          eqEmoji.textContent = '🧹';
+          eqTitle.textContent = 'Recycle Tool';
+          eqSub.textContent = '50% coin refund on items';
+        } else {
+          const seed = CROPS[equippedSeedId] || CROPS.wheat;
+          actionTxt.textContent = 'Smart Multi-Tool';
+          eqEmoji.textContent = seed.emoji;
+          eqTitle.textContent = `Seed: ${seed.name}`;
+          eqSub.textContent = `🪙${seed.seedCost} · ${seed.growSec}s · Tap to switch`;
+        }
+      }
+
+      /* =========================================================================
+         12. MARKET MODAL RENDERER
+      ========================================================================= */
+      let activeMarketTab = 'seeds';
+
+      function renderMarketModal() {
+        const body = document.getElementById('marketBody');
+        document.querySelectorAll('#marketTabs .fv-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.mtab === activeMarketTab);
+        });
+
+        if (activeMarketTab === 'seeds') {
+          body.innerHTML = `<div class="market-grid">` + Object.values(CROPS).map(c => {
+            const locked = gameState.level < c.unlockLv;
+            const equipped = equippedSeedId === c.id;
+            return `
+              <div class="market-card ${locked ? 'locked' : ''}">
+                <div class="market-card-icon">${locked ? '🔒' : c.emoji}</div>
+                <div class="market-card-name">${c.name}</div>
+                <div class="market-card-stats">⏱️ ${c.growSec}s · +${c.xp} XP<br>Sells for ~🪙${unitStandPrice(c.id)}</div>
+                <button class="g-btn ${equipped ? 'g-gold' : 'g-green'}" data-select-seed="${c.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
+                  ${locked ? `🔒 Lv.${c.unlockLv}` : equipped ? '✓ Equipped' : `Equip (🪙${c.seedCost})`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+
+          body.querySelectorAll('[data-select-seed]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              equippedSeedId = btn.dataset.selectSeed;
+              setTool('smart');
+              closeModal('marketModal');
+              playSfx('tap');
+              showToast(`🌱 Equipped ${CROPS[equippedSeedId].emoji} ${CROPS[equippedSeedId].name} seeds!`);
+            });
+          });
+        } else if (activeMarketTab === 'trees') {
+          body.innerHTML = `<div class="market-grid">` + Object.values(TREES).map(t => {
+            const locked = gameState.level < t.unlockLv;
+            const prod = GOODS[t.produceId];
+            return `
+              <div class="market-card ${locked ? 'locked' : ''}">
+                <div class="market-card-icon">${locked ? '🔒' : t.emoji}</div>
+                <div class="market-card-name">${t.name}</div>
+                <div class="market-card-stats">${prod.emoji} every ${t.cycleSec}s · +${t.appeal} 🌸<br>Permanent fruit tree</div>
+                <button class="g-btn g-green" data-buy-place="tree:${t.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
+                  ${locked ? `🔒 Lv.${t.unlockLv}` : `Place (🪙${t.cost})`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        } else if (activeMarketTab === 'animals') {
+          body.innerHTML = `<div class="market-grid">` + Object.values(ANIMALS).map(a => {
+            const locked = gameState.level < a.unlockLv;
+            const prod = GOODS[a.produceId];
+            return `
+              <div class="market-card ${locked ? 'locked' : ''}">
+                <div class="market-card-icon">${locked ? '🔒' : a.emoji}</div>
+                <div class="market-card-name">${a.name}</div>
+                <div class="market-card-stats">${prod.emoji} every ${a.cycleSec}s · +${a.appeal} 🌸<br>Produces ${prod.name}</div>
+                <button class="g-btn g-green" data-buy-place="animal:${a.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
+                  ${locked ? `🔒 Lv.${a.unlockLv}` : `Place (🪙${a.cost})`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        } else if (activeMarketTab === 'decor') {
+          body.innerHTML = `<div class="market-grid">` + Object.values(DECORS).map(d => {
+            const locked = gameState.level < d.unlockLv;
+            return `
+              <div class="market-card ${locked ? 'locked' : ''}">
+                <div class="market-card-icon">${locked ? '🔒' : d.emoji}</div>
+                <div class="market-card-name">${d.name}</div>
+                <div class="market-card-stats">+${d.appeal} 🌸 Farm Appeal<br>Speeds up stand buyers</div>
+                <button class="g-btn g-gold" data-buy-place="decor:${d.id}" ${locked ? 'disabled' : ''} style="width:100%;margin-top:3px;">
+                  ${locked ? `🔒 Lv.${d.unlockLv}` : `Place (🪙${d.cost})`}
+                </button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        }
+
+        body.querySelectorAll('[data-buy-place]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [kind, itemId] = btn.dataset.buyPlace.split(':');
+            const cat = kind === 'tree' ? TREES : kind === 'animal' ? ANIMALS : DECORS;
+            const def = cat[itemId];
+            if (gameState.coins < def.cost) {
+              showToast(`Need 🪙${def.cost}!`);
+              return;
+            }
+            pendingPlaceItem = { kind, itemId };
+            setTool('place');
+            closeModal('marketModal');
+            playSfx('tap');
+            showToast(`✨ Tap any empty grass tile on your farm to place ${def.name}!`);
+          });
+        });
+      }
+
+      /* =========================================================================
+         13. FARM STAND & TOWN BOARD MODAL RENDERER
+      ========================================================================= */
+      let selectedCrateIdx = 0;
+
+      function renderStandModal() {
+        document.getElementById('standRateLabel').textContent = `~${(computeNpcIntervalMs() / 1000).toFixed(1)}s`;
+        document.getElementById('standAppealLabel').textContent = computeAppeal();
+        document.getElementById('modalTillVal').textContent = gameState.stand.tillCoins;
+
+        const unlockBtn = document.getElementById('unlockStandSlotBtn');
+        const curSlots = gameState.stand.unlockedSlots;
+        if (curSlots >= 6) {
+          unlockBtn.textContent = 'Maxed (6/6)';
+          unlockBtn.disabled = true;
+        } else {
+          const cost = curSlots === 3 ? 85 : curSlots === 4 ? 175 : 310;
+          unlockBtn.textContent = `+ Crate (🪙${cost})`;
+          unlockBtn.disabled = false;
+        }
+
+        const grid = document.getElementById('standSlotsGrid');
+        grid.innerHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const box = document.createElement('div');
+          if (i >= gameState.stand.unlockedSlots) {
+            box.className = 'stand-slot-box locked';
+            box.innerHTML = `<span style="font-size:18px;">🔒</span><span style="font-size:10px;font-weight:800;">Crate #${i + 1}</span>`;
+          } else {
+            const slot = gameState.stand.slots[i];
+            if (!slot) {
+              box.className = 'stand-slot-box empty';
+              box.innerHTML = `<span style="font-size:20px;opacity:0.55;">➕</span><span style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Stock Crate</span>`;
+              box.addEventListener('click', () => openCratePicker(i));
+            } else {
+              const g = GOODS[slot.itemId];
+              box.className = 'stand-slot-box';
+              box.innerHTML = `
+                <span style="font-size:24px;">${g.emoji}</span>
+                <div style="font-size:11px;font-weight:900;">${g.name} ×${slot.qty}</div>
+                <div style="font-size:10px;font-weight:800;color:#7a5210;">🪙${unitStandPrice(g.id)} ea</div>
+                <button class="g-btn g-soft" style="padding:2px 6px;font-size:9.5px;">Return</button>
+              `;
+              box.querySelector('button').addEventListener('click', (e) => {
+                e.stopPropagation();
+                gameState.barn[slot.itemId] = (gameState.barn[slot.itemId] || 0) + slot.qty;
+                gameState.stand.slots[i] = null;
+                playSfx('tap');
+                saveGameState();
+                renderStandModal();
+              });
+              box.addEventListener('click', () => openCratePicker(i));
+            }
+          }
+          grid.appendChild(box);
+        }
+
+        document.querySelectorAll('#pricingTierRow .tier-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tier === gameState.stand.priceTier);
+        });
+
+        // Barn storage chips
+        const barnGrid = document.getElementById('barnChipsGrid');
+        const entries = Object.entries(gameState.barn).filter(([, q]) => q > 0);
+        const total = entries.reduce((s, [, q]) => s + q, 0);
+        document.getElementById('barnCountLabel').textContent = `${total} item${total === 1 ? '' : 's'}`;
+
+        if (entries.length === 0) {
+          barnGrid.innerHTML = `<div style="grid-column:1/-1;font-size:11.5px;color:var(--text-muted);font-weight:800;text-align:center;padding:8px;">Barn is empty — harvest crops, fruit trees, or animals!</div>`;
+        } else {
+          barnGrid.innerHTML = entries.map(([id, qty]) => {
+            const g = GOODS[id];
+            return `
+              <div class="barn-chip" data-quick-stock="${id}">
+                <span style="font-size:20px;">${g.emoji}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:10.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.name}</div>
+                  <div style="font-size:10px;font-weight:800;color:var(--text-muted);">×${qty} · 🪙${unitStandPrice(id)}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          barnGrid.querySelectorAll('[data-quick-stock]').forEach(chip => {
+            chip.addEventListener('click', () => {
+              const emptyIdx = gameState.stand.slots.findIndex(s => s === null);
+              if (emptyIdx === -1) {
+                showToast('All stand crates are full! Tap a crate to replace.');
+                return;
+              }
+              stockCrate(emptyIdx, chip.dataset.quickStock);
+            });
+          });
+        }
+
+        // Town Delivery Orders
+        const ordList = document.getElementById('townOrdersContainer');
+        ordList.innerHTML = gameState.orders.map(o => {
+          const g = GOODS[o.itemId];
+          const have = gameState.barn[o.itemId] || 0;
+          const ready = have >= o.qty;
+          return `
+            <div class="order-row">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <span style="font-size:24px;">${o.villagerEmoji}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:12px;font-weight:900;">${o.villagerName}: ${o.qty}× ${g.emoji} ${g.name}</div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Have ${have}/${o.qty} · 🪙${o.coins} + ${o.xp} XP ${o.gems ? `+ ${o.gems}💵` : ''}</div>
+                </div>
+              </div>
+              <button class="g-btn ${ready ? 'g-green' : 'g-soft'}" data-fill-order="${o.id}" ${!ready ? 'disabled' : ''}>Deliver</button>
+            </div>
+          `;
+        }).join('');
+
+        ordList.querySelectorAll('[data-fill-order]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = gameState.orders.findIndex(x => x.id === btn.dataset.fillOrder);
+            if (idx === -1) return;
+            const ord = gameState.orders[idx];
+            if ((gameState.barn[ord.itemId] || 0) < ord.qty) return;
+
+            gameState.barn[ord.itemId] -= ord.qty;
+            if (gameState.barn[ord.itemId] <= 0) delete gameState.barn[ord.itemId];
+            gameState.coins += ord.coins;
+            if (ord.gems) gameState.gems += ord.gems;
+            grantXp(ord.xp);
+            gameState.orders.splice(idx, 1);
+            ensureOrders();
+            playSfx('coin');
+            showToast(`📦 Delivered to ${ord.villagerName}! +🪙${ord.coins}`);
+            saveGameState();
+            updateHud();
+            renderStandModal();
+          });
+        });
+      }
+
+      function openCratePicker(slotIdx) {
+        selectedCrateIdx = slotIdx;
+        document.getElementById('crateNumTitle').textContent = slotIdx + 1;
+        const body = document.getElementById('cratePickerBody');
+        const entries = Object.entries(gameState.barn).filter(([, q]) => q > 0);
+
+        if (entries.length === 0) {
+          body.innerHTML = `<p style="margin:0;font-size:12px;font-weight:800;color:var(--text-muted);text-align:center;">No harvested items in your Barn yet!</p>`;
+        } else {
+          body.innerHTML = entries.map(([id, qty]) => {
+            const g = GOODS[id];
+            const listCount = Math.min(3, qty);
+            return `
+              <div class="order-row">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-size:24px;">${g.emoji}</span>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:900;">${g.name} (Barn: ${qty})</div>
+                    <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">Sells for 🪙${unitStandPrice(id)} each</div>
+                  </div>
+                </div>
+                <button class="g-btn g-green" data-stock-id="${id}">Stock ×${listCount}</button>
+              </div>
+            `;
+          }).join('');
+
+          body.querySelectorAll('[data-stock-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              stockCrate(selectedCrateIdx, btn.dataset.stockId);
+              closeModal('cratePickerModal');
+            });
+          });
+        }
+        openModal('cratePickerModal');
+      }
+
+      function stockCrate(slotIdx, itemId) {
+        const avail = gameState.barn[itemId] || 0;
+        if (avail <= 0) return;
+        const qty = Math.min(3, avail);
+        const old = gameState.stand.slots[slotIdx];
+        if (old && old.qty > 0) {
+          gameState.barn[old.itemId] = (gameState.barn[old.itemId] || 0) + old.qty;
+        }
+        gameState.barn[itemId] -= qty;
+        if (gameState.barn[itemId] <= 0) delete gameState.barn[itemId];
+        gameState.stand.slots[slotIdx] = { itemId, qty };
+        playSfx('tap');
+        saveGameState();
+        updateHud();
+        renderStandModal();
+      }
+
+      /* =========================================================================
+         14. JSON EXPORT / IMPORT & INLINE PWA REGISTRATION
+      ========================================================================= */
+      function exportJsonFile() {
+        saveGameState();
+        const data = JSON.stringify(gameState, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const slug = gameState.farmName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pocket-meadow';
+        a.href = url;
+        a.download = `${slug}-v2-save.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        playSfx('tap');
+        showToast('⬇️ Downloaded .JSON save file!');
+      }
+
+      function copyJsonToClipboard() {
+        saveGameState();
+        const data = JSON.stringify(gameState, null, 2);
+        const box = document.getElementById('jsonBox');
+        box.value = data;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(data).then(() => showToast('📋 Copied JSON save!')).catch(() => {
+            box.select();
+            document.execCommand('copy');
+            showToast('📋 Copied JSON save!');
+          });
+        } else {
+          box.select();
+          document.execCommand('copy');
+          showToast('📋 Copied JSON save!');
+        }
+      }
+
+      function loadJsonText(str) {
+        if (!str || !str.trim()) {
+          showToast('⚠️ Paste valid JSON save data first.');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(str);
+          if (!parsed || typeof parsed !== 'object' || (!parsed.tiles && !parsed.coins)) {
+            throw new Error('Invalid format');
+          }
+          gameState = normalizeState(parsed);
+          ensureOrders(gameState);
+          saveGameState();
+          centerCamera();
+          updateHud();
+          closeModal('saveModal');
+          playSfx('levelup');
+          showToast(`✨ Loaded "${gameState.farmName}" (Lv.${gameState.level})!`);
+        } catch (e) {
+          showToast('❌ Invalid JSON save file.');
+        }
+      }
+
+      let deferredPrompt = null;
+      function setupPwa() {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#7ec767"/><circle cx="256" cy="256" r="185" fill="#fff8e3"/><text x="256" y="318" font-size="220" text-anchor="middle">🌻</text></svg>`;
+        const iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+        const apple = document.createElement('link');
+        apple.rel = 'apple-touch-icon';
+        apple.href = iconUri;
+        document.head.appendChild(apple);
+
+        const manifest = {
+          name: 'Pocket Meadow — Isometric Farm Sim',
+          short_name: 'Pocket Meadow',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#d7f1ff',
+          theme_color: '#68b86e',
+          icons: [
+            { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+          const sw = `
+            const CACHE = 'pocket-meadow-iso-v2';
+            self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {}))); });
+            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)).catch(() => {}); return r; }).catch(() => caches.match(e.request)));
+            });
+          `;
+          try {
+            const swBlob = new Blob([sw], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          } catch (e) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          document.getElementById('nativePwaInstallWrap').style.display = 'block';
+        });
+      }
+
+      /* =========================================================================
+         15. MODAL & BUTTON WIRING
+      ========================================================================= */
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function bindUiEvents() {
+        // Tool dock buttons
+        document.querySelectorAll('.fv-tool-btn[data-tool]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTool(btn.dataset.tool);
+            playSfx('tap');
+          });
+        });
+
+        // Market modal
+        document.getElementById('openMarketBtn').addEventListener('click', () => {
+          openModal('marketModal');
+          renderMarketModal();
+          playSfx('tap');
+        });
+        document.getElementById('equippedSeedPill').addEventListener('click', () => {
+          activeMarketTab = 'seeds';
+          openModal('marketModal');
+          renderMarketModal();
+          playSfx('tap');
+        });
+        document.querySelectorAll('#marketTabs .fv-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            activeMarketTab = tab.dataset.mtab;
+            renderMarketModal();
+            playSfx('tap');
+          });
+        });
+
+        // Farm Stand modal & Till
+        document.getElementById('openStandBtn').addEventListener('click', () => {
+          openModal('standModal');
+          renderStandModal();
+          playSfx('tap');
+        });
+        document.getElementById('hudTillPill').addEventListener('click', collectTillCoins);
+        document.getElementById('modalCollectTillBtn').addEventListener('click', collectTillCoins);
+
+        document.getElementById('unlockStandSlotBtn').addEventListener('click', () => {
+          const cur = gameState.stand.unlockedSlots;
+          if (cur >= 6) return;
+          const cost = cur === 3 ? 85 : cur === 4 ? 175 : 310;
+          if (gameState.coins < cost) {
+            showToast(`Need 🪙${cost}!`);
+            return;
+          }
+          gameState.coins -= cost;
+          gameState.stand.unlockedSlots += 1;
+          gameState.stand.slots.push(null);
+          playSfx('levelup');
+          saveGameState();
+          updateHud();
+          renderStandModal();
+        });
+
+        document.querySelectorAll('#pricingTierRow .tier-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            gameState.stand.priceTier = btn.dataset.tier;
+            playSfx('tap');
+            saveGameState();
+            renderStandModal();
+          });
+        });
+
+        document.getElementById('refreshBoardBtn').addEventListener('click', () => {
+          gameState.orders = [];
+          ensureOrders();
+          playSfx('tap');
+          saveGameState();
+          renderStandModal();
+          showToast('📋 Fresh town orders posted!');
+        });
+
+        // Harvest All shortcut
+        document.getElementById('harvestAllBtn').addEventListener('click', harvestAllReady);
+
+        // Camera & Turbo Boots controls
+        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(camera.zoom * 1.18));
+        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(camera.zoom * 0.85));
+        document.getElementById('recenterBtn').addEventListener('click', () => {
+          camera.zoom = 1.0;
+          centerCamera();
+          playSfx('tap');
+        });
+        document.getElementById('fastFarmerBtn').addEventListener('click', () => {
+          gameState.settings.turboFarmer = !gameState.settings.turboFarmer;
+          saveGameState();
+          updateHud();
+          playSfx('tap');
+        });
+
+        // Mute & Rename
+        document.getElementById('muteBtn').addEventListener('click', () => {
+          gameState.settings.muted = !gameState.settings.muted;
+          saveGameState();
+          updateHud();
+          if (!gameState.settings.muted) playSfx('tap');
+        });
+
+        const openRename = () => {
+          document.getElementById('renameInput').value = gameState.farmName;
+          openModal('renameModal');
+        };
+        document.getElementById('editNameTrigger').addEventListener('click', openRename);
+        document.getElementById('avatarProfileBtn').addEventListener('click', openRename);
+        document.getElementById('confirmRenameBtn').addEventListener('click', () => {
+          const v = document.getElementById('renameInput').value.trim();
+          if (v) {
+            gameState.farmName = v.slice(0, 24);
+            saveGameState();
+            updateHud();
+            showToast(`🌻 Renamed to ${gameState.farmName}!`);
+          }
+          closeModal('renameModal');
+        });
+
+        // Save, JSON & Land Expansion Modal
+        document.getElementById('openSaveModalBtn').addEventListener('click', () => {
+          document.getElementById('jsonBox').value = JSON.stringify(gameState, null, 2);
+          const expBtn = document.getElementById('expandLandBtn');
+          if (gameState.gridSize >= 12) {
+            expBtn.textContent = '🗺️ Max Land (12×12)';
+            expBtn.disabled = true;
+          } else {
+            const nextSz = gameState.gridSize + 2;
+            const cost = gameState.gridSize === 8 ? 220 : 480;
+            expBtn.textContent = `🗺️ ${nextSz}×${nextSz} (🪙${cost})`;
+            expBtn.disabled = false;
+          }
+          openModal('saveModal');
+        });
+
+        document.getElementById('expandLandBtn').addEventListener('click', () => {
+          if (gameState.gridSize >= 12) return;
+          const cost = gameState.gridSize === 8 ? 220 : 480;
+          if (gameState.coins < cost) {
+            showToast(`Need 🪙${cost} to expand your homestead!`);
+            return;
+          }
+          gameState.coins -= cost;
+          gameState.gridSize += 2;
+          playSfx('levelup');
+          grantXp(30);
+          saveGameState();
+          centerCamera();
+          updateHud();
+          closeModal('saveModal');
+          showToast(`🗺️ Homestead expanded to ${gameState.gridSize}×${gameState.gridSize}!`);
+        });
+
+        document.getElementById('downloadJsonBtn').addEventListener('click', exportJsonFile);
+        document.getElementById('copyJsonBtn').addEventListener('click', copyJsonToClipboard);
+        document.getElementById('uploadJsonInput').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => loadJsonText(String(reader.result || ''));
+          reader.readAsText(f);
+          e.target.value = '';
+        });
+        document.getElementById('importPastedBtn').addEventListener('click', () => {
+          loadJsonText(document.getElementById('jsonBox').value);
+        });
+
+        document.getElementById('nativePwaInstallBtn').addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          document.getElementById('nativePwaInstallWrap').style.display = 'none';
+        });
+
+        document.getElementById('resetSaveBtn').addEventListener('click', () => {
+          closeModal('saveModal');
+          openModal('resetModal');
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          gameState = createDefaultState();
+          ensureOrders(gameState);
+          taskQueue.length = 0;
+          saveGameState();
+          centerCamera();
+          updateHud();
+          closeModal('resetModal');
+          showToast('🌱 Started a fresh Pocket Meadow!');
+        });
+
+        // Generic modal closers
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+        document.querySelectorAll('.modal-overlay').forEach(ov => {
+          ov.addEventListener('click', (e) => {
+            if (e.target === ov) ov.classList.remove('open');
+          });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) saveGameState();
+        });
+        window.addEventListener('beforeunload', saveGameState);
+      }
+
+      // Boot Pocket Meadow v2
+      setupPwa();
+      bindUiEvents();
+      updateHud();
+      setInterval(saveGameState, 15000);
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>
